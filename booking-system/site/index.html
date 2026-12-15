@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MediClinicTrack</title>
+<meta name="claude:search" content="MediClinicTrack, a 3D clinic finder for Gaborone, Botswana. Pick one of 10 government or 5 private clinics and scroll or press play to move inward from the street, through the gate and reception, to the ward. Each clinic links to its Google Maps listing and directions. Opens with a gloved hand and a bare hand reaching for each other, then moves through hospital photographs. Links to a sample booking system with patient, reception, clinician, manager and administrator views. Green, white and teal.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfefc,#0c1716);--ink:light-dark(#12302e,#eaf5f1);--brick:light-dark(#0b6b66,#0a5551);--lime:#8fe3b8;--line:light-dark(#cfd2d8,#343a45);--link:light-dark(#0b6b66,#8fdcc8)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:800;text-wrap:balance}
+button,select,.btn{font:600 16px/1.2 Overpass,"Segoe UI",sans-serif;min-height:44px;border-radius:6px;cursor:pointer}
+:focus-visible{outline:3px solid #f64800;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#intro{height:380vh;position:relative;background:#040205}
+#film{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#040205;color:#fff;--mx:56vw;--my:56svh;--r:47vw;--l:73vw}
+.shot{position:absolute;inset:0;overflow:hidden}
+#s1{background:linear-gradient(#b9b8bc,#c6c5c8 60%,#b5b4b7);color:#12151c}
+#hands{position:absolute;inset:0;transform-origin:var(--mx) var(--my)}
+#hands .mo{position:absolute}
+#hr{width:var(--r);left:calc(var(--mx) + .6vw - var(--r)*.044);top:calc(var(--my) - var(--r)*.639);animation:inr 1.8s cubic-bezier(.2,.7,.2,1) both}
+#hl{width:var(--l);left:calc(var(--mx) - var(--l)*.803);top:calc(var(--my) - var(--l)*.104);animation:inl 1.8s cubic-bezier(.2,.7,.2,1) both}
+@keyframes inr{from{translate:11vw -7vw}}@keyframes inl{from{translate:-11vw 9vw}}
+#film header{position:absolute;z-index:5;top:0;left:0;right:0;padding:18px max(4vw,16px);display:flex;gap:22px;align-items:center;font-weight:600;color:#12151c}
+#film header b{font-weight:800;font-size:20px;margin-right:auto}#film header a{color:inherit;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}#film header a:hover{text-decoration:underline}
+.say{position:absolute;z-index:2;max-width:min(430px,88vw)}.say p{font-size:18px;margin-top:12px}
+#s1 .say{left:max(4vw,16px);top:calc(86px + 3svh)}
+h1.big{font-size:clamp(38px,5.2vw,68px);line-height:1;font-weight:800;margin:0}
+#s1 .row{margin-top:20px}#lead .solid{background:#0b6b66;color:#fff}#lead .line{background:transparent;color:#12151c;box-shadow:inset 0 0 0 1.5px #12151c}
+#s2{background:#040205}#s2 .mo{-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);position:absolute;height:112%;left:62%;top:-2%;transform-origin:42% 40%;max-width:none;translate:-50% 0}
+#s2 .say{left:0;bottom:12svh;background:#040205;padding:20px 24px 20px max(4vw,16px);max-width:min(340px,88vw)}
+#s3 .mo img{object-position:50% 42%}#s3 .mo{width:100%;height:100%;transform-origin:53% 46%}
+#s3 .say{left:0;bottom:12svh;background:#0b6b66;padding:22px 26px 22px max(4vw,16px)}
+#white{background:#eef1f3;opacity:0}
+@media(max-width:820px){#film{--mx:50vw;--my:69svh;--r:82vw;--l:95vw}#film header a{display:none}#film header a:last-child{display:inline-flex}#s1 .say{top:74px}.say p{font-size:17px}#s2 .mo{left:50%;height:80%}}
+@media(prefers-reduced-motion:reduce){#intro{height:auto}#film{position:relative}#s2,#s3,#white{display:none}}
+</style>
+<section id="intro" aria-label="Introduction"><div id="film">
+ <header><b>MediClinicTrack</b><a href="#clinics">All clinics</a><a href="#services">Services</a><a href="#demo">Booking system</a><a href="#track">Find a clinic</a></header>
+ <div class="shot" id="s3"><span class="mo" id="corr" data-m="corr" style="aspect-ratio:2828/3840"><img srcset="img/corr-s.webp 1031w, img/corr.webp 2828w" sizes="(max-width:820px) 100vw, 3840px" src="img/corr.webp" alt="Bright clinic corridor with a curved white reception desk and staff walking past"></span><div class="say"><h2>See the way in</h2><p>Move from the street to the ward in 3D before you leave home.</p></div></div>
+ <div class="shot" id="s2"><span class="mo" id="sil" data-m="sil" style="aspect-ratio:3072/3840"><img srcset="img/sil-s.webp 1120w, img/sil.webp 3072w" sizes="(max-width:820px) 100vw, 3840px" src="img/sil.webp" alt="Clinician in cap and mask pulling on a glove under a theatre lamp"></span><div class="say"><h2>Know before you go</h2><p>Hours, phone and location for each clinic, with the gaps clearly marked.</p></div></div>
+ <div class="shot" id="s1"><div id="hands"><span class="mo" id="hl" data-m="left" style="aspect-ratio:3451/4040"><img srcset="img/left-s.webp 1196w, img/left.webp 3451w" sizes="(max-width:820px) 100vw, 3840px" src="img/left.webp" alt="A bare hand reaching up"></span><span class="mo" id="hr" data-m="right" style="aspect-ratio:3840/3738"><img srcset="img/right-s.webp 1400w, img/right.webp 3840w" sizes="(max-width:820px) 100vw, 3840px" src="img/right.webp" alt="A blue-gloved hand reaching down to meet it"></span></div><div class="say" id="lead"><h1 class="big">Healthcare, connected.</h1><p>Find a government or private clinic in Greater Gaborone and see how to get there.</p><div class="row"><a class="btn solid" href="#track">Find a clinic</a><a class="btn line" href="#clinics">All 15 clinics</a></div></div></div>
+ <div class="shot" id="white"></div>
+</div></section>
+<script>{const $=s=>document.querySelector(s),I=$("#intro"),c=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){const run=()=>{const p=scrollY/(I.offsetHeight-innerHeight);if(p>1.3)return;const a=c(0,.34,p),o=1-c(.2,.36,p),b=c(.62,.76,p);
+$("#hands").style.transform=`scale(${1+a*2.1})`;$("#hr").style.transform=`translate(${a*16}vw,${-a*11}vw)`;$("#hl").style.transform=`translate(${-a*16}vw,${a*12}vw)`;$("#lead").style.opacity=1-c(.13,.21,p);window.__cov={left:o<=0,right:o<=0,sil:o>=1||b>=1,corr:b<=0||p>=1};$("#s1").style.opacity=o;$("#s1").style.visibility=o?"visible":"hidden";{const h=$("#film header").style,k=p>.28&&p<.69;h.color=k?"#fff":"#12151c";h.background=p<=.28?"transparent":k?"#040205":"#fff"}
+$("#sil").style.transform=`scale(${.92+c(.2,.76,p)*.75})`;$("#s2").style.opacity=1-b;$("#s2").style.visibility=b<1?"visible":"hidden";$("#s2 .say").style.opacity=c(.34,.42,p);
+$("#corr").style.transform=`scale(${1+Math.max(0,p-.62)**1.6*9})`;$("#s3 .say").style.opacity=c(.74,.8,p)*(1-c(.9,.95,p));$("#white").style.opacity=c(.93,1,p)};
+addEventListener("scroll",run,{passive:true});addEventListener("resize",run);run()}}</script>
+
+<style>
+#track{height:420vh;position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);background:var(--brick);color:#fff}
+#panel{padding:26px 24px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
+#panel h3{margin:0;font-size:22px;font-weight:800;line-height:1.1}
+#panel label{font-size:14px;display:block;margin-bottom:5px}
+#pick{width:100%;padding:0 12px;background:#fff;color:#160b05;border:0;font-size:16px}
+#name{font-size:34px;font-weight:800;line-height:1.05;text-wrap:balance}
+.btn{padding:0 13px}#panel dl{margin:0;display:grid;gap:8px;font-size:15px}#panel dt{font-size:13px;opacity:.85}#panel dd{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn{display:inline-flex;align-items:center;padding:0 15px;background:#fff;color:#0a5551;text-decoration:none;border:0}
+.btn.go{background:var(--lime);color:#160b05}.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
+#note{font-size:13px;margin-top:auto}
+#view{position:relative;overflow:hidden;background:#9cc3e2}
+#view canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#stops{position:absolute;left:16px;right:16px;bottom:18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border-radius:8px;overflow:hidden;max-width:640px;margin:auto}
+#stops button{border:0;background:transparent;color:#160b05;border-radius:0;padding:0 4px;position:relative;z-index:1}
+#stops button[aria-current=true]{background:var(--lime)}
+#bar{position:absolute;left:0;bottom:0;height:4px;background:#0b6b66;width:0;z-index:2}
+#fail{position:absolute;inset:0;background:#000;color:#fff;text-align:center;display:grid;align-content:center;gap:10px}#fail img{width:100%;display:block}
+.spin{position:absolute;left:51.8%;top:calc(50% - 10px);width:34px;height:34px;margin:-17px;border-radius:50%;background:repeating-conic-gradient(#fff 0 10deg,transparent 10deg 30deg);-webkit-mask:radial-gradient(transparent 9px,#000 10px);mask:radial-gradient(transparent 9px,#000 10px);animation:sp 1.2s steps(12) infinite}@keyframes sp{to{rotate:360deg}}
+@media(max-width:820px){#stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}#view{order:-1}
+#panel{padding:14px 16px 16px;gap:9px}#panel h3,#name,#note{display:none}#panel label{position:absolute;clip-path:inset(50%)}#panel dl{font-size:14px;grid-template-columns:repeat(2,minmax(0,1fr))}#stops{bottom:10px;left:10px;right:10px}#stops button{font-size:14px}}
+</style>
+<section id="track" aria-label="3D walk into a clinic"><div id="stage">
+ <div id="panel">
+  <h3>Find a clinic</h3>
+  <div><label for="pick">Choose a clinic in Greater Gaborone</label><select id="pick"></select></div>
+  <p id="name"></p>
+  <dl id="facts"></dl>
+  <div class="row"><button class="btn go" id="play">Walk inward</button><a class="btn" id="gmap" target="_blank" rel="noopener">Google Maps</a><a class="btn ghost" id="dir" target="_blank" rel="noopener">Directions</a></div>
+  <p id="note"></p>
+ </div>
+ <div id="view"><div id="fail"><img src="img/adam-s.webp" alt=""><i class="spin"></i><p>Opening the 3D clinic</p></div><div id="stops"><button data-t="0">Street</button><button data-t=".34">Gate</button><button data-t=".66">Reception</button><button data-t="1">Ward</button><span id="bar"></span></div></div>
+</div></section>
+
+<style>
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.in{max-width:1200px;margin:auto;display:grid;gap:26px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:40px}
+.list{margin:0;padding:0;list-style:none}.list li{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center}
+.list h4{margin:0;font-size:18px;line-height:1.25}.list p{font-size:15px;max-width:52ch}.list a{color:var(--link)}
+.list button{border:0;background:var(--brick);color:#fff;padding:0 14px}
+h3{font-size:22px;font-weight:800;margin-bottom:12px}
+#mapband{background:light-dark(#d9e9f5,#22303a)}#mapband iframe{width:100%;height:min(60vh,480px);border:0;border-radius:8px}
+.lime{background:var(--bg)}.lime p{max-width:62ch}.lime a{color:inherit}
+footer{background:var(--brick);color:#fff;padding:28px max(5vw,16px);font-size:14px}footer p{max-width:80ch;margin:auto;max-width:1200px}
+</style>
+<section class="band" id="mapband" hidden><div class="in"><h2 id="maphead"></h2><iframe id="mapframe" title="Google Map of the selected clinic" loading="lazy"></iframe></div></section>
+<section class="band" id="clinics"><div class="in"><h2>Ten government clinics, five private</h2><div class="two"><div><h3>Government</h3><ul class="list" id="gov"></ul></div><div><h3>Private</h3><ul class="list" id="pri"></ul></div></div></div></section>
+<style>
+#services{background:#7fd1ae;color:#160b05;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
+#services>div{padding:40px max(5vw,16px)}
+#services ul{list-style:none;margin:22px 0;padding:0;font-size:clamp(19px,2vw,24px);font-weight:800;line-height:1.2}#services li{border-top:2px solid #160b05;padding:10px 0}#services a{color:inherit}
+#refer{background:#08090b;color:#fff}.pic{display:grid;gap:14px;align-content:start}.pic .mo{aspect-ratio:4/3!important}
+#safe{background:#cbcbc9;color:#12151c;position:relative;padding-bottom:0}#safe .in{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:end}
+#safe dl{margin:20px 0 40px}#safe dt{font-weight:800;font-size:20px;margin-top:16px}#safe dd{margin:2px 0 0}
+#raised{width:100%;display:block;-webkit-mask:linear-gradient(transparent,#000 18%),linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);-webkit-mask-composite:source-in;mask:linear-gradient(transparent,#000 18%),linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent);mask-composite:intersect}
+.duo{display:grid;grid-template-columns:1fr 1fr}.duo .mo{height:clamp(260px,46vw,620px);aspect-ratio:auto!important}
+#booking{background:#000;color:#fff;text-align:center;padding:clamp(40px,6vw,80px) 0 clamp(48px,6vw,90px)}#booking .w{position:relative}#booking .spin{top:51.3%}#booking p{max-width:52ch;margin:14px auto 22px;padding:0 16px}
+@media(max-width:820px){#services,#safe .in{grid-template-columns:minmax(0,1fr)}#safe .in{gap:0}}
+</style>
+<section id="services"><span class="mo" data-m="collage" style="aspect-ratio:3072/3840"><img srcset="img/collage-s.webp 1120w, img/collage.webp 3072w" sizes="(max-width:820px) 100vw, 3840px" src="img/collage.webp" alt="Collage of a white-coated arm holding a stethoscope" loading="lazy"></span><div><h2>What government clinics offer</h2><ul><li>Immunisation and child care</li><li>Sexual and reproductive health</li><li>HIV and AIDS services</li><li>Mental health and rehabilitation</li><li>Treatment for minor illness</li><li>Laboratory and diagnostic tests</li><li>Pharmacy and dental care</li></ul><p>Smaller clinics offer fewer of these, so call first. Source: <a href="https://www.moh.gov.bw/clinics.html" target="_blank" rel="noopener">Ministry of Health</a></p></div></section>
+<section class="band" id="refer"><div class="in"><h2>If you need more than a clinic</h2><div class="two"><div class="pic"><span class="mo" data-m="scan" style="aspect-ratio:2744/3840"><img srcset="img/scan-s.webp 1000w, img/scan.webp 2744w" sizes="(max-width:820px) 100vw, 3840px" src="img/scan.webp" style="object-position:50% 42%" alt="Gloved hand pointing at a scan on a monitor" loading="lazy"></span><h3>Tests and scans</h3><p>Ask the clinic which tests it does on site. For others, ask where to go and whether you need a referral letter.</p></div><div class="pic"><span class="mo" data-m="back" style="aspect-ratio:2554/3840"><img srcset="img/back-s.webp 931w, img/back.webp 2554w" sizes="(max-width:820px) 100vw, 3840px" src="img/back.webp" style="object-position:50% 78%" alt="Surgeon seen from behind under theatre lamps" loading="lazy"></span><h3>Hospital care</h3><p>Gaborone clinics can refer patients to Princess Marina Hospital. Take your medical card and any medicine you are using.</p></div></div></div></section>
+<section class="band" id="safe"><div class="in"><div><h2>Keep everyone safe inside</h2><dl><dt>Clean your hands</dt><dd>Wash or sanitise when you arrive and when you leave.</dd><dt>Cover a cough</dt><dd>Ask for a mask at reception if you are coughing.</dd><dt>Speak up early</dt><dd>Tell staff at once about fever with a rash, trouble breathing or heavy bleeding.</dd></dl></div><span class="mo" id="raised" data-m="raised" style="aspect-ratio:3840/3174"><img srcset="img/raised-s.webp 1400w, img/raised.webp 3840w" sizes="(max-width:820px) 100vw, 3840px" src="img/raised.webp" alt="Two raised hands in teal gloves" loading="lazy"></span></div></section>
+<div class="duo"><span class="mo" data-m="mask" style="aspect-ratio:3840/3840"><img srcset="img/mask-s.webp 1400w, img/mask.webp 3840w" sizes="(max-width:820px) 100vw, 3840px" src="img/mask.webp" alt="Clinician in blue gown fitting a mask" style="object-position:45% 70%" loading="lazy"></span><span class="mo" data-m="pull" style="aspect-ratio:2880/3840"><img srcset="img/pull-s.webp 1050w, img/pull.webp 2880w" sizes="(max-width:820px) 100vw, 3840px" src="img/pull.webp" alt="Blue glove being stretched over a hand" style="object-position:50% 45%" loading="lazy"></span></div>
+<section id="booking"><div class="w"><span class="mo" data-m="adam" style="aspect-ratio:3840/1331"><img srcset="img/adam-s.webp 1400w, img/adam.webp 3840w" sizes="(max-width:820px) 100vw, 3840px" src="img/adam.webp" alt="Two hands reaching for each other with a loading symbol between them" loading="lazy"></span><i class="spin"></i></div><h2>Online booking is not open at these clinics yet</h2><p>It starts once each clinic confirms its appointment types, staff and times. Until then, call or walk in.</p><div class="row" style="justify-content:center"><a class="btn" href="#clinics">See phone numbers</a><a class="btn ghost" href="#demo">Try the booking system</a></div></section>
+<section class="band" id="demo"><div class="in"><div><h2>Try the booking system</h2><p style="max-width:64ch;margin:10px 0 20px">Sign in as a patient, receptionist, clinician, manager or administrator and follow one visit from booking to follow-up. The clinic and the people are made up. Do not enter real patient details.</p><a class="btn" style="background:#0b6b66;color:#fff" href="/app">Open the booking system</a></div></div></section>
+
+<style>.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}.split>div{padding:48px max(5vw,16px);align-self:center;display:grid;gap:18px}.split .mo{min-height:100%}.split a{color:inherit}
+#who{background:#0b5060;color:#fff}#how{background:#56b8aa;color:#170706}@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}#who .mo{order:-1}.split .mo{aspect-ratio:auto!important;width:100%;height:112vw;min-height:0}}</style>
+<section class="split" id="who"><div><h2>Government or private?</h2><div><h3>Government clinics</h3><p>The Ministry of Health gives standard hours as weekdays, 7:30am to 4:30pm, with a nurse on call outside them. Some clinics run 24 hours. A general consultation is P5 for citizens, and free for under-fives and over-65s. <a href="https://www.moh.gov.bw/clinics.html" target="_blank" rel="noopener">Ministry of Health</a></p></div><div><h3>Private clinics</h3><p>Each one sets its own fees. Before you go, ask the price and whether it takes your medical aid.</p></div><div><h3>In an emergency</h3><p>Call 997.</p></div></div><span class="mo" data-m="nhs" style="aspect-ratio:2560/3840"><img srcset="img/nhs-s.webp 933w, img/nhs.webp 2560w" sizes="(max-width:820px) 100vw, 3840px" src="img/nhs.webp" alt="Collage of a surgeon seen from behind, tying a mask" loading="lazy"></span></section>
+<section class="split" id="how"><span class="mo" data-m="shake" style="aspect-ratio:2470/3840"><img srcset="img/shake-s.webp 901w, img/shake.webp 2470w" sizes="(max-width:820px) 100vw, 3840px" src="img/shake.webp" alt="Two hands gripping each other firmly, printed in red and grey" loading="lazy"></span><div><h2>How these 15 were chosen</h2><p>This is a working shortlist, not an official ranking.</p><p>Government clinics were picked for 24-hour listings first, then for spread across the city and Tlokweng.</p><p>Private clinics come from the pilot list and have a current Google Maps listing.</p><p>Each clinic still has to confirm its own details.</p></div></section>
+
+<footer><p>Addresses, hours and phone numbers: Google Maps, checked 15 December 2026. The 3D scenes are models, not photographs. Photographs are illustrative and do not show these clinics or their staff. Interiors are illustrative and do not show any clinic's real floor plan.</p></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>{
+const $=s=>document.querySelector(s);
+// m = exterior model, w = ward type, k = exterior confirmed by a photo that shows the clinic's sign
+const C=[
+["g","Mafitlhakgosi Clinic","Tlokweng","Open 24 hours","+267 392 8563","ChIJxxPme0Jcux4RbpP24dRbxtE",-24.655531,25.9708695,"maf","mat","A reviewer reports a maternity ward.",1],
+["g","Julia Molefhe Clinic","Block 9, Gaborone","Open 24 hours","+267 390 9301","ChIJteklxmFaux4R0IiyvvDtrMg",-24.6610992,25.8716229,"green","obs","24-hour consultations. Other services may keep day hours."],
+["g","Extension 2 Clinic","Balebi, Extension 2","Open 24 hours","","ChIJu67i2VVbux4R4mP6WZ5lGr4",-24.6612761,25.9171478,"guard","obs","A reviewer says only emergencies are seen after midnight."],
+["g","Gaborone West Clinic","Gaborone West","Listed as open 24 hours","+267 75 613 813","ChIJuc-OyVlaux4RCN2utI7VsOE",-24.6601583,25.8863093,"green","mat","In 2022 the ministry said maternity was 24-hour and outpatients 7:30am to 4:30pm."],
+["g","Village Clinic (Extension 15)","Maratadiba, The Village","Open 24 hours","","ChIJ_R4BqYxbux4RhSDOTIlrTRs",-24.6686771,25.9406558,"guard","obs","Mondays are reported as the busiest day."],
+["g","Old Naledi Clinic","Old Naledi","Hours not listed","+267 72 430 446","ChIJib2kCi1aux4R_3HSi7ZqDfw",-24.6896914,25.8966948,"guard","mat","Maternity was reported as 24-hour in 2013. Confirm current hours."],
+["g","Tlokweng Main Clinic","Tlokweng","Weekdays, 7:30am to 4:30pm","+267 392 8596","ChIJabcXQA1cux4RSnUdqdv3qog",-24.6674189,25.9572092,"green","obs",""],
+["g","Bontleng Clinic","Independence Ave, Bontleng","Hours not listed","","ChIJn9GEHABbux4RJUUSkU1dnlc",-24.6677271,25.9160158,"guard","obs",""],
+["g","Broadhurst 3 Clinic","Broadhurst","Hours not listed","","ChIJV5hCfQBbux4Rl2C_LnMEOeg",-24.6203341,25.9344634,"green","obs",""],
+["g","Broadhurst 2 Clinic","Broadhurst","Hours not listed","","ChIJ_RQZH2pbux4R3qtRd5se0Ug",-24.6284285,25.9287706,"guard","obs","Google lists it as “Broadhurst 11”. Nearby Broadhurst pins conflict, so confirm the location."],
+["p","MultiCare Medical Centre","Plot 8003 Mmaseroka Rd, Lenganeng","Mon to Fri 8am to 6pm, Sat 9am to 1pm","+267 77 829 279","ChIJm0e3MDhcux4Rya0NsrhWJtY",-24.6593257,25.9793146,"mall","con","Inside a shopping mall."],
+["p","AO Broadhurst Clinic","Plot 17945, Broadhurst","Mon to Fri 8am to 7pm, Sat 9am to 3pm, Sun 9am to 1pm","+267 396 0160","ChIJz-yj-1Bbux4RYmja_U7ZRW4",-24.6269274,25.9366594,"mall","con",""],
+["p","First Care Clinic","Plot 3417, Extension 12","Mon to Fri 8am to 5pm, Sat 8am to 12pm","+267 72 695 252","ChIJGylDKM1bux4RY8NP3Q0SkEs",-24.6704418,25.9261613,"gable","con",""],
+["p","Atlega Health Center","Plot 50370, Acumen Park","Mon to Fri 8am to 6pm","+267 74 333 888","ChIJQ2lHy79bux4RfxrxQaq467I",-24.6773623,25.9241985,"mall","con",""],
+["p","Sebele Private Clinic","Sebele Centre","Hours not listed","+267 390 1774","ChIJSXFDCN5bux4RqueZQ_PY5fE",-24.6053255,25.9323304,"mall","con","A reviewer reports GP and dental services. Google lists it as “Private Clinic”."]
+].map(a=>({own:a[0],n:a[1],a:a[2],h:a[3],p:a[4],id:a[5],la:a[6],lo:a[7],m:a[8],w:a[9],x:a[10],k:a[11]}));
+const gurl=c=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.n+" Gaborone")}&query_place_id=${c.id}`;
+const durl=c=>`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(c.n+" Gaborone")}&destination_place_id=${c.id}`;
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+// Google's map frame works on your own site; claude.ai blocks outside frames, so there the links are used.
+const hosted=!!window.claude||/claude/.test(location.hostname)||window.self!==window.top;
+let cur=0,build=()=>{};
+$("#pick").innerHTML=["g","p"].map(o=>`<optgroup label="${o=="g"?"Government":"Private"}">${C.map((c,i)=>c.own==o?`<option value="${i}">${c.n}</option>`:"").join("")}</optgroup>`).join("");
+for(const [o,s] of [["g","#gov"],["p","#pri"]])$(s).innerHTML=C.map((c,i)=>c.own==o?`<li><div><h4>${c.n}</h4><p>${c.a}. ${c.h}.${c.p?" "+c.p+".":""} ${c.x} <a href="${gurl(c)}" target="_blank" rel="noopener">Google Maps</a></p></div><button data-i="${i}" aria-label="Walk into ${c.n}">Walk in</button></li>`:"").join("");
+const top0=()=>$("#track").offsetTop,span=()=>$("#track").offsetHeight-innerHeight;
+const T=()=>Math.max(0,Math.min(1,(scrollY-top0())/span()));
+const goT=t=>scrollTo({top:top0()+t*span(),behavior:"instant"});
+function choose(i){cur=+i;const c=C[cur];$("#pick").value=cur;$("#name").textContent=c.n;
+ $("#facts").innerHTML=[["Type",c.own=="g"?"Government clinic":"Private clinic"],["Address",c.a],["Hours",c.h],["Phone",c.p||"Not listed"]].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("");
+ $("#gmap").href=gurl(c);$("#dir").href=durl(c);
+ $("#note").textContent=c.k?"Gate and sign modelled from a photo of this clinic. Interior is illustrative.":"General local clinic model. This building still needs its own photo.";
+ if(!hosted){$("#mapband").hidden=false;$("#maphead").textContent=c.n+" on Google Maps";$("#mapframe").src=`https://www.google.com/maps?q=${c.la},${c.lo}&z=16&output=embed`}
+ build(c)}
+// scroll-driven walk
+let playing=0;
+const stopPlay=()=>{playing=0;$("#play").textContent="Walk inward"};
+function play(){if(playing)return stopPlay();if(calm)return goT(1);if(T()>.97)goT(0);playing=1;$("#play").textContent="Pause";let l=performance.now(),t=T();
+ const f=n=>{if(!playing)return;t+=Math.min(60,n-l)/17000;l=n;goT(Math.min(1,t));t>=1?stopPlay():requestAnimationFrame(f)};requestAnimationFrame(f)}
+$("#play").onclick=play;
+for(const e of ["wheel","touchmove"])addEventListener(e,()=>playing&&stopPlay(),{passive:true});
+$("#pick").onchange=e=>{stopPlay();choose(e.target.value);goT(0)};
+$("#clinics").onclick=e=>{const b=e.target.closest("button");if(b){stopPlay();choose(b.dataset.i);goT(0);play()}};
+let glide=0;
+$("#stops").onclick=e=>{const b=e.target.closest("button");if(!b)return;stopPlay();const z=+b.dataset.t,a=T(),s=performance.now(),id=++glide;if(calm)return goT(z);
+ const f=n=>{if(id!=glide)return;const u=Math.min(1,(n-s)/2200),q=u*u*(3-2*u);goT(a+(z-a)*q);u<1&&requestAnimationFrame(f)};requestAnimationFrame(f)};
+addEventListener("wheel",()=>glide++,{passive:true});
+function marks(t){$("#bar").style.width=t*100+"%";const b=[...document.querySelectorAll("#stops button")];let k=t<.2?0:t<.52?1:t<.82?2:3;b.forEach((x,i)=>x.setAttribute("aria-current",i==k))}
+
+try{
+const R=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
+R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
+$("#view").prepend(R.domElement);$("#fail").remove();
+const S=new THREE.Scene();S.fog=new THREE.Fog(0xa9c4d8,70,210);
+const cam=new THREE.PerspectiveCamera(58,1,.08,400);
+S.add(new THREE.HemisphereLight(0xdcecff,0xb89478,.9));
+const sun=new THREE.DirectionalLight(0xfff0d6,1.2);sun.position.set(-24,34,36);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-38,right:38,top:34,bottom:-34,near:1,far:120});sun.shadow.bias=-.0006;sun.shadow.normalBias=.05;S.add(sun);
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+function tex(w,h,draw,rx,ry){const c=document.createElement("canvas");c.width=w;c.height=h;draw(c.getContext("2d"),w,h);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;if(rx){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry)}return t}
+const bricks=(cols,mort)=>(g,w,h)=>{g.fillStyle=mort;g.fillRect(0,0,w,h);const bw=w/4,bh=h/8;for(let r=0;r<8;r++)for(let i=-1;i<5;i++){g.fillStyle=cols[rnd()*cols.length|0];const x=i*bw+(r%2)*bw/2;g.fillRect(x+2,r*bh+2,bw-4,bh-4);if(i==-1||i==4)continue}};
+const red=["#b4583f","#a94f38","#bd6147","#a24a35","#b75b42"],dk=["#5b2a20","#7a3023","#42231d","#8d3526","#352320","#6a2a1f"];
+// textures are laid out in metres: 1 texture = 1 unit of uv
+const mat=(o)=>new THREE.MeshLambertMaterial(o);
+const tBrick=tex(256,256,bricks(red,"#c79a86"),1,1),tDark=tex(256,256,bricks(dk,"#857b74"),1,1);
+const tRib=tex(64,16,(g,w,h)=>{g.fillStyle="#fff";g.fillRect(0,0,w,h);for(let i=0;i<4;i++){g.fillStyle="#c4c4c4";g.fillRect(i*16,0,4,h);g.fillStyle="#e4e4e4";g.fillRect(i*16+4,0,3,h)}},1,1);
+const tPave=tex(256,256,(g,w,h)=>{g.fillStyle="#8f7d72";g.fillRect(0,0,w,h);for(let r=0;r<16;r++)for(let i=-1;i<8;i++){g.fillStyle=["#b29a8b","#a88f80","#b8a294","#a08a7e"][rnd()*4|0];g.fillRect(i*32+(r%2)*16+1,r*16+1,30,14)}},1,1);
+const tSand=tex(512,512,(g,w,h)=>{g.fillStyle="#c9a27c";g.fillRect(0,0,w,h);for(let i=0;i<5000;i++){g.fillStyle=["#bd946d","#d4b08c","#c39b76","#b58a63"][rnd()*4|0];g.globalAlpha=.5;g.fillRect(rnd()*w,rnd()*h,2+rnd()*5,1+rnd()*3)}for(let i=0;i<60;i++){g.globalAlpha=.13;g.fillStyle="#8a8f4c";g.beginPath();g.ellipse(rnd()*w,rnd()*h,10+rnd()*28,6+rnd()*14,0,0,7);g.fill()}},9,9);
+const tFloor=tex(128,128,(g,w,h)=>{g.fillStyle="#a9a297";g.fillRect(0,0,w,h);g.fillStyle="#d8d1c4";g.fillRect(2,2,w-3,h-3)},1,1);
+const tCeil=tex(128,128,(g,w,h)=>{g.fillStyle="#bdbab2";g.fillRect(0,0,w,h);g.fillStyle="#efede7";g.fillRect(2,2,w-3,h-3)},1,1);
+const tBreeze=tex(64,64,(g,w,h)=>{g.fillStyle="#d8c6b4";g.fillRect(0,0,w,h);g.fillStyle="#6d4a3c";for(const[x,y]of[[16,16],[48,16],[16,48],[48,48]]){g.beginPath();g.arc(x,y,10,0,7);g.fill()}g.strokeStyle="#d8c6b4";g.lineWidth=5;g.beginPath();g.moveTo(0,0);g.lineTo(64,64);g.moveTo(64,0);g.lineTo(0,64);g.stroke()},1,1);
+const M={brick:mat({map:tBrick}),rail:mat({color:0x26282b}),white:mat({color:0xf3f1ec}),cream:mat({color:0xe3d3b6}),pink:mat({color:0xb98a7c}),glass:new THREE.MeshPhongMaterial({color:0x2c3d49,shininess:110,specular:0xaaccee}),
+ pave:mat({map:tPave}),sand:mat({map:tSand}),tar:mat({color:0x6d6a68}),conc:mat({color:0xc9c4ba}),roofG:mat({map:tRib,color:0x2c9a58,side:2}),roofW:mat({map:tRib,color:0xf1f3f3,side:2}),roofD:mat({map:tRib,color:0x4d7266,side:2}),breeze:mat({map:tBreeze}),trunk:mat({color:0x6b4f3a}),tyre:mat({color:0x1d1d1f}),hub:mat({color:0xc4c7ca}),
+ steel:new THREE.MeshPhongMaterial({color:0xc9ced2,shininess:80}),grey:mat({color:0x9a9d9e})};
+const leaf=[0x4f7a34,0x5c8a3c,0x3f6a2d,0x6b9446].map(c=>mat({color:c,flatShading:true})),flame=mat({color:0xd1432a,flatShading:true});
+// interior materials glow slightly, as rooms are lit from inside
+const im=(c,map)=>mat({color:c,map:map||null,emissive:c,emissiveIntensity:.3,emissiveMap:map||null});
+const I={wall:im(0xe6e0d2),wallB:im(0xdfe9e6),grey:im(0xb9b5aa),floor:im(0xffffff,tFloor),ceil:im(0xffffff,tCeil),dark:im(0xffffff,tDark),white:im(0xf7f6f2),strip:im(0xbfc98e),exit:im(0x12a06a),scrub:im(0x274f9e),lime:im(0xb9c92a),black:im(0x3a3d42),wood:im(0x6b3e29),sheet:im(0xf4f7f8),blue:im(0x5d9dbd),teal:im(0x4da08f),steel:im(0xc3c9cd),pinkc:im(0xd98fa0),light:new THREE.MeshBasicMaterial({color:0xffffff}),screen:new THREE.MeshLambertMaterial({color:0xdff0f5,transparent:true,opacity:.2,side:2,depthWrite:false}),skirt:im(0x56515e),sky:new THREE.MeshBasicMaterial({color:0xcfe6f5})};
+
+let G;
+function add(geo,m,x=0,y=0,z=0,o={}){const q=new THREE.Mesh(geo,m);q.position.set(x,y,z);if(o.ry)q.rotation.y=o.ry;if(o.rx)q.rotation.x=o.rx;if(o.rz)q.rotation.z=o.rz;q.castShadow=o.c!==0;q.receiveShadow=true;(o.g||G).add(q);return q}
+// box with uv in metres so bricks and tiles keep one scale; s = texture size in metres
+function box(w,h,d,m,x,y,z,o={}){const g=new THREE.BoxGeometry(w,h,d);if(m.map){const s=o.s||1,u=g.attributes.uv,f=[[d,h],[d,h],[w,d],[w,d],[w,h],[w,h]];for(let i=0;i<24;i++){const k=f[i/4|0];u.setXY(i,u.getX(i)*k[0]/s,u.getY(i)*k[1]/s)}}return add(g,m,x,y+h/2,z,o)}
+const cyl=(r,h,m,x,y,z,o={})=>add(new THREE.CylinderGeometry(o.r2??r,r,h,o.n||14),m,x,y+h/2,z,o);
+function faces(qs,m,x,y,z,o={}){const P=[],U=[],v=a=>new THREE.Vector3(...a);for(const q of qs){const p=q.map(v),dir=p[1].clone().sub(p[0]).normalize(),idx=p.length==4?[0,1,2,0,2,3]:[0,1,2];for(const i of idx){const r=p[i].clone().sub(p[0]),u=r.dot(dir);P.push(p[i].x,p[i].y,p[i].z);U.push(u*.6,r.addScaledVector(dir,-u).length())}}
+ const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(P,3));g.setAttribute("uv",new THREE.Float32BufferAttribute(U,2));g.computeVertexNormals();return add(g,m,x,y,z,o)}
+// hipped roof: base w×d up to w2×d2 at height h
+function hip(w,d,w2,d2,h,m,x,y,z){const a=w/2,b=d/2,c=w2/2,e=d2/2;box(w,.16,d,m==M.roofG?M.trunk:M.grey,x,y-.16,z);return faces([[[-a,0,b],[a,0,b],[c,h,e],[-c,h,e]],[[a,0,b],[a,0,-b],[c,h,-e],[c,h,e]],[[a,0,-b],[-a,0,-b],[-c,h,-e],[c,h,-e]],[[-a,0,-b],[-a,0,b],[-c,h,e],[-c,h,-e]],[[-c,h,e],[c,h,e],[c,h,-e],[-c,h,-e]]],m,x,y,z)}
+// gable whose ridge runs along x ("x") or z ("z")
+function gable(w,d,h,m,wall,x,y,z,ax,ov=.5){if(ax=="z"){const a=w/2+ov,b=d/2+ov,dy=-h*ov/(w/2);faces([[[-a,dy,b],[-a,dy,-b],[0,h,-b],[0,h,b]],[[a,dy,-b],[a,dy,b],[0,h,b],[0,h,-b]]],m,x,y+.08,z);faces([[[-w/2,0,d/2],[w/2,0,d/2],[0,h,d/2]],[[w/2,0,-d/2],[-w/2,0,-d/2],[0,h,-d/2]]],wall,x,y,z)}
+ else{const a=w/2+ov,b=d/2+ov*.6,dy=-h*.6*ov/(d/2);faces([[[-a,dy,b],[a,dy,b],[a,h,0],[-a,h,0]],[[a,dy,-b],[-a,dy,-b],[-a,h,0],[a,h,0]]],m,x,y+.08,z);faces([[[w/2,0,d/2],[w/2,0,-d/2],[w/2,h,0]],[[-w/2,0,-d/2],[-w/2,0,d/2],[-w/2,h,0]]],wall,x,y,z)}}
+function win(x,y,z,w,h,fr=M.white){box(w,h,.06,M.glass,x,y,z+.02);box(w+.14,.08,.12,fr,x,y-.08,z+.04);box(w+.1,.07,.1,fr,x,y+h,z+.04);for(const i of[-.5,-.12,.2,.5])box(.06,h,.1,fr,x+w*i,y,z+.04);box(w,.05,.1,fr,x,y+h*.72,z+.04)}
+function ac(x,y,z){box(.95,.68,.34,M.white,x,y,z+.2);const c=add(new THREE.CylinderGeometry(.24,.24,.03,20),M.rail,x-.14,y+.34,z+.385,{rx:Math.PI/2});box(.05,.3,.3,M.rail,x-.35,y-.2,z+.16);box(.05,.3,.3,M.rail,x+.35,y-.2,z+.16)}
+// facade wall at z=0 with a door gap; leaves the way in open
+function front(W,H,m,D,s=1){const q=2.4;box((W-q)/2,H,.3,m,-(W+q)/4,0,0,{s});box((W-q)/2,H,.3,m,(W+q)/4,0,0,{s});box(q,H-2.5,.3,m,0,2.5,0,{s});box(.3,H,D,m,-W/2+.15,0,-D/2,{s});box(.3,H,D,m,W/2-.15,0,-D/2,{s});box(W,H,.3,m,0,0,-D,{s});
+ for(const x of[-1.25,1.25])box(.1,2.5,.4,M.white,x,0,0);box(2.6,.1,.4,M.white,0,2.5,0);for(const k of[-1,1])box(.06,2.35,1.05,M.glass,k*1.2,.05,.65,{ry:k*.12})}
+const blob=[0,1,2].map(()=>{const g=new THREE.IcosahedronGeometry(1,2),p=g.attributes.position,h={};for(let i=0;i<p.count;i++){const k=[p.getX(i),p.getY(i),p.getZ(i)].map(v=>v.toFixed(2)).join(),q=h[k]??(h[k]=.78+rnd()*.44);p.setXYZ(i,p.getX(i)*q,p.getY(i)*q,p.getZ(i)*q)}g.computeVertexNormals();return g});
+function tree(x,z,s,flat,fl){cyl(.17*s,2.8*s,M.trunk,x,0,z,{r2:.1*s,n:8});for(let i=0;i<4;i++){const a=i*1.6+rnd(),b=cyl(.09*s,1.5*s,M.trunk,x+Math.cos(a)*.45*s,1.9*s,z+Math.sin(a)*.45*s,{r2:.05*s,n:6});b.rotation.set(Math.sin(a)*.6,0,-Math.cos(a)*.6)}
+ const n=flat?22:30;for(let i=0;i<n;i++){const a=rnd()*6.3,v=rnd(),r=(flat?2.9:1.75*Math.sin(.5+v*2.3))*s*Math.sqrt(rnd()),q=add(blob[i%3].clone(),fl&&i%3==0?flame:leaf[rnd()*4|0],x+Math.cos(a)*r,(flat?3.2+v*.35:2.7+v*2.3)*s,z+Math.sin(a)*r),k=(.45+rnd()*.4)*s;q.scale.set(k*1.2,k*(flat?.42:.8),k*1.2);q.rotation.y=a}}
+function prof(pts,w,m,o){const s=new THREE.Shape();pts.forEach((p,i)=>i?s.lineTo(...p):s.moveTo(...p));const g=new THREE.ExtrudeGeometry(s,{depth:w-.16,bevelEnabled:true,bevelThickness:.08,bevelSize:.07,bevelSegments:3});g.translate(0,0,-(w-.16)/2);return add(g,m,0,0,0,o)}
+const paint=c=>new THREE.MeshPhongMaterial({color:c,shininess:70,specular:0x666666});
+function car(x,z,ry,c,kind="car"){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;G.add(g);const o={g},p=paint(c);let wb=1.35;
+ if(kind=="van"){wb=1.6;prof([[-2.4,.4],[2.4,.4],[2.45,1.05],[1.75,1.3],[1.05,2.25],[-2.4,2.3]],1.9,p,o);prof([[1.12,1.35],[1.68,1.35],[1.1,2.08],[.2,2.08],[.2,1.35]],1.94,M.glass,o);for(const k of[-1,1]){box(3,.16,.03,mat({color:0xc22a22}),-.75,1.02,k*1.05,o);box(.5,.15,.03,mat({color:0xc22a22}),-1.2,1.65,k*1.05,o);box(.15,.5,.03,mat({color:0xc22a22}),-1.2,1.475,k*1.05,o)}box(.3,.16,1.2,mat({color:0x2a62c9,emissive:0x1b44a0}),.6,2.32,0,o)}
+ else if(kind=="bakkie"){wb=1.5;prof([[-2.4,.45],[2.35,.45],[2.35,.95],[1.35,1.05],[.8,1.65],[-.3,1.68],[-.4,1.0],[-2.4,1.0]],1.65,p,o);prof([[-.22,1.08],[1.15,1.08],[.74,1.56],[-.22,1.58]],1.69,M.glass,o)}
+ else{prof([[-2.15,.38],[2.15,.38],[2.15,.78],[1.15,.95],[.45,1.42],[-1.05,1.44],[-1.8,.98],[-2.15,.92]],1.62,p,o);prof([[-1.55,.98],[.95,.98],[.38,1.35],[-1,1.37]],1.66,M.glass,o)}
+ for(const a of[-1,1])for(const b of[-1,1]){add(new THREE.CylinderGeometry(.34,.34,.24,18),M.tyre,a*wb,.34,b*.78,{g,rx:Math.PI/2});add(new THREE.CylinderGeometry(.19,.19,.26,12),M.hub,a*wb,.34,b*.78,{g,rx:Math.PI/2})}}
+function sign(lines,w,h,x,y,z,bg="#f4f3ee"){const t=tex(1024,Math.round(1024*h/w),(g,W,H)=>{g.fillStyle=bg;g.fillRect(0,0,W,H);g.strokeStyle="#8b8b88";g.lineWidth=10;g.strokeRect(5,5,W-10,H-10);g.textAlign="center";g.textBaseline="middle";const tot=lines.reduce((a,l)=>a+l[1],0);let yy=0;for(const l of lines){const hh=H*l[1]/tot;if(l[3]){g.fillStyle=l[3];g.fillRect(10,yy,W-20,hh-8)}let f=hh*.68;do{g.font=`800 ${f}px Overpass,Arial,sans-serif`;f*=.95}while(g.measureText(l[0]).width>W*.92);g.fillStyle=l[2];g.fillText(l[0],W/2,yy+hh/2+4);yy+=hh}});
+ box(w+.08,h+.08,.06,M.grey,x,y-.04,z-.04);add(new THREE.PlaneGeometry(w,h),mat({map:t,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.22}),x,y+h/2,z+.005,{c:0})}
+function rails(x0,x1,z,h=1.5,y=.1){const n=Math.round((x1-x0)/.16),g=new THREE.InstancedMesh(new THREE.BoxGeometry(.035,h,.035),M.rail,n),m=new THREE.Matrix4();for(let i=0;i<n;i++){m.setPosition(x0+(i+.5)*(x1-x0)/n,y+h/2,z);g.setMatrixAt(i,m)}g.castShadow=true;G.add(g);for(const q of[.2,h-.15])box(x1-x0,.05,.05,M.rail,(x0+x1)/2,y+q,z)}
+const pier=(x,z,h=1.9,m=M.brick)=>{box(.62,h,.62,m,x,0,z);faces([[[-.38,0,.38],[.38,0,.38],[0,.24,0]],[[.38,0,.38],[.38,0,-.38],[0,.24,0]],[[.38,0,-.38],[-.38,0,-.38],[0,.24,0]],[[-.38,0,-.38],[-.38,0,.38],[0,.24,0]]],M.white.clone(),x,h,z).material.side=2};
+function lamp(x,z){cyl(.07,8,M.grey,x,0,z,{r2:.05});box(1,.12,.35,M.grey,x,8,z)}
+function ground(){add(new THREE.PlaneGeometry(260,260),M.sand,0,-.03,0,{rx:-Math.PI/2,c:0});box(260,.02,8,M.tar,0,-.02,33,{c:0});for(let i=-14;i<14;i++)box(2.2,.02,.12,M.white,i*5,.005,33,{c:0});box(260,.1,1.8,M.conc,0,-.02,27.6,{c:0})}
+const drive=(w=6,z0=-.2,z1=26.6,x=0)=>box(w,.03,z1-z0,M.pave,x,0,(z0+z1)/2,{c:0,s:1.6});
+const back=(a)=>a.forEach(t=>tree(...t));
+
+const ext={
+green(c){ // red brick, green ribbed roof with raised gablet, breeze-block wall
+ drive(5.4);front(20,3,M.brick,33);hip(24.5,38,9,20,2.1,M.roofG,0,3.15,-16.2);gable(8.4,16,2.5,M.roofG,M.brick,0,4.9,-13,"z",.9);
+ for(const x of[-9.6,-6.4,-3.2,3.2,6.4,9.6])box(.5,3.1,.5,M.brick,x,0,2);
+ for(const x of[-7.6,-4.6,4.6,7.6])win(x,1.35,.15,1.5,1,M.white);
+ box(13,2.8,9,M.brick,-18.5,0,-5);hip(15.5,11.5,9,1,1.7,M.roofG,-18.5,2.95,-5);win(-21,1.2,-.5,1.5,1);win(-16,1.2,-.5,1.5,1);
+ add(new THREE.SphereGeometry(.5,20,8,0,6.3,0,1.1),M.white,2.2,2.35,2.6,{rx:1.1});M.white.side=2;
+ for(const s of[-1,1]){box(19,1.35,.3,M.brick,s*12.6,0,14);box(19,.36,.22,M.breeze,s*12.6,1.35,14,{s:.36});box(19,.1,.34,M.brick,s*12.6,1.7,14);for(let i=0;i<6;i++)pier(s*(3.2+i*3.75),14,1.85)}
+ sign([[c.n.toUpperCase(),3,"#1d7a44"],["GOVERNMENT CLINIC",1.6,"#fff","#1d7a44"]],2.95,1,5.07,.4,14.19);lamp(15,9);car(9,7.5,.2,0xeeeeec,"van");car(-9,8,3,0xdfe2e4);
+ back([[-20,20,1.5,1],[19,19,1.45,1],[-26,4,1.6],[24,-4,1.5],[-13,-32,2],[15,-38,2.1],[-30,-20,2]])},
+guard(c){ // brick piers, white-roofed guard house, big white ribbed roofs, ambulance in the yard
+ drive(7,-.2,20);front(19,3.3,M.cream,33);hip(22.5,36,17,30,1.1,M.roofW,0,3.4,-16.2);box(16,1.3,28,M.cream,0,4.3,-16.5);hip(19,31,7,20,1.6,M.roofW,0,5.7,-16.5);
+ for(const x of[-7,-4.2,4.2,7])win(x,1.3,.15,1.6,1.05);box(5,.18,3,M.roofW,0,2.9,1.6);for(const x of[-2.2,2.2])cyl(.08,2.9,M.grey,x,0,2.9);
+ box(9,3,12,M.pink,-17,0,-3);gable(9,12,2,M.roofW,M.roofW,-17,3,-3,"z",.5);
+ box(3.6,2.5,3.2,M.brick,-6.6,0,12.6);hip(5.2,4.8,.1,.1,1.35,M.roofW,-6.6,2.65,12.6);win(-6.6,1,14.2,1.9,1.1);
+ for(const x of[-4,4])pier(x,14,2.1);box(6.5,1.65,.3,M.brick,7.4,0,14);pier(10.8,14,2.1);rails(11.2,22,14,1.6);for(const x of[14.6,18.2,22])pier(x,14,2.1);box(13,1.5,.3,M.brick,-15.2,0,14);for(const x of[-12,-17,-22])pier(x,14,1.8);
+ const g=G;G=new THREE.Group();G.position.set(3.65,0,13.8);G.rotation.y=1.35;g.add(G);rails(0,3,0,1.7);G=g;
+ sign([[c.n.toUpperCase(),2.4,"#1a4f7c"],["GOVERNMENT CLINIC",1.4,"#fff","#2f86c4"]],3.4,1.2,7.3,.45,14.2);
+ car(-5.6,6.5,-1.35,0xf6f6f4,"van");car(-8.6,5,-1.4,0xc9d3d8,"bakkie");car(9.5,19.5,1.85,0xa9b0b6);car(14,19.2,1.7,0xc6c3b4);car(-12,19.5,.1,0x777c80,"bakkie");car(14,9,1.6,0xb1221f);
+ back([[-11.5,3,1.25,0,1],[15,11,1.25,1],[21,10,1.2,1],[-28,10,1.5],[-31,-6,1.8],[24,-12,1.8],[-12,-38,2]])},
+maf(c){ // from the photo: brick pier with notice board, barred fence, welcome sign, paved yard, dark green roofs
+ drive(8,-.2,26,0);front(26,3.5,M.brick,33);gable(26,9,1.9,M.roofD,M.brick,0,3.5,-4.4,"x",1.1);hip(27,28,10,18,1.8,M.roofD,0,3.6,-22);
+ for(const x of[-10.5,-7.4,-4.3,4.3,7.4,10.5])win(x,1.25,.15,1.6,1);
+ box(8,2.9,11,M.brick,-14,0,6.5);gable(8,11,2,M.roofD,M.brick,-14,2.95,6.5,"z",1.1);
+ box(13.2,.75,.36,M.brick,-11.5,0,14);rails(-18,-5,14,1.15,.75);box(1.5,2.25,.5,M.brick,-4.6,0,14);box(1.7,.12,.7,M.brick,-4.6,2.25,14);
+ sign([["WELCOME",1,"#2d8a50"],["TO",.7,"#2d8a50"],["MAFITLHAKGOSI CLINIC",1.5,"#c4212c"],["TEL: 392 85 63",1,"#c4212c"],["OPEN 24 HOURS",1,"#fff","#2b3f95"]],3,1.5,-7.3,.7,14.28);
+ box(1,1.1,.07,M.grey,-4.6,.95,14.28);box(.9,1,.02,mat({color:0x8b9c94}),-4.6,1,14.33);box(.3,.42,.01,M.white,-4.35,1.4,14.35);box(.28,.4,.01,M.white,-4.85,1.2,14.35,{rz:.1});
+ pier(4.6,14,2.1);box(12,.75,.36,M.brick,11,0,14);rails(5,17,14,1.15,.75);cyl(.11,9,M.trunk,-3.2,0,12.5);cyl(.1,9,M.trunk,8,0,-1+4);
+ const kerb=mat({color:0xd9b233});box(.3,.28,2.6,kerb,-3.9,0,16.2,{ry:-.25});
+ car(6.8,4.4,1.5,0xf4f4f2,"van");car(10.3,4.4,1.6,0xe4e6e8);car(13.6,4.6,1.5,0xd6d8da);
+ back([[-6.4,10.4,.6],[-20,-8,2],[17,-2,1.6],[21,12,1.3,1],[-24,18,1.4,1],[8,-40,2]])},
+gable(c){ // white gable end, pinkish plinth, three windows, two air-con units
+ drive(16,-.2,15);drive(5,15,26.6);const W=18;front(W,3,M.white,33);gable(W,33,2,M.roofW,M.white,0,3,-16.5,"z",.7);
+ for(const s of[-1,1])box(7.8,.45,.36,M.pink,s*5.1,0,0);box(.36,.45,33,M.pink,-8.85,0,-16.5);box(.36,.45,33,M.pink,8.85,0,-16.5);
+ for(const x of[-6.7,-3.1,4.9])win(x,1.15,.15,x>0?2.3:1.75,1.1);ac(-4.9,2.35,.15);ac(2.6,2.5,.15);for(const x of[-6.7,-3.1,3.1,6.7])for(let i=0;i<3;i++)box(.07,.14,.02,M.grey,x+i*.1,2.75,.16);
+ cyl(.06,3,M.white,8.9,0,.3);sign([[c.n.toUpperCase(),2,"#1e6b8c"]],2.5,.5,0,2.78,.2);
+ rails(-19,-9.4,3,1.7);pier(-19.3,3,2,mat({color:0xcf7a4e}));box(12,2.6,.3,mat({color:0xd39a75}),-20,0,-4);
+ cyl(.13,9,M.trunk,-6.5,0,18);car(11.2,2.5,1.45,0x1f2c4a);car(14.3,.5,1.5,0x23272b);car(17.2,-1.5,1.5,0x9fb5bd);
+ cyl(.05,2.3,M.grey,12,0,24.5);add(new THREE.CylinderGeometry(.42,.42,.04,8),mat({color:0xc4202a}),12,2.5,24.55,{rx:Math.PI/2,ry:0});lamp(17,25);
+ back([[-9,-12,2.2],[-2,-38,2.5],[12,-30,1.9],[-20,-9,1.5],[26,6,1.6,1],[-27,9,1.4],[33,-12,1.8,1]])},
+mall(c){ // shopping-centre unit
+ drive(30,-.2,25);front(34,4,M.cream,33);box(35,1.5,.6,mat({color:0xb7653f}),0,4,.1);box(35,.15,33,M.grey,0,4.1,-16.5);box(34,.16,3.4,M.roofW,0,3.1,1.8);for(let i=-3;i<=3;i++)if(i)box(.36,3.1,.36,M.cream,i*4.6,0,3.1);
+ for(const x of[-14,-9.7,-5,5,9.7,14]){box(3.7,2.5,.08,M.glass,x,.2,.2);for(const k of[-1.85,0,1.85])box(.07,2.5,.12,M.white,x+k,.2,.22);box(3.8,.07,.12,M.white,x,2.1,.22)}
+ sign([[c.n.toUpperCase(),2,"#1e5f86"]],9,1.15,0,4.17,.42);for(const x of[-11.5,11.5])box(5.6,.8,.06,mat({color:x<0?0x7fa8bd:0xd8b34c}),x,4.35,.42);
+ for(const x of[-12,-9,-6,6,9,12])box(.1,.02,4.6,M.white,x-1.5*Math.sign(x),.035,9.5,{c:0});car(-7.4,9.2,1.57,0xe9e9e6);car(-13.4,9.4,-1.57,0x36506b);car(7.5,9.4,1.57,0x8c2420);car(13.4,9,1.57,0xb9bec2,"bakkie");
+ for(const s of[-1,1])for(let i=0;i<4;i++)box(2.6,.35,.35,M.conc,s*(5.5+i*3.6),0,15.5);lamp(-17,16);lamp(17,16);back([[-21,17,1.2,1],[21,17,1.2,1],[-25,-5,1.7],[25,-3,1.7],[-12,-40,1.8]])}
+};
+
+function room(w,z0,z1,wall){const d=z0-z1,z=(z0+z1)/2;box(w,.05,d,I.floor,0,-.01,z,{s:.6,c:0});box(w,.05,d,I.ceil,0,2.9,z,{s:.6,c:0});for(const s of[-1,1]){box(.1,2.9,d,wall,s*w/2,0,z,{c:0});box(.04,.14,d,I.skirt,s*(w/2-.06),0,z,{c:0})}}
+function partition(z,w,m){for(const s of[-1,1])box((w-2)/2,2.9,.14,m,s*(w+2)/4,0,z,{c:0});box(2,.5,.14,m,0,2.4,z,{c:0});for(const s of[-1,1])box(.08,2.4,.22,I.wood,s*1.02,0,z,{c:0});box(2.1,.08,.22,I.wood,0,2.4,z,{c:0})}
+const panel=(x,z)=>box(1.15,.03,.55,I.light,x,2.87,z,{c:0});
+const tBaobab=tex(512,512,(g,w,h)=>{g.fillStyle="#fbfaf6";g.fillRect(0,0,w,h);g.strokeStyle="#77756f";g.strokeRect(34,34,w-68,h-68);g.strokeStyle=g.fillStyle="#2b2a28";g.beginPath();g.moveTo(215,400);g.quadraticCurveTo(236,330,222,270);g.lineTo(292,270);g.quadraticCurveTo(280,330,304,400);g.fill();g.lineCap="round";
+ const br=(x,y,a,l,t)=>{if(t<.6)return;const X=x+Math.cos(a)*l,Y=y+Math.sin(a)*l;g.lineWidth=t;g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke();br(X,Y,a-.25-rnd()*.4,l*.76,t*.62);br(X,Y,a+.25+rnd()*.4,l*.76,t*.62);if(rnd()>.55)br(X,Y,a+(rnd()-.5)*.5,l*.7,t*.5)};for(const a of[-2.75,-2.3,-1.85,-1.35,-.85,-.4])br(257+Math.cos(a)*26,284,a,54,15)});
+function chair(x,z,m){const g=new THREE.Group();g.position.set(x,0,z);G.add(g);const o={g};box(.75,.2,.72,m,0,.26,0,o);box(.18,.72,.78,m,-.34,.26,0,{g,rz:.1});for(const k of[-1,1]){box(.72,.5,.13,m,0,.14,k*.42,o)}}
+function person(x,z,m,ry=0){const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;G.add(g);const skin=im(0x6b4430);add(new THREE.CylinderGeometry(.19,.25,.75,16),m,0,1.07,0,{g});add(new THREE.SphereGeometry(.19,16,10,0,6.3,0,1.57),m,0,1.44,0,{g});add(new THREE.CylinderGeometry(.06,.07,.14,10),skin,0,1.58,0,{g});const h=add(new THREE.SphereGeometry(.125,18,14),skin,0,1.75,0,{g});h.scale.y=1.18;add(new THREE.SphereGeometry(.135,18,10,0,6.3,0,1.45),I.black,0,1.78,-.015,{g});for(const k of[-1,1]){add(new THREE.CylinderGeometry(.055,.045,.62,8),m,k*.26,1.15,.03,{g,rz:k*.12});add(new THREE.SphereGeometry(.05,8,6),skin,k*.3,.82,.04,{g});add(new THREE.CylinderGeometry(.09,.07,.72,10),I.black,k*.1,.36,0,{g})}}
+function reception(priv){box(.95,.012,11.6,I.strip,.0,.042,-6,{c:0});box(.75,.26,.06,I.exit,0,2.58,-11.86,{c:0});box(.22,.05,.02,I.white,.12,2.69,-11.81,{c:0});add(new THREE.ConeGeometry(.08,.14,3),I.white,.28,2.715,-11.81,{rz:-Math.PI/2});room(12,-.15,-12,priv?I.wall:I.wallB);partition(-12,12,priv?I.wall:I.wallB);for(const z of[-2.5,-5.5,-8.5])for(const x of[-3,1.2])panel(x,z);
+ if(priv){ // after the supplied reception photo: curved dark brick desk, lime chairs, baobab print
+  const cx=6.6,cz=-7.2,r=3.5;I.dark.side=2;const g=new THREE.CylinderGeometry(r,r,1.02,48,1,true,Math.PI,Math.PI),u=g.attributes.uv;for(let i=0;i<u.count;i++)u.setXY(i,u.getX(i)*11,u.getY(i));add(g,I.dark,cx,.51,cz);add(new THREE.CylinderGeometry(r+.03,r+.03,.12,48,1,true,Math.PI,Math.PI),I.skirt,cx,.06,cz).material.side=2;
+  const t=new THREE.RingGeometry(r-.55,r+.2,48,1,Math.PI/2,Math.PI);I.white.side=2;add(t,I.white,cx,1.08,cz,{rx:-Math.PI/2});add(new THREE.CylinderGeometry(r+.2,r+.2,.06,48,1,true,Math.PI,Math.PI),I.white,cx,1.05,cz);add(new THREE.CylinderGeometry(r-.15,r-.15,.85,48,1,true,Math.PI,Math.PI),I.screen,cx,1.52,cz,{c:0});
+  person(4.7,-7.6,I.teal,-1.2);
+  for(let i=0;i<9;i++)add(new THREE.SphereGeometry(.08,8,6),[I.pinkc,I.lime,im(0x8f3d8c)][i%3],3.55+Math.cos(i*2.4)*.13,1.52+(i%3)*.07,-6+Math.sin(i*2.4)*.13);cyl(.07,.36,I.screen,3.55,1.08,-6);
+  chair(-5.3,-6.9,I.lime);chair(-5.3,-8.1,I.black);chair(-5.3,-9.3,I.lime);box(.6,.36,2.8,I.wood,-3.8,.04,-8.1);
+  box(.05,1.9,1.9,I.black,-5.9,.93,-8.1,{c:0});add(new THREE.PlaneGeometry(1.8,1.8),new THREE.MeshLambertMaterial({map:tBaobab,emissive:0xffffff,emissiveMap:tBaobab,emissiveIntensity:.35}),-5.86,1.88,-8.1,{ry:Math.PI/2,c:0});
+  cyl(.13,.5,I.steel,-5.5,0,-10.2)}
+ else{box(.7,1.05,5.4,I.teal,3.6,0,-7);box(.95,.07,5.6,I.white,3.55,1.05,-7);person(4.7,-6.2,I.white,-1.4);person(4.7,-8.3,I.blue,-1.5);box(.06,.42,.6,I.black,3.75,1.2,-7.3);
+  for(const z of[-5,-6.7,-8.4,-10.1])for(const k of[0])for(let i=0;i<4;i++){const x=-5+i*.66;box(.56,.07,.5,I.blue,x,.45,z);box(.56,.5,.06,I.blue,x,.55,z-.27);if(i%3==0)for(const s of[-.2,.2])box(.05,.45,.05,I.steel,x,0,z+s)}
+  for(const [z,m] of [[-6.2,I.lime],[-7.8,I.pinkc],[-9.4,I.teal]]){box(.03,1,.75,I.white,-5.92,1.25,z,{c:0});box(.02,.3,.6,m,-5.9,1.85,z,{c:0});for(let i=0;i<4;i++)box(.02,.04,.5,I.grey,-5.9,1.4+i*.1,z,{c:0})}
+  box(.45,1.5,.4,I.white,5.4,0,-2)}
+ const ck=add(new THREE.CylinderGeometry(.26,.26,.05,28),I.white,2.4,2.2,-11.9,{rx:Math.PI/2});add(new THREE.TorusGeometry(.26,.025,8,28),I.black,2.4,2.2,-11.87);box(.02,.17,.02,I.black,2.4,2.2,-11.86);box(.12,.02,.02,I.black,2.46,2.19,-11.86)}
+function bed(x,z,s,cot){const g=new THREE.Group();g.position.set(x,0,z);G.add(g);const o={g};box(2,.1,.92,I.steel,0,.5,0,o);box(1.95,.17,.88,I.sheet,0,.6,0,o);const b=box(.75,.14,.86,I.sheet,s*.62,.76,0,{g,rz:s*.42});box(.45,.12,.62,I.white,s*.7,.96,0,{g,rz:s*.42});box(1.15,.06,.95,cot?I.pinkc:I.blue,-s*.38,.755,0,o);box(.05,.95,.92,I.white,s*1.02,.3,0,o);box(.05,.62,.92,I.white,-s*1.02,.3,0,o);
+ for(const a of[-.85,.85])for(const k of[-.36,.36])cyl(.03,.5,I.steel,a,0,k,o);for(const k of[-1,1]){box(.9,.03,.03,I.steel,s*.1,1.02,k*.48,o);for(const a of[-.3,0,.3])box(.025,.32,.025,I.steel,s*.1+a,.72,k*.48,o)}
+ cyl(.02,1.9,I.steel,s*.95,0,.7,o);box(.3,.02,.02,I.steel,s*.95,1.9,.7,o);box(.13,.24,.05,I.screen,s*.95-.1,1.62,.7,o);box(.42,.75,.42,I.wood,s*.95,0,-.85,o);
+ if(cot){box(.72,.06,.42,I.steel,-s*.35,.78,1.1,o);box(.68,.1,.38,I.sheet,-s*.35,.84,1.1,o);for(const k of[-.21,.21])box(.72,.28,.02,I.screen,-s*.35,.84,1.1+k,o);for(const a of[-.3,.3])cyl(.02,.78,I.steel,-s*.35+a,0,1.1,o)}}
+function curtain(x,z,w,m){const g=new THREE.PlaneGeometry(w,2,48,1),p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,Math.sin(p.getX(i)*22)*.05);g.computeVertexNormals();m.side=2;add(g,m,x,1.35,z,{c:0});box(w,.03,.03,I.steel,x,2.36,z,{c:0})}
+function ward(kind){box(.95,.012,kind=="con"?10:18,I.strip,0,.042,kind=="con"?-17.2:-21.2,{c:0});const W=10,end=kind=="con"?-23:-31;room(W,-12.1,end,I.wallB);box(W,2.9,.14,I.wallB,0,0,end,{c:0});
+ for(let z=-14;z>end+1;z-=3)for(const x of[-2.2,2.2])panel(x,z);
+ for(const x of[-2.6,2.6]){box(2.4,1.3,.05,I.sky,x,1.1,end+.1,{c:0});for(const k of[-1.2,0,1.2])box(.06,1.3,.08,I.white,x+k,1.1,end+.13,{c:0});box(2.5,.07,.1,I.white,x,1.05,end+.13,{c:0})}
+ if(kind=="con"){bed(2.9,-19.6,1);curtain(3.7,-18.2,2.4,I.teal);box(1.6,.06,.8,I.wood,-3,.74,-19.2);for(const a of[-.7,.7])box(.06,.74,.7,I.steel,-3+a,0,-19.2);box(.6,.38,.05,I.black,-3.2,.95,-19.3);box(.2,.15,.12,I.black,-3.2,.8,-19.3);person(-3,-20.3,I.white);chair(-4.1,-16.6,I.lime);box(.5,2,1.6,I.white,-4.7,0,-21.6);box(1,.85,.5,I.white,0,0,end+.4);cyl(.2,.06,I.steel,0,.86,end+.4)}
+ else{const n=kind=="mat"?4:5,st=kind=="mat"?4:3.2;for(let i=0;i<n;i++)for(const s of[-1,1]){const z=-16-i*st;bed(s*3.75,z,s,kind=="mat");curtain(s*3.75,z-st/2+.1,2.3,i%2?I.teal:I.blue)}
+  person(1.5,-21.5,I.white,-.5);person(-1.6,-27,I.scrub,.4);box(.6,.8,.45,I.steel,.2,.1,-26);box(1.4,.85,.5,I.white,0,0,end+.4)}}
+
+const sky=new THREE.Mesh(new THREE.SphereGeometry(200,32,16),new THREE.MeshBasicMaterial({side:1,fog:false,map:tex(2048,1024,(g,w,h)=>{const q=g.createLinearGradient(0,0,0,h*.52);q.addColorStop(0,"#3f78b4");q.addColorStop(.7,"#93bfe0");q.addColorStop(1,"#dbe8ee");g.fillStyle=q;g.fillRect(0,0,w,h);for(let i=0;i<70;i++){const y=h*(.24+rnd()*.23),far=(y/h-.24)/.23,s=(46-30*far)*(.6+rnd()),x=160+rnd()*(w-320);for(let k=0;k<46;k++){const u=(rnd()-.5)*2,X=x+u*s*2.6,H=(1-u*u)*s*.6,Y=y-rnd()*H,r=s*(.14+rnd()*.28),c=g.createRadialGradient(X,Y,0,X,Y,r),L=Y>y-H*.25?"214,224,234":"255,255,255";c.addColorStop(0,`rgba(${L},.55)`);c.addColorStop(.5,`rgba(${L},.3)`);c.addColorStop(1,`rgba(${L},0)`);g.fillStyle=c;g.fillRect(X-r,Y-r,2*r,2*r)}}})}));S.add(sky);
+
+const done=new Set(),lin=m=>{if(!m||done.has(m))return;done.add(m);m.color.convertSRGBToLinear();m.emissive&&m.emissive.convertSRGBToLinear()};let root=null,dirty=1;
+build=c=>{if(root){S.remove(root);root.traverse(o=>{o.geometry&&o.geometry.dispose()})}seed=11+c.n.length*97;root=G=new THREE.Group();S.add(G);ground();ext[c.m](c);reception(c.own=="p");ward(c.w);root.traverse(o=>lin(o.material));R.shadowMap.needsUpdate=true;dirty=1};
+
+const K=[[0,[7.5,3.9,33],[-2,2.7,0]],[.17,[2,2.3,23.5],[-2.2,1.9,4]],[.34,[0,1.8,17],[0,1.9,0]],[.5,[0,1.65,3.4],[0,1.55,-8]],[.6,[.7,1.65,-.5],[-.9,1.35,-9]],[.66,[1.1,1.65,-1.1],[-1,1.3,-9]],[.78,[-.5,1.62,-7.5],[0,1.4,-15]],[.87,[0,1.62,-11],[0,1.3,-20]],[1,[0,1.75,-12.9],[0,1,-22]]];
+const cv=j=>new THREE.CatmullRomCurve3(K.map(k=>new THREE.Vector3(...k[j])),false,"catmullrom",.4),cp=cv(1),cl=cv(2),v1=new THREE.Vector3,v2=new THREE.Vector3;
+let yaw=0,pit=0,shown=T(),w0=0,h0=0;
+function pose(t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const u=(i+(t-K[i][0])/(K[i+1][0]-K[i][0]))/(K.length-1);cp.getPoint(u,v1);cl.getPoint(u,v2);cam.position.copy(v1);cam.lookAt(v2);cam.rotation.order="YXZ";cam.rotation.setFromQuaternion(cam.quaternion,"YXZ");cam.rotation.y+=yaw;cam.rotation.x=Math.max(-1,Math.min(1,cam.rotation.x+pit));cam.rotation.z=0;const q=Math.max(0,Math.min(1,(t-.44)/.16)),f=(w0<h0?68:52)+q*(w0<h0?6:14);if(cam.fov!=f){cam.fov=f;cam.updateProjectionMatrix()}}
+function size(){const v=$("#view"),w=v.clientWidth,h=v.clientHeight;if(w==w0&&h==h0||!w||!h)return;w0=w;h0=h;R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();dirty=1}
+const draw=t=>{pose(t);R.render(S,cam)};window.__shot=t=>{size();shown=t;draw(t)};
+let was=-1;
+function loop(){requestAnimationFrame(loop);if(window.__halt)return;size();const t=T();shown+=calm?t-shown:(t-shown)*.16;if(Math.abs(t-shown)<.0002)shown=t;const tr=$("#track"),y=scrollY-tr.offsetTop;if(y>tr.offsetHeight||y<-innerHeight*1.2)return;if(shown!=was||dirty){draw(shown);marks(shown);was=shown;dirty=0}}
+const el=R.domElement;let drag=null;
+el.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,pit];el.setPointerCapture(e.pointerId)};
+el.onpointermove=e=>{if(!drag)return;yaw=Math.max(-2.2,Math.min(2.2,drag[2]+(e.clientX-drag[0])*.004));if(e.pointerType=="mouse")pit=Math.max(-.6,Math.min(.6,drag[3]+(e.clientY-drag[1])*.003));dirty=1};
+el.onpointerup=el.onpointercancel=()=>drag=null;
+choose(0);loop();
+document.fonts&&document.fonts.load("800 40px Overpass").then(()=>build(C[cur]));
+}catch(e){console.error(e);const f=$("#fail")||$("#view").appendChild(Object.assign(document.createElement("p"),{id:"fail"}));f.innerHTML="";f.style.padding="30px";f.textContent="3D could not start in this browser. All 15 clinics, with map links, are listed below.";if(!$("#name").textContent){build=()=>{};choose(0)}}
+}</script>
+<style>
+.mo{display:block;position:relative;overflow:hidden}.mo img{display:block;width:100%;height:100%;object-fit:cover}.mo canvas{position:absolute;inset:0;width:100%;height:100%}.mo.live img{opacity:0}
+.mo.soft img{animation:drift 14s ease-in-out infinite alternate}@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.09) translate(-1.2%,-1%)}}body.still .mo.soft img,body.still .spin{animation-play-state:paused}
+#pause{position:fixed;z-index:20;left:14px;bottom:14px;width:44px;padding:0;background:#12151c;border:1.5px solid #fff;border-radius:50%;display:grid;place-items:center}#pause::before{content:"";width:13px;height:15px;border:solid #fff;border-width:0 4.5px}#pause[aria-pressed=true]::before{width:0;height:0;border:solid transparent;border-width:8px 0 8px 13px;border-left-color:#fff;margin-left:3px}#pause[hidden]{display:none}
+</style>
+<button id="pause" aria-pressed="false" aria-label="Pause motion" title="Pause motion"></button>
+<script>{
+// Pictures in 3D. One hidden WebGL canvas draws whichever pictures are on screen, using a depth map for parallax.
+// w: up to two moving spots [x, y, radius, moveX, moveY, speed]; b: bend from a fixed point [x, y, amount, speed]
+const P={
+ left:{b:[0,1,.075,.9]},right:{b:[1,.1,-.075,.75]},
+ sil:{a:.05,l:.5,w:[[.2,.5,.16,.006,-.02,1.1]]},corr:{a:.035},
+ collage:{a:.012,w:[[.52,.18,.26,.03,.006,1],[.12,.71,.12,-.012,.012,2.2]]},
+ scan:{a:.05,s:1,w:[[.48,.48,.2,-.016,-.012,1.2]]},back:{a:.05,l:.45},
+ raised:{a:.01,w:[[.22,.3,.3,.024,-.012,1],[.78,.3,.3,-.024,-.012,1]]},
+ mask:{a:.045,w:[[.42,.62,.16,.01,.006,1.4]]},pull:{a:.03,w:[[.46,.52,.15,.034,.004,1.5]]},
+ adam:{g:.022},nhs:{a:.035,w:[[.5,.72,.15,.024,.008,1.3],[.5,.2,.2,.008,-.012,1]]},shake:{a:.035,w:[[.47,.5,.42,.004,.018,2.3]]}};
+const $$=s=>[...document.querySelectorAll(s)],calm=matchMedia("(prefers-reduced-motion:reduce)").matches,btn=document.querySelector("#pause"),els=$$(".mo");
+let still=calm;if(calm)btn.hidden=true;
+btn.onclick=()=>{still=!still;document.body.classList.toggle("still",still);btn.title=still?"Play motion":"Pause motion";btn.setAttribute("aria-pressed",still)};
+const soft=()=>els.forEach(e=>{e.classList.remove("live");e.classList.add("soft");e.querySelector("canvas")?.remove()});
+const gc=document.createElement("canvas"),gl=!calm&&gc.getContext("webgl2",{alpha:true,premultipliedAlpha:true,antialias:false});
+if(!gl){if(!calm)soft()}else{
+const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,35713))console.error(gl.getShaderInfoLog(o));return o};
+const pr=gl.createProgram();gl.attachShader(pr,sh(35633,`#version 300 es
+out vec2 q;void main(){vec2 p=vec2(gl_VertexID&1,gl_VertexID>>1)*2.;q=vec2(p.x,1.-p.y);gl_Position=vec4(p*2.-1.,0,1);}`));
+gl.attachShader(pr,sh(35632,`#version 300 es
+precision highp float;in vec2 q;out vec4 o;uniform sampler2D I,D;uniform vec4 C,B;uniform vec4 W1,W2;uniform vec2 V1,V2,M;uniform float T,A,K,L,S,G;
+vec2 spot(vec2 u,vec4 w,vec2 v){vec2 d=(u-w.xy)*vec2(K,1.);return v*sin(T*w.w)*exp(-dot(d,d)/(w.z*w.z));}
+void main(){vec2 u=C.zw+q*C.xy;
+ if(A>0.){u=(u-.5)/(1.+A*1.6)+.5;vec2 b=u;for(int i=0;i<5;i++)u=b-M*A*(texture(D,u).r-.45);}
+ u-=spot(u,W1,V1)+spot(u,W2,V2);
+ if(B.z!=0.){vec2 d=(u-B.xy)*vec2(K,1.);float r=length(d),t=B.z*r*r*sin(T*B.w);d=mat2(cos(t),-sin(t),sin(t),cos(t))*d;u=d/vec2(K,1.)+B.xy;}
+ if(G>0.)u.x+=G*sin(T*.9)*(u.x<.5?-1.:1.)*smoothstep(.02,.1,abs(u.x-.517));
+ vec4 c=texture(I,u);if(B.z!=0.&&(u.x<0.||u.y<0.||u.x>1.||u.y>1.))c=vec4(0);
+ float g=dot(c.rgb,vec3(.3,.6,.1));
+ if(L>0.){float f=.5+.3*sin(T*1.7+u.x*9.)+.2*sin(T*4.3+u.y*23.);c.rgb*=1.+L*smoothstep(.45,.95,g)*(f-.6);}
+ if(S>0.){float e=1.-smoothstep(.27,.33,u.x),y=fract(T*.16)*1.3-.15;c.rgb+=vec3(.25,.55,.9)*e*(.5*exp(-pow((u.y-y)*55.,2.))+.16*exp(-pow((u.y-y+.05)*14.,2.)))*(.25+g);}
+ o=c;}`));
+gl.linkProgram(pr);gl.useProgram(pr);const U={};for(const k of["I","D","C","B","W1","W2","V1","V2","M","T","A","K","L","S","G"])U[k]=gl.getUniformLocation(pr,k);gl.uniform1i(U.D,1);gl.bindVertexArray(gl.createVertexArray());
+const aniso=gl.getExtension("EXT_texture_filter_anisotropic"),mx=gl.getParameter(gl.MAX_TEXTURE_SIZE);
+function tx(src){const t=gl.createTexture();gl.bindTexture(3553,t);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(3553,0,gl.RGBA,gl.RGBA,5121,src);gl.generateMipmap(3553);gl.texParameteri(3553,10241,9987);gl.texParameteri(3553,10242,33071);gl.texParameteri(3553,10243,33071);if(aniso)gl.texParameteri(3553,aniso.TEXTURE_MAX_ANISOTROPY_EXT,4);return t}
+const load=u=>new Promise((y,n)=>{const i=new Image;i.onload=()=>y(i);i.onerror=n;i.src=u});
+const X=new Map,blank=document.createElement("canvas");blank.width=blank.height=1;const flat=tx(blank);let dead=0;
+async function get(el){const n=el.dataset.m,im=el.querySelector("img"),e={busy:1,t:0};X.set(el,e);im.loading="eager";
+ try{await im.decode();if(im.naturalWidth>mx)throw 0;const d=P[n].a?await load(`img/${n}-d.jpg`):null;e.tex=tx(im);e.dep=d?tx(d):flat;e.nw=im.naturalWidth;e.nh=im.naturalHeight;
+  const c=el.querySelector("canvas")||el.appendChild(document.createElement("canvas"));e.c=c;e.x=c.getContext("2d");e.op=getComputedStyle(im).objectPosition.split(" ").map(v=>parseFloat(v)/100);e.busy=0}
+ catch(r){if(r&&r.name=="SecurityError"){dead=1;soft()}else{e.fail=1;el.classList.add("soft")}}}
+const seen=new Set,io=new IntersectionObserver(v=>v.forEach(r=>r.isIntersecting?seen.add(r.target):seen.delete(r.target)),{rootMargin:"60px"});els.forEach(e=>io.observe(e));
+let m=[0,0],s=[0,0],t=0,last=0,q=1,slow=0;addEventListener("pointermove",e=>m=[e.clientX/innerWidth*2-1,e.clientY/innerHeight*2-1],{passive:true});
+const cap=matchMedia("(pointer:coarse)").matches?1500:3000;
+function one(el,now){let e=X.get(el);if(!e){get(el);return}if(e.busy||e.fail)return;e.t=now;const r=el.getBoundingClientRect();if(r.width<2)return;
+ let k=Math.min(devicePixelRatio,2)*q,w=r.width*k,h=r.height*k,z=Math.min(1,cap/Math.max(w,h));w=Math.round(w*z);h=Math.round(h*z);const c=e.c;
+ if(w>c.width*1.12||w<c.width*.55||Math.abs(w/h-c.width/c.height)>.01){c.width=w;c.height=h}w=c.width;h=c.height;if(gc.width<w||gc.height<h){gc.width=Math.max(gc.width,w);gc.height=Math.max(gc.height,h)}
+ const p=P[el.dataset.m],f=Math.max(w/e.nw,h/e.nh),sx=w/(e.nw*f),sy=h/(e.nh*f),o=p.w||[],N=[0,0,1,0,0,0],a=o[0]||N,b=o[1]||N;
+ gl.viewport(0,0,w,h);gl.activeTexture(33985);gl.bindTexture(3553,e.dep);gl.activeTexture(33984);gl.bindTexture(3553,e.tex);
+ gl.uniform4f(U.C,sx,sy,(1-sx)*e.op[0],(1-sy)*e.op[1]);gl.uniform4f(U.W1,a[0],a[1],a[2],a[5]);gl.uniform2f(U.V1,a[3],a[4]);gl.uniform4f(U.W2,b[0],b[1],b[2],b[5]);gl.uniform2f(U.V2,b[3],b[4]);gl.uniform4fv(U.B,p.b||[0,0,0,0]);
+ gl.uniform2f(U.M,s[0]*.55+Math.sin(t*.55)*.75,s[1]*.4+Math.cos(t*.43)*.5);gl.uniform1f(U.T,t);gl.uniform1f(U.A,p.a||0);gl.uniform1f(U.K,e.nw/e.nh);gl.uniform1f(U.L,p.l||0);gl.uniform1f(U.S,p.s||0);gl.uniform1f(U.G,p.g||0);
+ gl.drawArrays(4,0,3);e.x.clearRect(0,0,w,h);e.x.drawImage(gc,0,gc.height-h,w,h,0,0,w,h);el.classList.add("live")}
+function step(now){for(const k of[0,1])s[k]+=(m[k]-s[k])*.06;const hid=window.__cov||{};for(const el of seen)if(!hid[el.dataset.m])one(el,now);
+ if(X.size>5){const old=[...X].filter(([el,e])=>e.tex&&!seen.has(el)).sort((a,b)=>a[1].t-b[1].t)[0];if(old){const[el,e]=old;gl.deleteTexture(e.tex);if(e.dep!=flat)gl.deleteTexture(e.dep);el.classList.remove("live");e.c.width=e.c.height=1;X.delete(el)}}}
+function loop(now){if(dead)return;requestAnimationFrame(loop);const d=now-last;last=now;if(!still&&d<200){t+=d/1000;if(d>30){if(++slow>40&&q>.45){q*=.8;slow=0}}else if(slow)slow--}if(window.__hold)return;step(now)}
+requestAnimationFrame(loop);window.__mo=async T=>{t=T;s=m=[0,0];step(performance.now())};gc.addEventListener("webglcontextlost",()=>{dead=1;soft()})}
+const tr=document.querySelector("#track");addEventListener("scroll",()=>{const r=tr.getBoundingClientRect();btn.hidden=calm||r.top<innerHeight*.6&&r.bottom>innerHeight*.4},{passive:true});
+}</script>
+</body></html>
