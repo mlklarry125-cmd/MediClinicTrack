@@ -42,19 +42,24 @@ New sign-ups are assigned the `patient` role by the database auth-user trigger. 
 ## Security notes
 
 - RLS is enabled on all six public tables.
-- Patients can read their own profile and appointments.
-- Clinicians can access appointments assigned to them and clinic follow-up work within their clinic.
-- Receptionists and clinic managers have clinic-scoped operational access.
-- System administrators have cross-clinic administrative access.
+- Policies are scoped by user, clinic and role.
+- Privileged helper and trigger functions are isolated in the non-exposed `private` schema.
 - Audit events are written by database triggers. The log stores operation and changed field names, not clinical field values.
 - Audit log rows cannot be inserted, updated or deleted directly by browser clients.
+- Supabase security, performance and health advisor checks currently return no findings at warning severity.
 
-The SQL migration in `supabase/migrations` documents the security, seed and audit layer applied to the provisioned database. The original core table creation preceded this migration and must be captured as a separate baseline migration before a clean-room rebuild.
+## Migration files
+
+1. `20261215150000_security_seed_audit.sql` — role policies, demonstration clinic/catalogue and audit triggers.
+2. `20261215160000_policy_hardening.sql` — removes overlapping legacy policies and moves privileged functions into `private`.
+3. `20261215170000_split_operation_policies.sql` — separates read and write policies to remove redundant permissive policy overlaps.
+
+The original core table creation preceded these migrations and must be captured as a separate baseline migration before a clean-room rebuild.
 
 ## Not yet completed
 
 - Restore and review the original 3D frontend source.
 - Connect its booking form to the Supabase client.
 - Build and integrate registration, login and role-specific dashboard screens.
-- Verify role policies using separate authenticated test accounts.
+- Verify patient, receptionist, clinician, clinic-manager and system-admin permissions using separate authenticated test accounts.
 - Complete end-to-end browser tests before calling the system production-ready.
