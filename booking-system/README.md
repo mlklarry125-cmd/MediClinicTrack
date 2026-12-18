@@ -7,19 +7,32 @@ A clinic website, plus an appointment and follow-up system backed by a database.
 You need Python 3.9 or later.
 
 1. Open a terminal in this folder.
-2. Run `pip install flask` (first time only).
+2. Run `pip install -r requirements.txt` (first time only).
 3. Run `python app.py --reset --demo`
-4. Open http://127.0.0.1:5000 in your browser.
+4. Open http://localhost:5000 in your browser.
 
 Next time, run `python app.py --demo` and everything you saved is still there. `--reset` clears the data and loads fresh samples. `--demo` starts the clock at 07:45, so you can show a full clinic day at any hour. Run `--reset` on the morning of your presentation, because the sample appointments are dated from the day you load them.
 
 ## Sign in
 
-The password for every account is `Clinic-demo-1`. Usernames: `patient`, `patient2`, `reception`, `clinician`, `clinician2`, `manager`, `admin`.
+The password for every account is `Clinic-demo-1`. Usernames: `patient`, `patient2`, `reception`, `clinician`, `clinician2`, `pharmacy`, `manager`, `admin`.
+
+The login page is http://localhost:5000/app, or **Sign in** on the website. Choose the patient photo or the staff photo and the form opens between them. Each stakeholder also has a direct link: `/app#patient`, `/app#reception`, `/app#clinician`, `/app#pharmacy`, `/app#manager` and `/app#admin`. An account works only on its own page. **Use the demo account** fills in the details for you.
 
 ## Demonstrate one full journey
 
 Use two browser windows, one of them private, so two people can be signed in at once.
+
+**The visit, from token to medicine**
+
+1. **patient**: under **Get seen**, choose **Choose a different clinic**, then Mafitlhakgosi Clinic, and take a token. The page shows all four steps, who is ahead and when you should finish.
+2. **patient**: choose **Show me inside the clinic** and walk to reception. Your figure stands in the line under a **YOU** sign.
+3. **clinician2** (the nurse): call the token and save the vital signs.
+4. **clinician** (the doctor): call the token, add a medicine and finish.
+5. **pharmacy**: mark it ready, then collected. The patient's page follows every step.
+6. **manager**: **Where the time goes** shows the average time at each step and the longest wait now.
+
+**A booked visit**
 
 1. **patient**: book a General consultation with Dr Sample A today at 11:00.
 2. **patient2** (private window): 11:00 is now crossed out.
@@ -31,9 +44,68 @@ Use two browser windows, one of them private, so two people can be signed in at 
 
 Stop the server, start it again without `--reset`, and show that the booking is still there.
 
+## What the live view shows
+
+Inside each of the 15 clinics the walk-through passes reception, two consulting rooms, treatment, pharmacy, laboratory, child health and the ward. The panel beside it shows:
+
+| Tab | What it answers |
+|---|---|
+| Right now | The four queues, how long a whole visit takes, your own place if you hold a token here, ways to save time, and which doctors and nurses are in |
+| Rooms | Which rooms are open, in use or closed |
+| Book | The next free times. Sign in on the spot to take one. |
+| Medicine | What is in stock, low or out |
+| Find help | Which clinics can help with a need, and how we know |
+| Ambulance | The nearest free ambulance, with minutes based on distance and traffic |
+
+**One token, four queues.** A visit goes registration, vital signs, consultation, pharmacy. One digital token, such as M1-06, follows the patient through all four. One person can hold one token. Urgent patients go first at every step, but only after staff confirm it. With distancing on, every second seat stays empty.
+
+**How the system shortens a visit**
+
+| Wait | What removes or cuts it |
+|---|---|
+| Registration | Patients who register at home skip this queue |
+| Choosing a busy clinic | **Get seen** lists the fastest clinics, and each clinic points to a quicker one |
+| Consultation | Reception and the manager see the longest queue. A clinician can switch between vital signs and consultations |
+| Pharmacy | The prescription arrives when the consultation ends, so packing starts before the patient does |
+| Repeat medicine | The patient skips the doctor and goes straight to the pharmacy |
+| Waiting room | Patients wait at home and are told when to leave |
+
+Each queue has its own staff. Reception registers patients, clinicians take vital signs and prescribe, and the pharmacy dispenses and updates stock. Reception and managers cannot see vital signs or prescriptions.
+
+**The guide** answers in English and Setswana. It follows fixed rules, gives no medical advice and sends emergencies to 997. A fluent Setswana speaker should check the wording before anyone relies on it.
+
+**Practice data.** Clinic names, addresses, hours and services come from the sources on the website. Lines, staff, rooms, medicine, traffic and ambulances are made up. Waits assume 5 minutes for registration, 5 for vital signs, 12 for a consultation and 6 for the pharmacy. The group should replace these with times measured at a real clinic. Ambulance times use straight-line distance x 1.3.
+
+## The group's sprint board
+
+Open **Sprint board** on the website, or http://localhost:5000/sprints. It holds the group's seven-sprint plan, with an owner for every task. Anyone can read it. To update it, sign in as `admin`, choose your name, then change a task or add to the team log. A task can be marked done only when you say where the evidence is.
+
+Progress is saved in `team.db`, apart from clinic data, so loading fresh sample data does not erase it. Each computer keeps its own copy, so let one person update the board, or copy `team.db` when you change computers.
+
+## Day and night
+
+The site opens in day or night colours by the time on your computer. The **Day view / Night view** button changes the map, the clinic streets and the booking system together, and your choice is remembered.
+
+## Switch on Google sign-in
+
+Patients can sign in with Google once you add a free client ID. Staff always use a username, so nobody can reach a staff role through Google.
+
+1. Go to https://console.cloud.google.com and create a project called MediClinicTrack.
+2. Open **Google Auth Platform** and fill in the app name and support email. Choose **External**, and add your group's Gmail addresses as test users.
+3. Under **Clients**, choose **Create client**, then **Web application**.
+4. Under **Authorized JavaScript origins**, add both `http://localhost` and `http://localhost:5000`.
+5. Copy the client ID, which ends in `.apps.googleusercontent.com`. You do not need the client secret.
+6. Save it as the only line in a file called `google_client_id.txt` next to `app.py`, then restart the system.
+
+Open the site as http://localhost:5000. The first time, the patient adds a date of birth and phone number. The system stores Google's account number, not the email address. Google sign-in needs the internet; everything else works offline.
+
 ## Run the tests
 
-`python tests.py` runs 22 tests on a temporary database.
+`python tests.py` runs 48 tests on a temporary database.
+
+`python data_check.py` shows the main database rules working, one by one, in plain words. It also uses a temporary database.
+
+`python security_check.py` signs in as each role, shows who can open what, and tries some attacks. It uses a temporary database too.
 
 ## Files
 
@@ -42,8 +114,14 @@ Stop the server, start it again without `--reset`, and show that the booking is 
 | `schema.sql` | Tables, keys and the rule that stops double booking |
 | `app.py` | Server: sign-in, role checks, booking rules, sample data |
 | `site/index.html` | Public website with the 3D clinic finder |
-| `site/app.html` | Booking system screens for all five roles |
+| `site/app.html` | Booking system screens for all six roles |
+| `site/vendor/` | Three.js (MIT licence) and the Inter Tight font (SIL Open Font Licence), kept here so the site works offline |
+| `clinics.json` | The 15 clinics, their services, and the practice data |
+| `site/sprints.html`, `sprints.json` | The sprint board and the plan it shows |
+| `site/guide.js` | The guide in English and Setswana |
 | `tests.py` | Automated tests |
+| `data_check.py` | Plain-language check of the database rules |
+| `security_check.py` | Plain-language check of roles and common attacks |
 
 ## Before any real use
 
