@@ -47,7 +47,7 @@ CREATE TABLE patient (
   full_name     TEXT NOT NULL COLLATE NOCASE,
   date_of_birth TEXT NOT NULL,
   phone         TEXT NOT NULL,
-  UNIQUE (full_name, date_of_birth, phone)                -- blocks duplicate patient records
+  UNIQUE (full_name, date_of_birth)                       -- one person, one record: a new phone number is not a new person
 );
 CREATE TABLE clinician (
   clinician_id INTEGER PRIMARY KEY,
