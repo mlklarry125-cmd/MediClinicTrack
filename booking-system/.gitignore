@@ -3,3 +3,5 @@
 secret.key
 __pycache__/
 .venv/
+google_client_id.txt
+*.key

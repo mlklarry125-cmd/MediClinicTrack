@@ -26,6 +26,7 @@ class Tests(unittest.TestCase):
         p = self.who("patient"); r = self.post(p, "appointments", type_id=1, slot_id=self.slot())
         self.assertEqual((r.status_code, r.json["status"]), (201, "Confirmed")); a = r.json["appointment_id"]
         self.assertEqual(self.post(self.who("reception"), f"appointments/{a}/status", status="Arrived").status_code, 200)
+        self.assertIn(("Arrived", a), [(x["status"], x["appointment_id"]) for x in self.who("clinician").get("/api/clinic").json["today"]])
         due = str(self.today + timedelta(7))
         self.assertEqual(self.post(self.who("clinician"), f"appointments/{a}/finish", due_date=due, instruction="Check wound").status_code, 200)
         self.assertEqual(p.get("/api/my").json["follow_ups"][0]["due_date"], due)
@@ -55,13 +56,17 @@ class Tests(unittest.TestCase):
         r = self.who("reception")
         self.assertEqual(self.post(r, "appointments/105/status", status="Missed").status_code, 409)
         self.assertEqual(self.post(r, "appointments/104/status", status="Missed").status_code, 200)
+        a = self.post(self.who("patient2"), "appointments", type_id=1, slot_id=self.slot()).json["appointment_id"]
+        with m.app.app_context():
+            m.db().execute("UPDATE slot SET starts_at=? WHERE slot_id=(SELECT slot_id FROM appointment WHERE appointment_id=?)", (f"{self.today} 00:01", a)); m.db().commit()
+        self.assertEqual(self.post(r, f"appointments/{a}/status", status="Missed").status_code, 200); self.assertIn("missed", str(self.who("patient2").get("/api/my").json["messages"]).lower())
     def test_T08_check_in_only_on_the_day(self):
         r = self.who("reception"); a = self.post(r, "appointments", patient_id=3, type_id=1, slot_id=self.slot(self.far())).json["appointment_id"]
         self.assertEqual(self.post(r, f"appointments/{a}/status", status="Arrived").status_code, 409)
     def test_T09_each_role_is_kept_to_its_own_pages(self):
         pages = {"my": "patient", f"day?date={self.today}": "reception", "patients?q=sample": "reception", "clinic": "clinician",
-                 f"report?from={self.today}&to={self.today}": "manager", "admin": "admin"}
-        for user in ("patient", "reception", "clinician", "manager", "admin"):
+                 f"report?from={self.today}&to={self.today}": "manager", "admin": "admin", "pharmacy": "pharmacy"}
+        for user in ("patient", "reception", "clinician", "pharmacy", "manager", "admin"):
             c = self.who(user)
             for url, owner in pages.items():
                 self.assertEqual(c.get("/api/" + url).status_code, 200 if user == owner else 403, (user, url))
@@ -74,13 +79,17 @@ class Tests(unittest.TestCase):
     def test_T11_clinician_cannot_finish_another_clinicians_visit(self):
         self.assertEqual(self.post(self.who("clinician2"), "appointments/106/finish").status_code, 404)
     def test_T12_reception_and_manager_never_receive_clinical_notes(self):
-        self.assertNotIn("Repeat weight check", self.who("reception").get(f"/api/day?date={self.today}").text)
+        day = self.who("reception").get(f"/api/day?date={self.today}"); self.assertNotIn("Repeat weight check", day.text); self.assertIn("Sample Patient Five", day.text)
         rep = self.who("manager").get(f"/api/report?from={self.today}&to={self.today}").text
         self.assertNotIn("Sample Patient", rep)
     def test_T13_bad_phone_numbers_refused(self):
         r = self.who("reception")
         for bad in ("abc", "123", "7123456789012"):
             self.assertEqual(self.post(r, "patients", full_name="X Y", date_of_birth="1990-01-01", phone=bad).status_code, 400)
+        new = dict(username="newperson", full_name="New Person", date_of_birth="1995-05-05", phone="71 555 123", consent=True)
+        for weak in ("1234567890", "aaaaaaaaaa", "short"):
+            self.assertEqual(self.post(m.app.test_client(), "register", password=weak, **new).status_code, 400, weak)
+        self.assertEqual(self.post(m.app.test_client(), "register", password="Good-pass-77", **new).json["role"], "patient")
     def test_T14_duplicate_patient_refused_shared_phone_warned(self):
         r = self.who("reception")
         self.assertIn("warning", self.post(r, "patients", full_name="Child Of One", date_of_birth="2020-01-01", phone="71 000 001").json)
@@ -113,6 +122,134 @@ class Tests(unittest.TestCase):
     def test_T22_closing_a_day_keeps_booked_times(self):
         g = self.who("manager"); self.assertIn("14 free times closed", self.post(g, "schedule", clinician_id=2, date=str(self.today), action="close").json["message"])
         self.assertEqual(len(g.get(f"/api/slots?date={self.today}&clinician_id=2").json), 1)
+
+    def google(self, c, sub="g-1", nonce=None, **claims):
+        m.app.config["GOOGLE_CLIENT_ID"] = "test-client"; real = c.get("/api/google").json["nonce"]; keep = m.verify_google
+        m.verify_google = lambda token: {"sub": sub, "name": "Sample Google User", "nonce": nonce or real, **claims}
+        try: return self.post(c, "google", credential="token")
+        finally: m.verify_google = keep
+    def test_T23_google_patient_registers_once_then_signs_in(self):
+        c = m.app.test_client(); self.assertEqual(c.get("/api/my").status_code, 401); self.assertTrue(self.google(c).json["needs_details"])
+        r = self.post(c, "google/finish", full_name="Sample Google User", date_of_birth="1995-05-05", phone="71 555 555", consent=True)
+        self.assertEqual((r.status_code, r.json["role"]), (200, "patient"))
+        again = m.app.test_client(); self.assertEqual(self.google(again).json["name"], "Sample Google User"); self.assertEqual(again.get("/api/my").status_code, 200)
+    def test_T24_fake_or_replayed_google_answers_refused(self):
+        m.app.config["GOOGLE_CLIENT_ID"] = "test-client"; c = m.app.test_client(); c.get("/api/google")
+        self.assertEqual(self.post(c, "google", credential="not-a-real-token").status_code, 401)
+        self.assertEqual(self.google(m.app.test_client(), nonce="someone-else").status_code, 401)
+        self.assertEqual(self.post(m.app.test_client(), "google/finish", full_name="X", date_of_birth="1990-01-01", phone="71000009", consent=True).status_code, 401)
+    def test_T25_staff_accounts_cannot_use_google(self):
+        con = sqlite3.connect(m.app.config["DATABASE"]); con.execute("UPDATE user SET google_sub='g-staff' WHERE username='admin'"); con.commit(); con.close()
+        self.assertEqual(self.google(m.app.test_client(), sub="g-staff").status_code, 403)
+    def test_T26_google_off_until_configured(self):
+        m.app.config["GOOGLE_CLIENT_ID"] = ""; self.assertEqual(self.post(m.app.test_client(), "google", credential="x").status_code, 503)
+    def test_T27_older_database_is_kept_and_replaced(self):
+        con = sqlite3.connect(m.app.config["DATABASE"]); con.execute("DROP TABLE visit_step"); con.commit(); con.close()
+        m.upgrade(); self.assertTrue(os.path.exists(m.app.config["DATABASE"] + ".old")); self.assertEqual(self.who("patient").code, 200)
+    def test_T28_each_stakeholder_signs_in_on_their_own_page(self):
+        for user, role in (("patient", "patient"), ("reception", "reception"), ("clinician", "clinician"), ("pharmacy", "pharmacy"), ("manager", "manager"), ("admin", "admin")):
+            for page in ("patient", "reception", "clinician", "pharmacy", "manager", "admin"):
+                r = self.post(m.app.test_client(), "login", username=user, password=m.DEMO_PASSWORD, **{"as": page})
+                self.assertEqual(r.status_code, 200 if page == role else 403, (user, page))
+        r = self.post(m.app.test_client(), "login", username="admin", password="wrong", **{"as": "patient"})
+        self.assertNotIn("Administrator", r.json["error"])       # a wrong password never reveals the role
+    def test_T29_day_list_counts_free_times(self):
+        p = self.who("patient"); free = lambda: p.get("/api/days?clinician_id=1").json[0]["free"]; n = free()
+        self.post(p, "appointments", type_id=1, slot_id=self.slot()); self.assertEqual(free(), n - 1)
+    def test_T30_every_clinic_shows_rooms_and_free_times_without_sign_in(self):
+        c = m.app.test_client(); net = c.get("/api/public/clinics").json; self.assertEqual(len(net["clinics"]), 15)
+        for k in range(1, 16):
+            d = c.get(f"/api/public/clinics/{k}"); self.assertEqual(len(d.json["rooms"]), 8); self.assertTrue(d.json["clinicians"][0]["times"]); self.assertNotIn("Sample Patient", d.text)
+    def test_T31_need_matches_the_right_clinics(self):
+        net = m.app.test_client().get("/api/public/clinics").json["clinics"]; who = lambda n: [c["clinic_id"] for c in net if n in c["services"]]
+        self.assertEqual(who("Maternity"), [1, 4, 6]); self.assertEqual(who("Open at night"), [1, 2, 3, 4, 5]); self.assertEqual(net[14]["services"]["Dental care"][0], "reported")
+    def test_T32_booked_time_leaves_the_public_list(self):
+        c = m.app.test_client(); t = c.get("/api/public/clinics/9").json["clinicians"][0]["times"][0]["slot_id"]
+        self.assertEqual(self.post(self.who("patient"), "appointments", type_id=1, slot_id=t).status_code, 201)
+        self.assertNotIn(t, [x["slot_id"] for x in c.get("/api/public/clinics/9").json["clinicians"][0]["times"]])
+        r = self.who("reception"); self.assertEqual(len(r.get(f"/api/day?date={self.today}&clinic_id=9").json["appointments"]), 1); self.assertEqual(len(r.get(f"/api/day?date={self.today}&clinic_id=8").json["appointments"]), 0)
+    def test_T33_only_reception_changes_rooms(self):
+        self.assertEqual(self.post(self.who("patient"), "rooms/1", state="closed").status_code, 403)
+        self.assertEqual(self.post(self.who("reception"), "rooms/1", state="closed").status_code, 200)
+        self.assertEqual(m.app.test_client().get("/api/public/clinics/1").json["rooms"][0]["state"], "closed")
+    def test_T34_nearest_free_ambulance_comes_first(self):
+        c = m.app.test_client(); a = c.get("/api/public/clinics/7").json["ambulances"]; free = [x for x in a if x["state"] == "available"]
+        self.assertEqual(a[:len(free)], free); self.assertEqual([x["minutes"] for x in free], sorted(x["minutes"] for x in free)); self.assertEqual(a[0]["callsign"], "A1")
+    def test_T35_an_ambulance_is_sent_only_once(self):
+        r = self.who("reception"); self.assertEqual(self.post(r, "ambulances/1", action="send", clinic_id=7).status_code, 200)
+        self.assertEqual(self.post(r, "ambulances/1", action="send", clinic_id=9).status_code, 409)
+        self.assertNotEqual(r.get("/api/ambulances?clinic_id=7").json[0]["callsign"], "A1"); self.post(r, "ambulances/1", action="free")
+        self.assertEqual(r.get("/api/ambulances?clinic_id=7").json[0]["callsign"], "A1"); self.assertEqual(self.post(self.who("patient"), "ambulances/1", action="send", clinic_id=7).status_code, 403)
+    def stages(self, cid=1):
+        return {x["stage"]: x for x in m.app.test_client().get(f"/api/public/clinics/{cid}").json["line"]["stages"]}
+    def go(self, staff, qid, act, **body):
+        r = self.post(staff, f"queue/{qid}/{act}", **body); self.assertEqual(r.status_code, 200, (act, r.json)); return r
+    def test_T36_whole_visit_through_every_queue(self):
+        p = self.who("patient"); r = self.post(p, "line", clinic_id=9).json                      # clinic 9 is empty: see the steps in order
+        self.assertEqual((r["token"], r["stage"], r["ahead"], r["place"]), ("B9-01", "vitals", 0, "home")); self.assertEqual([x["state"] for x in r["steps"]], ["skipped", "now", "next", "next"])
+        self.post(p, "line/leave"); r = self.post(p, "line", clinic_id=1).json; self.assertEqual((r["token"], r["ahead"]), ("M1-06", 2))
+        self.assertEqual(self.post(p, "line", clinic_id=2).status_code, 409)                       # one token at a time
+        doc, nurse, ph = self.who("clinician"), self.who("clinician2"), self.who("pharmacy")
+        q = next(x for x in nurse.get("/api/clinic").json["queues"]["vitals"] if x["token"] == "M1-06")["queue_id"]
+        self.go(nurse, q, "call"); self.assertEqual(p.get("/api/line").json["status"], "called")
+        self.go(nurse, q, "vitals", temperature=36.8, systolic=120, diastolic=80, pulse=72); x = p.get("/api/line").json; self.assertEqual((x["stage"], x["ahead"]), ("consult", 2))
+        self.go(doc, q, "call"); self.assertEqual(p.get("/api/line").json["served_by"]["full_name"], "Dr Sample A")
+        self.go(doc, q, "consult", medicines=[dict(medicine_id=2, directions="One, three times a day", repeats=0)]); x = p.get("/api/line").json; self.assertEqual((x["stage"], x["medicines"][0]["status"]), ("pharmacy", "sent"))
+        self.go(ph, q, "ready"); self.assertEqual(p.get("/api/line").json["medicines"][0]["status"], "ready"); self.go(ph, q, "collected"); self.assertIsNone(p.get("/api/line").json["ticket"])
+    def test_T37_urgent_goes_first_only_when_staff_agree(self):
+        p = self.who("patient"); self.assertEqual(self.post(p, "line", clinic_id=1, urgent=True).json["ahead"], 2)
+        desk = self.who("reception"); q = next(x for x in desk.get("/api/desk/line?clinic_id=1").json["stages"]["vitals"] if x["priority"] == "check")
+        self.post(desk, f"desk/line/{q['queue_id']}", action="urgent"); self.assertEqual(p.get("/api/line").json["ahead"], 1)
+    def test_T38_distancing_leaves_every_second_seat_empty(self):
+        desk = self.who("reception"); self.post(desk, "desk/distancing", clinic_id=9, on=True)
+        for _ in range(8): self.post(desk, "desk/walk-in", clinic_id=9)
+        self.assertEqual([x["seat"] for x in desk.get("/api/desk/line?clinic_id=9").json["stages"]["registration"]], [1, 3, 5, 7, 9, 11, None, None])
+    def test_T39_register_changes_the_wait(self):
+        c = self.who("clinician"); self.assertEqual(self.stages()["consult"]["wait"], 24)
+        self.post(c, "my-register", state="out"); self.assertIsNone(self.stages()["consult"]["wait"])
+        self.assertEqual(self.post(c, "my-register", state="away", back_at="06:00").status_code, 400)
+        self.post(c, "my-register", state="away", back_at="10:15"); self.assertEqual(self.stages()["consult"]["wait"], 150 + 24)
+        self.post(c, "my-register", state="in"); self.post(self.who("clinician2"), "my-register", state="in", duty="consult"); self.assertEqual(self.stages()["consult"]["wait"], 12); self.assertIsNone(self.stages()["vitals"]["wait"])
+    def test_T40_public_view_names_no_one_in_the_line(self):
+        self.post(self.who("patient"), "line", clinic_id=1); self.assertNotIn("Sample Patient", m.app.test_client().get("/api/public/clinics/1").text)
+        self.assertEqual(self.who("patient").get("/api/desk/line?clinic_id=1").status_code, 403)
+    def test_T41_medicine_shortage_shows_to_everyone(self):
+        self.post(self.who("pharmacy"), "pharmacy/stock/2", clinic_id=3, level="out")
+        self.assertEqual(m.app.test_client().get("/api/public/clinics/3").json["medicines"][1]["level"], "out")
+        self.assertEqual(self.post(self.who("patient"), "pharmacy/stock/2", clinic_id=3, level="in stock").status_code, 403)
+    def test_T42_each_queue_belongs_to_its_own_staff(self):
+        q = self.who("clinician").get("/api/clinic").json["queues"]; desk, ph, doc = self.who("reception"), self.who("pharmacy"), self.who("clinician")
+        self.assertEqual(self.post(desk, f"queue/{q['consult'][0]['queue_id']}/call").status_code, 403); self.assertEqual(self.post(ph, f"queue/{q['vitals'][0]['queue_id']}/call").status_code, 403)
+        self.assertEqual(self.post(doc, f"queue/{q['consult'][0]['queue_id']}/consult").status_code, 409)      # must be called first
+        self.go(doc, q["consult"][0]["queue_id"], "call"); self.assertEqual(self.post(doc, f"queue/{q['consult'][0]['queue_id']}/call").status_code, 409)
+        other = next(x for x in desk.get("/api/desk/line?clinic_id=2").json["stages"]["consult"]); self.assertEqual(self.post(doc, f"queue/{other['queue_id']}/call").status_code, 404)
+    def test_T43_health_details_reach_only_those_who_need_them(self):
+        self.assertNotIn("122", self.who("reception").get("/api/desk/line?clinic_id=1").text); self.assertNotIn("vitals\":{", self.who("pharmacy").get("/api/pharmacy?clinic_id=2").text)
+        self.assertNotIn("Sample directions", self.who("reception").get("/api/desk/line?clinic_id=2").text); self.assertIn("Sample directions", self.who("pharmacy").get("/api/pharmacy?clinic_id=2").text)
+    def test_T44_repeat_medicine_skips_to_the_pharmacy_once_each_time(self):
+        p = self.who("patient"); r = self.post(p, "line", clinic_id=9, repeat=True).json; self.assertEqual((r["stage"], [x["state"] for x in r["steps"]]), ("pharmacy", ["skipped", "skipped", "skipped", "now"]))
+        self.assertEqual(self.post(p, "line/leave").status_code, 409); ph = self.who("pharmacy"); q = ph.get("/api/pharmacy?clinic_id=9").json["waiting"][0]["queue_id"]
+        self.go(ph, q, "collected"); self.assertEqual(p.get("/api/line").json["repeats"][0]["repeats_left"], 1)
+        self.assertEqual(self.post(self.who("patient2"), "line", clinic_id=9, repeat=True).status_code, 409)
+    def test_T45_registering_at_home_and_extra_desks_save_time(self):
+        l = m.app.test_client().get("/api/public/clinics/6").json["line"]; self.assertLessEqual(l["total"] or 0, l["walk_in_total"] or 0)
+        desk = self.who("reception"); [self.post(desk, "desk/walk-in", clinic_id=9) for _ in range(4)]; self.assertEqual(self.stages(9)["registration"]["wait"], 20)
+        self.post(desk, "desk/points", clinic_id=9, stage="registration", points=2); self.assertEqual(self.stages(9)["registration"]["wait"], 10)
+    def test_T46_arriving_for_a_booking_starts_at_vital_signs(self):
+        p = self.who("patient"); a = self.post(p, "appointments", type_id=1, slot_id=self.slot()).json["appointment_id"]; self.post(self.who("reception"), f"appointments/{a}/status", status="Arrived")
+        self.assertEqual(p.get("/api/line").json["stage"], "vitals")
+    def test_T47_quick_lists_the_fastest_clinics_first(self):
+        q = self.who("patient").get("/api/quick").json; self.assertEqual([x["total"] for x in q["today"]], sorted(x["total"] for x in q["today"])); self.assertEqual(len(q["soonest"]), 3)
+        self.assertEqual({x["clinic_id"] for x in self.who("patient").get("/api/quick?need=Maternity").json["soonest"]}, {1, 4, 6})
+        p = self.who("patient2"); busy = {a["starts_at"] for a in p.get("/api/my").json["appointments"]}; self.assertTrue(busy); self.assertFalse(busy & {x["starts_at"] for x in p.get("/api/quick").json["soonest"]})
+    def test_T48_sprint_board_needs_sign_in_and_evidence(self):
+        m.app.config["TEAM_DATABASE"] = os.path.join(tempfile.mkdtemp(), "team.db"); out = m.app.test_client().get("/api/team").json
+        self.assertEqual((len(out["sprints"]), len(out["team"]), out["can_edit"], out["notes"]), (7, 6, False, [])); self.assertEqual(sum(t["hours"] for s in out["sprints"] for t in s["tasks"]), 224)
+        self.assertEqual(self.post(self.who("patient"), "team/task/S1-1", status="Doing", member="Larry").status_code, 403); a = self.who("admin")
+        self.assertEqual(self.post(a, "team/task/S1-1", status="Done", member="Larry").status_code, 400); self.assertEqual(self.post(a, "team/task/S1-1", status="Done", member="Nobody", evidence="x").status_code, 400)
+        self.assertEqual(self.post(a, "team/task/S1-1", status="Done", member="Wetso", evidence="Board photo").json["state"]["S1-1"]["status"], "Done")
+        self.post(a, "team/note", sprint=1, member="Wetso", kind="Check-in", text="Private note"); m.reset()
+        self.assertEqual(m.app.test_client().get("/api/team").json["state"]["S1-1"]["evidence"], "Board photo"); self.assertNotIn("Private note", m.app.test_client().get("/api/team").text)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

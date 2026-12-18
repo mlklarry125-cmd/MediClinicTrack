@@ -1,0 +1,926 @@
+{
+ "services": [
+  "Minor illness or check-up",
+  "Open at night",
+  "Maternity",
+  "Child health and immunisation",
+  "Sexual and reproductive health",
+  "HIV and AIDS care",
+  "Mental health",
+  "Laboratory tests",
+  "Pharmacy",
+  "Dental care"
+ ],
+ "rooms": [
+  [
+   "Reception and waiting",
+   "waiting"
+  ],
+  [
+   "Consulting room 1",
+   "consulting"
+  ],
+  [
+   "Consulting room 2",
+   "consulting"
+  ],
+  [
+   "Treatment room",
+   "treatment"
+  ],
+  [
+   "Pharmacy",
+   "pharmacy"
+  ],
+  [
+   "Laboratory",
+   "laboratory"
+  ],
+  [
+   "Child health room",
+   "child"
+  ],
+  [
+   "Ward",
+   "ward"
+  ]
+ ],
+ "clinics": [
+  {
+   "name": "Mafitlhakgosi Clinic",
+   "area": "Tlokweng",
+   "sector": "government",
+   "services": {
+    "Minor illness or check-up": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Child health and immunisation": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Sexual and reproductive health": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "HIV and AIDS care": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Mental health": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Laboratory tests": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Pharmacy": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Dental care": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Maternity": [
+     "reported",
+     "A reviewer reports a maternity ward"
+    ],
+    "Open at night": [
+     "reported",
+     "Google lists it as open 24 hours"
+    ]
+   },
+   "lat": -24.655531,
+   "lon": 25.9708695,
+   "ward": "Maternity ward",
+   "traffic": "light",
+   "waiting": 5,
+   "distancing": 0,
+   "stock": [
+    "out",
+    "in stock",
+    "in stock",
+    "in stock",
+    "in stock",
+    "in stock"
+   ],
+   "register": [
+    [
+     "in",
+     null
+    ],
+    [
+     "in",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "Julia Molefhe Clinic",
+   "area": "Block 9, Gaborone",
+   "sector": "government",
+   "services": {
+    "Minor illness or check-up": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Child health and immunisation": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Sexual and reproductive health": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "HIV and AIDS care": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Mental health": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Laboratory tests": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Pharmacy": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Dental care": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Open at night": [
+     "reported",
+     "Google lists it as open 24 hours"
+    ]
+   },
+   "lat": -24.6610992,
+   "lon": 25.8716229,
+   "ward": "Observation ward",
+   "traffic": "busy",
+   "waiting": 9,
+   "distancing": 1,
+   "stock": [
+    "in stock",
+    "in stock",
+    "out",
+    "in stock",
+    "in stock",
+    "low"
+   ],
+   "register": [
+    [
+     "in",
+     null
+    ],
+    [
+     "in",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "Extension 2 Clinic",
+   "area": "Balebi, Extension 2",
+   "sector": "government",
+   "services": {
+    "Minor illness or check-up": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Child health and immunisation": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Sexual and reproductive health": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "HIV and AIDS care": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Mental health": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Laboratory tests": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Pharmacy": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Dental care": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Open at night": [
+     "reported",
+     "Google lists it as open 24 hours"
+    ]
+   },
+   "lat": -24.6612761,
+   "lon": 25.9171478,
+   "ward": "Observation ward",
+   "traffic": "light",
+   "waiting": 2,
+   "distancing": 0,
+   "stock": [
+    "in stock",
+    "in stock",
+    "in stock",
+    "low",
+    "out",
+    "in stock"
+   ],
+   "register": [
+    [
+     "in",
+     null
+    ],
+    [
+     "in",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "Gaborone West Clinic",
+   "area": "Gaborone West",
+   "sector": "government",
+   "services": {
+    "Minor illness or check-up": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Child health and immunisation": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Sexual and reproductive health": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "HIV and AIDS care": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Mental health": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Laboratory tests": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Pharmacy": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Dental care": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Maternity": [
+     "reported",
+     "The ministry said in 2022 that maternity runs 24 hours"
+    ],
+    "Open at night": [
+     "reported",
+     "Google lists it as open 24 hours"
+    ]
+   },
+   "lat": -24.6601583,
+   "lon": 25.8863093,
+   "ward": "Maternity ward",
+   "traffic": "heavy",
+   "waiting": 7,
+   "distancing": 0,
+   "stock": [
+    "in stock",
+    "low",
+    "in stock",
+    "in stock",
+    "in stock",
+    "in stock"
+   ],
+   "register": [
+    [
+     "in",
+     null
+    ],
+    [
+     "in",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "Village Clinic (Extension 15)",
+   "area": "Maratadiba, The Village",
+   "sector": "government",
+   "services": {
+    "Minor illness or check-up": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Child health and immunisation": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Sexual and reproductive health": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "HIV and AIDS care": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Mental health": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Laboratory tests": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Pharmacy": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Dental care": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Open at night": [
+     "reported",
+     "Google lists it as open 24 hours"
+    ]
+   },
+   "lat": -24.6686771,
+   "lon": 25.9406558,
+   "ward": "Observation ward",
+   "traffic": "light",
+   "waiting": 3,
+   "distancing": 0,
+   "stock": [
+    "in stock",
+    "in stock",
+    "in stock",
+    "in stock",
+    "in stock",
+    "in stock"
+   ],
+   "register": [
+    [
+     "in",
+     null
+    ],
+    [
+     "away",
+     "10:30"
+    ]
+   ]
+  },
+  {
+   "name": "Old Naledi Clinic",
+   "area": "Old Naledi",
+   "sector": "government",
+   "services": {
+    "Minor illness or check-up": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Child health and immunisation": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Sexual and reproductive health": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "HIV and AIDS care": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Mental health": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Laboratory tests": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Pharmacy": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Dental care": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Maternity": [
+     "reported",
+     "Maternity was reported in 2013"
+    ]
+   },
+   "lat": -24.6896914,
+   "lon": 25.8966948,
+   "ward": "Maternity ward",
+   "traffic": "busy",
+   "waiting": 11,
+   "distancing": 1,
+   "stock": [
+    "in stock",
+    "in stock",
+    "in stock",
+    "in stock",
+    "low",
+    "in stock"
+   ],
+   "register": [
+    [
+     "out",
+     null
+    ],
+    [
+     "in",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "Tlokweng Main Clinic",
+   "area": "Tlokweng",
+   "sector": "government",
+   "services": {
+    "Minor illness or check-up": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Child health and immunisation": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Sexual and reproductive health": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "HIV and AIDS care": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Mental health": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Laboratory tests": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Pharmacy": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Dental care": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ]
+   },
+   "lat": -24.6674189,
+   "lon": 25.9572092,
+   "ward": "Observation ward",
+   "traffic": "light",
+   "waiting": 1,
+   "distancing": 0,
+   "stock": [
+    "in stock",
+    "out",
+    "low",
+    "in stock",
+    "in stock",
+    "in stock"
+   ],
+   "register": [
+    [
+     "in",
+     null
+    ],
+    [
+     "in",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "Bontleng Clinic",
+   "area": "Independence Ave, Bontleng",
+   "sector": "government",
+   "services": {
+    "Minor illness or check-up": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Child health and immunisation": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Sexual and reproductive health": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "HIV and AIDS care": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Mental health": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Laboratory tests": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Pharmacy": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Dental care": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ]
+   },
+   "lat": -24.6677271,
+   "lon": 25.9160158,
+   "ward": "Observation ward",
+   "traffic": "light",
+   "waiting": 4,
+   "distancing": 0,
+   "stock": [
+    "low",
+    "in stock",
+    "in stock",
+    "out",
+    "in stock",
+    "in stock"
+   ],
+   "register": [
+    [
+     "in",
+     null
+    ],
+    [
+     "in",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "Broadhurst 3 Clinic",
+   "area": "Broadhurst",
+   "sector": "government",
+   "services": {
+    "Minor illness or check-up": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Child health and immunisation": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Sexual and reproductive health": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "HIV and AIDS care": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Mental health": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Laboratory tests": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Pharmacy": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Dental care": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ]
+   },
+   "lat": -24.6203341,
+   "lon": 25.9344634,
+   "ward": "Observation ward",
+   "traffic": "busy",
+   "waiting": 0,
+   "distancing": 0,
+   "stock": [
+    "in stock",
+    "in stock",
+    "in stock",
+    "in stock",
+    "in stock",
+    "out"
+   ],
+   "register": [
+    [
+     "in",
+     null
+    ],
+    [
+     "away",
+     "10:30"
+    ]
+   ]
+  },
+  {
+   "name": "Broadhurst 2 Clinic",
+   "area": "Broadhurst",
+   "sector": "government",
+   "services": {
+    "Minor illness or check-up": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Child health and immunisation": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Sexual and reproductive health": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "HIV and AIDS care": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Mental health": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Laboratory tests": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Pharmacy": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ],
+    "Dental care": [
+     "usual",
+     "The ministry lists this for government clinics"
+    ]
+   },
+   "lat": -24.6284285,
+   "lon": 25.9287706,
+   "ward": "Observation ward",
+   "traffic": "light",
+   "waiting": 6,
+   "distancing": 0,
+   "stock": [
+    "in stock",
+    "in stock",
+    "in stock",
+    "low",
+    "in stock",
+    "in stock"
+   ],
+   "register": [
+    [
+     "out",
+     null
+    ],
+    [
+     "in",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "MultiCare Medical Centre",
+   "area": "Plot 8003 Mmaseroka Rd, Lenganeng",
+   "sector": "private",
+   "services": {
+    "Minor illness or check-up": [
+     "usual",
+     "Private clinics see general patients"
+    ]
+   },
+   "lat": -24.6593257,
+   "lon": 25.9793146,
+   "ward": "Recovery room",
+   "traffic": "light",
+   "waiting": 2,
+   "distancing": 0,
+   "stock": [
+    "in stock",
+    "low",
+    "in stock",
+    "in stock",
+    "in stock",
+    "in stock"
+   ],
+   "register": [
+    [
+     "in",
+     null
+    ],
+    [
+     "in",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "AO Broadhurst Clinic",
+   "area": "Plot 17945, Broadhurst",
+   "sector": "private",
+   "services": {
+    "Minor illness or check-up": [
+     "usual",
+     "Private clinics see general patients"
+    ]
+   },
+   "lat": -24.6269274,
+   "lon": 25.9366594,
+   "ward": "Recovery room",
+   "traffic": "busy",
+   "waiting": 5,
+   "distancing": 0,
+   "stock": [
+    "out",
+    "in stock",
+    "in stock",
+    "in stock",
+    "in stock",
+    "in stock"
+   ],
+   "register": [
+    [
+     "in",
+     null
+    ],
+    [
+     "in",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "First Care Clinic",
+   "area": "Plot 3417, Extension 12",
+   "sector": "private",
+   "services": {
+    "Minor illness or check-up": [
+     "usual",
+     "Private clinics see general patients"
+    ]
+   },
+   "lat": -24.6704418,
+   "lon": 25.9261613,
+   "ward": "Recovery room",
+   "traffic": "light",
+   "waiting": 1,
+   "distancing": 0,
+   "stock": [
+    "in stock",
+    "in stock",
+    "out",
+    "in stock",
+    "low",
+    "in stock"
+   ],
+   "register": [
+    [
+     "in",
+     null
+    ],
+    [
+     "away",
+     "10:30"
+    ]
+   ]
+  },
+  {
+   "name": "Atlega Health Center",
+   "area": "Plot 50370, Acumen Park",
+   "sector": "private",
+   "services": {
+    "Minor illness or check-up": [
+     "usual",
+     "Private clinics see general patients"
+    ]
+   },
+   "lat": -24.6773623,
+   "lon": 25.9241985,
+   "ward": "Recovery room",
+   "traffic": "heavy",
+   "waiting": 3,
+   "distancing": 0,
+   "stock": [
+    "in stock",
+    "in stock",
+    "low",
+    "in stock",
+    "out",
+    "in stock"
+   ],
+   "register": [
+    [
+     "in",
+     null
+    ],
+    [
+     "in",
+     null
+    ]
+   ]
+  },
+  {
+   "name": "Sebele Private Clinic",
+   "area": "Sebele Centre",
+   "sector": "private",
+   "services": {
+    "Minor illness or check-up": [
+     "reported",
+     "A reviewer reports GP services"
+    ],
+    "Dental care": [
+     "reported",
+     "A reviewer reports dental services"
+    ]
+   },
+   "lat": -24.6053255,
+   "lon": 25.9323304,
+   "ward": "Recovery room",
+   "traffic": "light",
+   "waiting": 2,
+   "distancing": 0,
+   "stock": [
+    "low",
+    "in stock",
+    "in stock",
+    "in stock",
+    "in stock",
+    "in stock"
+   ],
+   "register": [
+    [
+     "in",
+     null
+    ],
+    [
+     "in",
+     null
+    ]
+   ]
+  }
+ ],
+ "ambulances": [
+  [
+   "A1",
+   1,
+   "available"
+  ],
+  [
+   "A2",
+   3,
+   "on a call"
+  ],
+  [
+   "A3",
+   4,
+   "available"
+  ],
+  [
+   "A4",
+   6,
+   "available"
+  ],
+  [
+   "A5",
+   12,
+   "off duty"
+  ]
+ ],
+ "medicines": [
+  "Paracetamol",
+  "Amoxicillin",
+  "Oral rehydration salts",
+  "Metformin (diabetes)",
+  "Amlodipine (blood pressure)",
+  "Salbutamol inhaler (asthma)"
+ ]
+}
