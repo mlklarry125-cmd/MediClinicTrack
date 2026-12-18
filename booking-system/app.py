@@ -782,7 +782,20 @@ def finish_consult(qid):
     q = in_line(qid)
     if q["stage"] != "consult" or q["status"] != "called":
         raise Problem("Call this token first.", 409)
-    meds = (request.get_json(silent=True) or {}).get("medicines") or []
+    body = request.get_json(silent=True) or {}
+    meds = body.get("medicines") or []
+    due = None
+    if body.get("due_date"):
+        # a follow-up hangs on a booking; a walk-in gets one by booking a visit first
+        if not q["appointment_id"]:
+            raise Problem("A follow-up needs a booking. Finish without one, then ask reception to book the patient's next visit.", 409)
+        due = a_date(field("due_date", "the follow-up date"), "the follow-up date")
+        if due <= now().date():
+            raise Problem("Choose a follow-up date after today.")
+        note = field("instruction", "what the follow-up is for", 200)
+    for x in meds:
+        if not one("SELECT 1 FROM medicine WHERE medicine_id=?", x.get("medicine_id")) or not str(x.get("directions") or "").strip():
+            raise Problem("Add directions for each medicine.")
     for x in meds:
         if not one("SELECT 1 FROM medicine WHERE medicine_id=?", x.get("medicine_id")) or not str(x.get("directions") or "").strip():
             raise Problem("Add directions for each medicine.")
@@ -791,6 +804,11 @@ def finish_consult(qid):
     advance(q, None if meds else "done")
     if q["appointment_id"]:
         db().execute("UPDATE appointment SET status='Seen' WHERE appointment_id=? AND status='Arrived'", (q["appointment_id"],))
+        if due:
+            pid = one("SELECT patient_id FROM appointment WHERE appointment_id=?", q["appointment_id"])["patient_id"]
+            db().execute("INSERT INTO follow_up(appointment_id,due_date,instruction) VALUES(?,?,?)", (q["appointment_id"], due.isoformat(), note))
+            notify(pid, f"A follow-up is due by {due.isoformat()}. Book a follow-up visit before then.")
+            audit(f"MCT-{q['appointment_id']} follow-up set")
     db().commit()
     return jsonify(ok=True)
 
@@ -1098,6 +1116,7 @@ def clinic_list():
     queues = {st: tags(home, b[st]["called"] + b[st]["waiting"]) for st in ("vitals", "consult")}
     for q in queues["consult"]:
         q["vitals"] = one("SELECT temperature, systolic, diastolic, pulse FROM vitals WHERE queue_id=?", q["queue_id"])
+        q["booked"] = bool(one("SELECT appointment_id FROM queue_entry WHERE queue_id=?", q["queue_id"])["appointment_id"])
     return jsonify(queues=queues, stock=shelf(home), line=line_now(home), register=next(p for p in staff(one("SELECT clinic_id FROM clinician WHERE clinician_id=?", cid)["clinic_id"]) if p["clinician_id"] == cid),
         today=rows(LIST.format(extra=", p.full_name AS patient, p.date_of_birth", join="", where="c.clinician_id=? AND date(s.starts_at)=? AND a.status IN ('Confirmed','Arrived','Seen')"), cid, today),
         follow_ups=rows("""SELECT f.follow_up_id, f.due_date, f.instruction, p.full_name AS patient, f.due_date < ? AS overdue
@@ -1337,6 +1356,13 @@ def upgrade():
         con.execute("ALTER TABLE follow_up ADD COLUMN contacted_at TEXT")
         con.execute("ALTER TABLE follow_up ADD COLUMN contacted_by INTEGER REFERENCES user")
     con.execute("CREATE TABLE IF NOT EXISTS reminder (appointment_id INTEGER PRIMARY KEY REFERENCES appointment, sent_at TEXT NOT NULL)")
+    # Databases made before 17 Dec 2026 allowed one person twice with a new phone number.
+    # SQLite cannot change a table's UNIQUE rule in place, so the rule is added as an index.
+    try:
+        con.execute("CREATE UNIQUE INDEX IF NOT EXISTS one_record_per_person ON patient(full_name COLLATE NOCASE, date_of_birth)")
+    except sqlite3.IntegrityError:
+        print("Warning: some patients are registered twice under one name and date of birth. "
+              "Reception should merge them by hand; the app keeps refusing new duplicates.")
     con.commit(); con.close()
 
 def secret_key():

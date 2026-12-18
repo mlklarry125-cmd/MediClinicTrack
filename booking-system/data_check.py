@@ -56,7 +56,7 @@ def main():
         line(5, "Two people at once, WITHOUT the rule (this temporary copy only)", two_at_once(path, free[2]))
 
         line(6, "Add the same patient again, in capital letters", refused(con, PATIENT, ("SAMPLE PATIENT ONE", "1990-04-12", "71000001")))
-        line(7, "Add the same patient with another phone (a known limit)", refused(con, PATIENT, ("Sample Patient One", "1990-04-12", "71999999")))
+        line(7, "Add the same patient with another phone", refused(con, PATIENT, ("Sample Patient One", "1990-04-12", "71999999")))
         line(8, "Give a patient a follow-up for a visit that does not exist",
              refused(con, "INSERT INTO follow_up(appointment_id,due_date,instruction) VALUES(99999,'2027-01-01','x')", ()))
         line(9, "Change a line in the activity record", refused(con, "UPDATE audit_log SET action='changed'", ())
@@ -70,4 +70,4 @@ def audit_try(con):
 if __name__ == "__main__":
     print("MediClinicTrack data check. Made-up data, temporary copy.")
     main()
-    print("\nFinished. SAVED in 3 and 7 is expected: 3 is the rule working, 7 is a limit.")
+    print("\nFinished. SAVED in 3 is expected: that is the rule working. Every other change is refused by the database itself.")

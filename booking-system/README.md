@@ -101,7 +101,11 @@ Open the site as http://localhost:5000. The first time, the patient adds a date 
 
 ## Run the tests
 
-`python tests.py` runs 48 tests on a temporary database.
+`python tests.py` runs 65 tests on a temporary database. T64 follows one patient from booking to the overdue follow-up call.
+
+`python docs/gen_db.py` draws the ER diagram and writes the data dictionary from `schema.sql` (needs Graphviz). It refuses to run if a column has no meaning written in `docs/meanings.py`.
+
+`python docs/gen_evidence.py` runs every test and logs it against its story, reads the role checks into a route table, and proves the data survives a restart. Results go to `docs/out/`.
 
 `python data_check.py` shows the main database rules working, one by one, in plain words. It also uses a temporary database.
 
@@ -122,6 +126,9 @@ Open the site as http://localhost:5000. The first time, the patient adds a date 
 | `tests.py` | Automated tests |
 | `data_check.py` | Plain-language check of the database rules |
 | `security_check.py` | Plain-language check of roles and common attacks |
+| `docs/gen_db.py`, `docs/meanings.py` | ER diagram and data dictionary, generated from the schema |
+| `docs/gen_evidence.py` | Test log, route table and restart proof |
+| `docs/out/` | The generated evidence: `erd.svg`, `data_dictionary.csv`, `test_log.csv`, `role_matrix.csv`, `restart_proof.txt`, `screens_200pct.csv` |
 
 ## WhatsApp
 
