@@ -2,101 +2,21 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MediClinicTrack</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20256%20256%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%232fa37a%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%230b6b66%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27256%27%20height%3D%27256%27%20rx%3D%2758%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Cpath%20d%3D%27M108%2042h40a12%2012%200%200%201%2012%2012v54h54a12%2012%200%200%201%2012%2012v40a12%2012%200%200%201-12%2012h-54v54a12%2012%200%200%201-12%2012h-40a12%2012%200%200%201-12-12v-54H42a12%2012%200%200%201-12-12v-40a12%2012%200%200%201%2012-12h54V54a12%2012%200%200%201%2012-12z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M52%20128h26l12-22%2016%2044%2014-30%2010%2018%2012-10h26%27%20fill%3D%27none%27%20stroke%3D%27%230b6b66%27%20stroke-width%3D%2711%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E">
-<script>{let v;try{v=localStorage.getItem("mct-sky")}catch{}const h=new Date().getHours();window.SKY={day:v?v=="day":h>=6&&h<18,on:[]};const r=document.documentElement,put=()=>{r.dataset.sky=SKY.day?"day":"night";r.dataset.theme=SKY.day?"light":"dark"};put();
-SKY.set=d=>{SKY.day=d;put();try{localStorage.setItem("mct-sky",d?"day":"night")}catch{}SKY.on.forEach(f=>f(d));SKY.label()};SKY.label=()=>document.querySelectorAll(".sky").forEach(b=>{b.textContent=SKY.day?"Night view":"Day view"});document.addEventListener("click",e=>{if(e.target.closest(".sky"))SKY.set(!SKY.day)});document.addEventListener("DOMContentLoaded",SKY.label)}</script>
-<meta name="claude:search" content="MediClinicTrack, a 3D night map and clinic finder for Gaborone, Botswana. Pick one of 10 government or 5 private clinics and scroll or press play to move inward from the street, through the gate and reception, to the ward. Each clinic links to its Google Maps listing and directions. Opens with a gloved hand and a bare hand reaching for each other, then moves through hospital photographs. Links to a sample booking system with patient, reception, clinician, manager and administrator views. Green, white and teal.">
+<meta name="claude:search" content="MediClinicTrack, a 3D clinic finder for Gaborone, Botswana. Pick one of 10 government or 5 private clinics and scroll or press play to move inward from the street, through the gate and reception, to the ward. Each clinic links to its Google Maps listing and directions. Opens with a gloved hand and a bare hand reaching for each other, then moves through hospital photographs. Links to a sample booking system with patient, reception, clinician, manager and administrator views. Green, white and teal.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fbfefc,#0c1716);--ink:light-dark(#12302e,#eaf5f1);--brick:light-dark(#0b6b66,#0a5551);--lime:#8fe3b8;--line:light-dark(#cfd2d8,#343a45);--link:light-dark(#0b6b66,#8fdcc8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:70px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight","Segoe UI",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}h2{font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:800;text-wrap:balance}
-button,select,.btn{font:600 16px/1.2 "Inter Tight","Segoe UI",sans-serif;min-height:44px;border-radius:6px;cursor:pointer}
+button,select,.btn{font:600 16px/1.2 Overpass,"Segoe UI",sans-serif;min-height:44px;border-radius:6px;cursor:pointer}
 :focus-visible{outline:3px solid #f64800;outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.wm{display:inline-flex;align-items:center;gap:10px}.wm img{display:block;border-radius:8px;flex:none;width:32px;height:32px;box-shadow:0 0 0 2px rgba(255,255,255,.22),0 4px 14px rgba(0,0,0,.28)}#top.solid .wm img{box-shadow:0 0 0 2px rgba(18,48,46,.10),0 4px 12px rgba(11,107,102,.22)}#top .m{letter-spacing:-.01em}@media(max-width:700px){.wm img{width:28px;height:28px}}#hmark{display:block;width:clamp(58px,calc(var(--u)*74),84px);height:auto;border-radius:20px;margin:0 auto clamp(14px,calc(var(--u)*18),24px);box-shadow:0 0 0 3px rgba(255,255,255,.18),0 18px 44px rgba(0,0,0,.42);animation:hmk .9s cubic-bezier(.2,.8,.2,1) both}@keyframes hmk{from{opacity:0;transform:translateY(14px) scale(.92)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){#hmark{animation:none}}</style></head><body>
+</style></head><body>
 
 <style>
-@font-face{font-family:"Inter Tight";src:url(vendor/inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
-#map{--u:clamp(.72px,min(100vw/1440,100vh/960),1.5px);--night:#0b2027;--ink:#f3faf7;--i72:rgba(243,250,247,.78);--mint:#8ff0b8;--teal:#3fe0c8;--hair:rgba(255,255,255,.24);--veil:11,32,39;height:420vh;position:relative;background:var(--night);color:var(--ink)}
-[data-sky=day] #map{--night:#dcece4;--ink:#12302e;--i72:#2f4f4c;--hair:rgba(18,48,46,.35);--veil:232,244,238}
-[data-sky=day] #wires line{stroke:#0b5b57}[data-sky=day] .lm{color:#1d4a46;font-weight:600}[data-sky=day] #top{color:#12302e}[data-sky=day] #top.solid{background:#f3faf7}[data-sky=day] #top .pill{background:#fff}[data-sky=day] #top .pill.hot{background:#0b6b66;color:#fff}[data-sky=day] #steps li[data-on] b{background:#0b6b66;color:#fff}[data-sky=day] #load{background:#dcece4}
-#veil{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(rgb(var(--veil)) 30%,rgba(var(--veil),.82) 40%,transparent 60%)}
-#top button{font:600 max(13px,calc(var(--k)*12))/1 "Inter Tight","Segoe UI",sans-serif;color:inherit;border:0;min-height:44px;border-radius:99px}
-#scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--night)}
-#city{position:absolute;inset:0;width:100%;height:100%;display:block}
-#scene:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(var(--veil),.6),transparent 22%),radial-gradient(90% 70% at 0 100%,rgba(var(--veil),.88),transparent 62%)}
-#top{position:fixed;z-index:15;top:0;left:0;right:0;height:max(58px,calc(var(--k)*58));--k:clamp(.72px,min(100vw/1440,100vh/960),1.5px);padding:0 max(20px,calc(var(--k)*28));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;color:#f3faf7;transition:background .3s}
-#top.solid{background:#0b2027}#top a{color:inherit;text-decoration:none;font-size:max(13px,calc(var(--k)*12));font-weight:600;min-height:44px;display:inline-flex;align-items:center}
-#top .l{display:flex;gap:26px}#top .l a:hover{text-decoration:underline}#top .m{font-weight:700;font-size:20px}#top .r{display:flex;gap:8px;justify-content:flex-end}
-#top .pill{padding:0 18px;border-radius:99px;background:#23424a;transition:transform .2s}#top .pill.hot{background:#8ff0b8;color:#08201c}#top .pill:hover{transform:translateY(-1px)}
-#hero{position:absolute;z-index:3;left:0;right:0;top:max(84px,calc(var(--u)*92));text-align:center;perspective:calc(var(--u)*900);pointer-events:none}
-#tilt{transform-origin:50% 100%;will-change:transform}
-#tilt h1{font-size:calc(var(--u)*84);line-height:.98;letter-spacing:-.04em;font-weight:600;margin:0}
-#tilt p{font-size:max(16px,calc(var(--u)*18));line-height:1.45;color:var(--i72);margin:calc(var(--u)*20) auto 0;max-width:34em}
-#cue{position:absolute;z-index:3;left:50%;bottom:calc(var(--u)*36);translate:-50% 0;font-size:13px;font-weight:600;padding-bottom:7px;white-space:nowrap;color:var(--ink)}#cue i{position:absolute;left:0;bottom:0;height:1px;width:100%;background:currentColor;transform-origin:0 0}
-#side{position:absolute;z-index:6;left:max(20px,calc(var(--u)*28));bottom:max(22px,calc(var(--u)*36));width:min(400px,calc(100vw - 36px))}
-#steps{list-style:none;margin:0;padding:0}
-#steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:0 14px;align-items:center;padding:5px 0;color:var(--i72)}
-#steps b{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:600}#steps h2{font-size:15px;font-weight:500;line-height:1.2;transition:font-size .3s}
-#steps .more{grid-column:2;display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s}#steps .more p{overflow:hidden;font-size:15px;line-height:1.45;border-left:1px solid var(--hair);padding-left:14px}
-#steps li[data-on] b{background:#f3faf7;color:#0b2027}#steps li[data-on] h2{font-size:20px;color:var(--ink)}#steps li[data-on] .more{grid-template-rows:1fr}
-#pins{position:absolute;inset:0;z-index:4;pointer-events:none}#wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#wires line{stroke:#8ff0b8;stroke-width:1.2;opacity:.75}
-.pin{position:absolute;left:0;top:0;pointer-events:auto;min-height:32px;padding:0 11px 0 5px;gap:7px;display:inline-flex;align-items:center;border:0;border-radius:8px;background:#f3faf7;color:#0b2027;font:600 13px/1 "Inter Tight","Segoe UI",sans-serif;white-space:nowrap;cursor:pointer;will-change:transform}
-.pin i{font-style:normal;width:22px;height:22px;display:grid;place-items:center;font-size:12px;background:#1b7f4f;color:#fff;border-radius:50%}.pin.p i{background:#0b6486;border-radius:4px}
-.pin:hover,.pin[aria-pressed=true]{background:#8ff0b8;z-index:3}#pins[hidden]{display:none}
-.lm{position:absolute;left:0;top:0;font-size:13px;font-weight:500;color:#b9dcd5;white-space:nowrap}
-#nav3d{position:absolute;z-index:6;right:max(18px,2vw);bottom:max(152px,calc(var(--u)*36 + 130px));display:grid;gap:8px;justify-items:end}
-#nav3d .zz{display:grid;gap:6px}
-#nav3d button{width:46px;height:46px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(var(--veil),.86);color:var(--i72);font-size:20px;font-weight:700;display:grid;place-items:center;cursor:pointer;line-height:1}
-#nav3d button:hover{background:rgba(var(--veil),.98)}
-#nav3d button:focus-visible{outline:3px solid #f64800;outline-offset:2px}
-#nav3d .wide{width:auto;padding:0 16px;font-size:15px}
-#scout{position:absolute;z-index:7;right:max(18px,2vw);top:84px;width:min(330px,calc(100vw - 36px));max-height:min(62vh,520px);overflow:auto;border-radius:16px;border:1px solid rgba(255,255,255,.22);background:rgba(var(--veil),.95);padding:14px;display:grid;gap:10px;color:var(--i72)}
-#scout[hidden]{display:none}
-#scout h2{font-size:17px;margin:0;color:#fff}
-#scout .srt{display:flex;gap:6px;flex-wrap:wrap}
-#scout .srt button{border:1px solid rgba(255,255,255,.26);background:transparent;color:var(--i72);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:600;cursor:pointer}
-#scout .srt button[aria-pressed=true]{background:#3fe0c8;border-color:#3fe0c8;color:#06211f}
-#scout ol{list-style:none;margin:0;padding:0;display:grid;gap:7px}
-#scout li button{width:100%;text-align:left;display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:inherit;border-radius:11px;padding:10px;cursor:pointer}
-#scout li button:hover{background:rgba(255,255,255,.12)}
-#scout li button:focus-visible{outline:3px solid #f64800;outline-offset:2px}
-#scout .no{opacity:.45}
-#scout i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#3fe0c8;color:#06211f;font-weight:700;font-size:13px}
-#scout .nm{display:block;color:#fff;font-weight:600;font-size:14px;line-height:1.25}
-#scout small{font-size:12px;display:block;margin-top:2px}
-#scout .tg{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;border-radius:999px;padding:4px 9px;white-space:nowrap}
-#scout .t0{background:#1f7a52;color:#eafff5}#scout .t1{background:#8a6212;color:#fff6e3}#scout .t2{background:#9a2f22;color:#ffeae6}
-@media(max-width:900px){#scout{top:auto;bottom:210px;right:12px}#nav3d{bottom:142px;right:12px}}
-#key{position:absolute;z-index:5;left:max(450px,calc(var(--u)*28 + 430px));bottom:max(22px,calc(var(--u)*36));font-size:13px;color:var(--i72);display:grid;gap:6px;max-width:370px;padding:12px 14px;border-radius:10px;background:rgba(var(--veil),.8)}#key div{display:flex;gap:16px;color:var(--ink);font-weight:600}#key span{display:inline-flex;gap:6px;align-items:center}#key span:before{content:"";width:12px;height:12px;border-radius:50%;background:#35a56d}#key span+span:before{border-radius:3px;background:#2d93bd}
-#card{background:#f3faf7;color:#0b2027;border-radius:12px;padding:20px;display:grid;gap:12px}#card[hidden]{display:none}#card h2{font-size:26px;line-height:1.1}#card dl{margin:0;display:grid;gap:6px;font-size:15px}#card dl div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px}#card dt{color:#3f5f5c}#card dd{margin:0;font-weight:500}
-#card .go2{background:#0b6b66;color:#fff;border:0;width:100%;font-size:17px;min-height:50px}#card .row a,#card .row button{font-size:15px;background:transparent;border:1.5px solid #0b2027;color:#0b2027;padding:0 12px;min-height:44px}
-#find{margin-bottom:10px;background:rgba(var(--veil),.86);border-radius:12px;padding:14px}#find label{display:block;font-size:15px;font-weight:600;color:var(--ink);margin-bottom:6px}#find select{width:100%;background:#f3faf7;color:#0b2027;border:0;padding:0 12px;min-height:46px;font-size:16px}#find p{font-size:15px;line-height:1.4;margin-top:8px;color:var(--ink)}#find[hidden]{display:none}
-.pin.no{background:#9fb3ae;color:#23393a}.pin.no i{background:#5b7371}.amb{position:absolute;left:0;top:0;font-size:13px;font-weight:600;line-height:1;padding:5px 7px;border-radius:5px;background:#12302e;color:#fff;white-space:nowrap}.amb.free{background:#fff;color:#12302e;box-shadow:0 0 0 2px #1b7f4f}
-#key .tr{font-weight:500}#key .tr span:before,#key .tr span+span:before{width:18px;height:4px;border-radius:2px;background:#3fe0c8}#key .tr span:nth-child(2):before{background:#ffb703;height:6px}#key .tr span:nth-child(3):before{background:#ff6b57;height:9px}[data-sky=day] #key .tr span:first-child:before{background:#0b8f86}
-.pin em{font-style:normal;font-size:13px;background:#d8ebe4;color:#0b2027;border-radius:4px;padding:3px 6px}.pin em.busy{background:#b45f00;color:#fff}.why{font-size:15px;border-left:3px solid #0b6b66;padding-left:10px}
-#load{position:fixed;inset:0;z-index:40;background:#0b2027;display:grid;place-items:center;transition:opacity .6s,visibility .6s}#load.off{opacity:0;visibility:hidden}
-#load svg{width:min(420px,80vw)}#load .spin6{transform-origin:210px 110px;animation:sp6 1.6s cubic-bezier(.6,0,.3,1) infinite}@keyframes sp6{to{transform:rotate(360deg)}}
-@media(max-width:900px){.pin em{display:none}.pin{padding:0 4px;min-width:30px;min-height:30px}.pin span{display:none}.pin[aria-pressed=true]{padding-right:10px}.pin[aria-pressed=true] span{display:inline}#key p{display:none}}
-@media(max-width:760px){#map{--u:1px}#top .l,#top a.pill:not(.hot){display:none}#top .pill{padding:0 14px}#top .m{font-size:17px}#top{grid-template-columns:1fr auto}#hero{top:88px;padding:0 18px}#tilt h1{font-size:clamp(38px,11vw,48px)}#side{left:18px;bottom:72px}#key{top:66px;bottom:auto;left:auto;right:12px}#card{padding:16px;gap:9px}#card h2{font-size:22px}}
-@media(prefers-reduced-motion:reduce){#load .spin6{animation:none}}
-</style>
-<div id="load" aria-hidden="true"><svg viewBox="0 0 420 220" fill="none"><ellipse cx="210" cy="110" rx="200" ry="62" stroke="#3fe0c8" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round" opacity=".6"/><circle cx="210" cy="110" r="62" stroke="#3fe0c8" stroke-width="2" stroke-dasharray="1 9" stroke-linecap="round" opacity=".6"/><g class="spin6" id="sq"></g><path d="M210 97v26M197 110h26" stroke="#8ff0b8" stroke-width="8" stroke-linecap="round"/></svg></div>
-<script>document.querySelector("#sq").innerHTML=[0,1,2,3,4,5].map(i=>`<rect x="203" y="71" width="14" height="14" rx="3" fill="#3fe0c8" opacity="${1-i*.13}" transform="rotate(${i*60} 210 110)"/>`).join("");setTimeout(()=>document.querySelector("#load").classList.add("off"),3500)</script>
-<header id="top"><nav class="l" aria-label="Main"><a href="#clinics">All clinics</a><a href="#services">Services</a><a href="/sprints">Sprint board</a></nav><a class="m wm" href="#map"><img src="/img/logo.svg" alt="" width="26" height="26">MediClinicTrack</a><div class="r"><button class="pill sky" type="button">Day view</button><a class="pill" href="/user">Sign in</a><a class="pill hot" href="#map" id="tomap">Open the map</a></div></header>
-<section id="map" aria-label="Map of the clinics"><div id="scene">
- <canvas id="city" aria-hidden="true"></canvas><div id="veil"></div>
- <div id="hero"><div id="tilt"><img id="hmark" src="/img/logo.svg" alt="MediClinicTrack" width="84" height="84"><h1>Every clinic.<br>One map.</h1><p>Find ten government and five private clinics in Greater Gaborone. Pick one, then walk inside before you leave home.</p></div></div>
- <div id="cue">Scroll to see the clinics<i></i></div>
- <div id="pins"><svg id="wires" aria-hidden="true"></svg></div>
- <div id="side"><div id="find" hidden><label for="need">What do you need help with?</label><select id="need"></select><p id="found" role="status"></p></div><ol id="steps"></ol><div id="card" hidden></div></div>
- <div id="key"><div><span>Government</span><span>Private</span></div><div class="tr"><span>Light traffic</span><span>Busy</span><span>Heavy</span></div><p>Clinics stand at their Google Maps positions. Streets and buildings are illustrative. The small number is people in line. Lines, traffic and ambulances are practice data. In an emergency, call 997.</p></div>
-</div></section>
-
-<style>
-#intro{height:300vh;position:relative;background:#040205}
+#intro{height:380vh;position:relative;background:#040205}
 #film{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#040205;color:#fff;--mx:56vw;--my:56svh;--r:47vw;--l:73vw}
 .shot{position:absolute;inset:0;overflow:hidden}
 #s1{background:linear-gradient(#b9b8bc,#c6c5c8 60%,#b5b4b7);color:#12151c}
@@ -105,72 +25,69 @@ button,select,.btn{font:600 16px/1.2 "Inter Tight","Segoe UI",sans-serif;min-hei
 #hr{width:var(--r);left:calc(var(--mx) + .6vw - var(--r)*.044);top:calc(var(--my) - var(--r)*.639);animation:inr 1.8s cubic-bezier(.2,.7,.2,1) both}
 #hl{width:var(--l);left:calc(var(--mx) - var(--l)*.803);top:calc(var(--my) - var(--l)*.104);animation:inl 1.8s cubic-bezier(.2,.7,.2,1) both}
 @keyframes inr{from{translate:11vw -7vw}}@keyframes inl{from{translate:-11vw 9vw}}
+#film header{position:absolute;z-index:5;top:0;left:0;right:0;padding:18px max(4vw,16px);display:flex;gap:22px;align-items:center;font-weight:600;color:#12151c}
+#film header b{font-weight:800;font-size:20px;margin-right:auto}#film header a{color:inherit;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}#film header a:hover{text-decoration:underline}
 .say{position:absolute;z-index:2;max-width:min(430px,88vw)}.say p{font-size:18px;margin-top:12px}
 #s1 .say{left:max(4vw,16px);top:calc(86px + 3svh)}
-h2.big{font-size:clamp(38px,5.2vw,68px);line-height:1;font-weight:800;margin:0}
+h1.big{font-size:clamp(38px,5.2vw,68px);line-height:1;font-weight:800;margin:0}
 #s1 .row{margin-top:20px}#lead .solid{background:#0b6b66;color:#fff}#lead .line{background:transparent;color:#12151c;box-shadow:inset 0 0 0 1.5px #12151c}
 #s2{background:#040205}#s2 .mo{-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);position:absolute;height:112%;left:62%;top:-2%;transform-origin:42% 40%;max-width:none;translate:-50% 0}
 #s2 .say{left:0;bottom:12svh;background:#040205;padding:20px 24px 20px max(4vw,16px);max-width:min(340px,88vw)}
 #s3 .mo img{object-position:50% 42%}#s3 .mo{width:100%;height:100%;transform-origin:53% 46%}
 #s3 .say{left:0;bottom:12svh;background:#0b6b66;padding:22px 26px 22px max(4vw,16px)}
 #white{background:#eef1f3;opacity:0}
-@media(max-width:820px){#film{--mx:50vw;--my:69svh;--r:82vw;--l:95vw}#s1 .say{top:74px}.say p{font-size:17px}#s2 .mo{left:50%;height:80%}}
+@media(max-width:820px){#film{--mx:50vw;--my:69svh;--r:82vw;--l:95vw}#film header a{display:none}#film header a:last-child{display:inline-flex}#s1 .say{top:74px}.say p{font-size:17px}#s2 .mo{left:50%;height:80%}}
 @media(prefers-reduced-motion:reduce){#intro{height:auto}#film{position:relative}#s2,#s3,#white{display:none}}
 </style>
 <section id="intro" aria-label="Introduction"><div id="film">
+ <header><b>MediClinicTrack</b><a href="#clinics">All clinics</a><a href="#services">Services</a><a href="#demo">Booking system</a><a href="#track">Find a clinic</a></header>
  <div class="shot" id="s3"><span class="mo" id="corr" data-m="corr" style="aspect-ratio:2828/3840"><img srcset="img/corr-s.webp 1031w, img/corr.webp 2828w" sizes="(max-width:820px) 100vw, 3840px" src="img/corr.webp" alt="Bright clinic corridor with a curved white reception desk and staff walking past"></span><div class="say"><h2>See the way in</h2><p>Move from the street to the ward in 3D before you leave home.</p></div></div>
  <div class="shot" id="s2"><span class="mo" id="sil" data-m="sil" style="aspect-ratio:3072/3840"><img srcset="img/sil-s.webp 1120w, img/sil.webp 3072w" sizes="(max-width:820px) 100vw, 3840px" src="img/sil.webp" alt="Clinician in cap and mask pulling on a glove under a theatre lamp"></span><div class="say"><h2>Know before you go</h2><p>Hours, phone and location for each clinic, with the gaps clearly marked.</p></div></div>
- <div class="shot" id="s1"><div id="hands"><span class="mo" id="hl" data-m="left" style="aspect-ratio:3451/4040"><img srcset="img/left-s.webp 1196w, img/left.webp 3451w" sizes="(max-width:820px) 100vw, 3840px" src="img/left.webp" alt="A bare hand reaching up"></span><span class="mo" id="hr" data-m="right" style="aspect-ratio:3840/3738"><img srcset="img/right-s.webp 1400w, img/right.webp 3840w" sizes="(max-width:820px) 100vw, 3840px" src="img/right.webp" alt="A blue-gloved hand reaching down to meet it"></span></div><div class="say" id="lead"><h2 class="big">Healthcare, connected.</h2><p>Find a government or private clinic in Greater Gaborone and see how to get there.</p><div class="row"><a class="btn solid" href="#map">Back to the map</a><a class="btn line" href="#clinics">All 15 clinics</a></div></div></div>
+ <div class="shot" id="s1"><div id="hands"><span class="mo" id="hl" data-m="left" style="aspect-ratio:3451/4040"><img srcset="img/left-s.webp 1196w, img/left.webp 3451w" sizes="(max-width:820px) 100vw, 3840px" src="img/left.webp" alt="A bare hand reaching up"></span><span class="mo" id="hr" data-m="right" style="aspect-ratio:3840/3738"><img srcset="img/right-s.webp 1400w, img/right.webp 3840w" sizes="(max-width:820px) 100vw, 3840px" src="img/right.webp" alt="A blue-gloved hand reaching down to meet it"></span></div><div class="say" id="lead"><h1 class="big">Healthcare, connected.</h1><p>Find a government or private clinic in Greater Gaborone and see how to get there.</p><div class="row"><a class="btn solid" href="#track">Find a clinic</a><a class="btn line" href="#clinics">All 15 clinics</a></div></div></div>
  <div class="shot" id="white"></div>
 </div></section>
 <script>{const $=s=>document.querySelector(s),I=$("#intro"),c=(a,b,x)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)};
-if(!matchMedia("(prefers-reduced-motion:reduce)").matches){const run=()=>{const p=(scrollY-I.offsetTop)/(I.offsetHeight-innerHeight);if(p>1.3||p<-.6)return;const a=c(0,.34,p),o=1-c(.2,.36,p),b=c(.62,.76,p);
-$("#hands").style.transform=`scale(${1+a*2.1})`;$("#hr").style.transform=`translate(${a*16}vw,${-a*11}vw)`;$("#hl").style.transform=`translate(${-a*16}vw,${a*12}vw)`;$("#lead").style.opacity=1-c(.13,.21,p);window.__cov={left:o<=0,right:o<=0,sil:o>=1||b>=1,corr:b<=0||p>=1};$("#s1").style.opacity=o;$("#s1").style.visibility=o?"visible":"hidden";
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches){const run=()=>{const p=scrollY/(I.offsetHeight-innerHeight);if(p>1.3)return;const a=c(0,.34,p),o=1-c(.2,.36,p),b=c(.62,.76,p);
+$("#hands").style.transform=`scale(${1+a*2.1})`;$("#hr").style.transform=`translate(${a*16}vw,${-a*11}vw)`;$("#hl").style.transform=`translate(${-a*16}vw,${a*12}vw)`;$("#lead").style.opacity=1-c(.13,.21,p);window.__cov={left:o<=0,right:o<=0,sil:o>=1||b>=1,corr:b<=0||p>=1};$("#s1").style.opacity=o;$("#s1").style.visibility=o?"visible":"hidden";{const h=$("#film header").style,k=p>.28&&p<.69;h.color=k?"#fff":"#12151c";h.background=p<=.28?"transparent":k?"#040205":"#fff"}
 $("#sil").style.transform=`scale(${.92+c(.2,.76,p)*.75})`;$("#s2").style.opacity=1-b;$("#s2").style.visibility=b<1?"visible":"hidden";$("#s2 .say").style.opacity=c(.34,.42,p);
 $("#corr").style.transform=`scale(${1+Math.max(0,p-.62)**1.6*9})`;$("#s3 .say").style.opacity=c(.74,.8,p)*(1-c(.9,.95,p));$("#white").style.opacity=c(.93,1,p)};
 addEventListener("scroll",run,{passive:true});addEventListener("resize",run);run()}}</script>
 
 <style>
-#track{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;border:0;padding:0;overflow:hidden auto;background:var(--brick);color:#fff}#walk{height:640vh}#corner{position:absolute;z-index:3;right:16px;top:16px;display:flex;gap:8px}#corner button{background:#fff;color:#0b2027;border:0;padding:0 16px}
+#track{height:420vh;position:relative}
 #stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);background:var(--brick);color:#fff}
 #panel{padding:26px 24px;display:flex;flex-direction:column;gap:14px;overflow-y:auto}
 #panel h3{margin:0;font-size:22px;font-weight:800;line-height:1.1}
 #panel label{font-size:14px;display:block;margin-bottom:5px}
 #pick{width:100%;padding:0 12px;background:#fff;color:#160b05;border:0;font-size:16px}
 #name{font-size:34px;font-weight:800;line-height:1.05;text-wrap:balance}
-.btn{padding:0 13px}#panel dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;font-size:15px}#panel dt{font-size:13px;opacity:.85}#panel dd{margin:0}
+.btn{padding:0 13px}#panel dl{margin:0;display:grid;gap:8px;font-size:15px}#panel dt{font-size:13px;opacity:.85}#panel dd{margin:0}
 .row{display:flex;flex-wrap:wrap;gap:8px}
 .btn{display:inline-flex;align-items:center;padding:0 15px;background:#fff;color:#0a5551;text-decoration:none;border:0}
 .btn.go{background:var(--lime);color:#160b05}.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
-#note{font-size:13px;margin-top:auto}#live{border-top:1px solid rgba(255,255,255,.35);padding-top:14px;display:grid;gap:10px}#live[hidden]{display:none}#lt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}#lt button{background:transparent;color:#fff;border:1.5px solid transparent;padding:0 8px;font-size:15px}#lt button[aria-pressed=true]{background:#fff;color:#0b2027}
-#lv{display:grid;gap:8px;font-size:15px;line-height:1.4}#lv h4{margin:6px 0 0;font-size:16px}#lv .rm{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:rgba(255,255,255,.1);color:#fff;border:0;padding:6px 12px;font-size:15px;min-height:44px}#lv .rm:hover{background:rgba(255,255,255,.2)}
-.tag{font-size:13px;font-weight:700;padding:4px 8px;border-radius:4px;background:#8ff0b8;color:#08201c;white-space:nowrap}.tag.u{background:#ffd27a;color:#3a2400}.tag.c{background:#d7dedc;color:#23393a;text-decoration:line-through}
-#lv .tm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}#lv .tm button{background:#fff;color:#0b2027;border:0;padding:0;font-size:15px}#lv select{width:100%;background:#fff;color:#0b2027;border:0;padding:0 10px;font-size:16px}#lv p.pr{font-size:14px}#lv .tips{margin:0;padding-left:20px;display:grid;gap:5px}#lv .me{background:#fbfefc;color:#12302e;border-radius:10px;padding:14px;display:grid;gap:10px}#lv .me .btn:not(.go){color:#12302e;border-color:#12302e}#lv .me ol{list-style:none;margin:0;padding:0;display:grid}#lv .me li{display:flex;justify-content:space-between;gap:10px;padding:5px 0 5px 28px;position:relative;font-size:15px}#lv .me li:before{content:"";position:absolute;left:4px;top:9px;width:12px;height:12px;border-radius:50%;border:2px solid #0b6b66;background:#fbfefc}#lv .me li.done:before,#lv .me li.skipped:before{background:#0b6b66}#lv .me li.now{background:#d8ebe4;border-radius:6px;padding-right:8px;font-weight:600}#lv .me li.now:before{background:#f64800;border-color:#f64800}#lv .nw{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}#lv .nw b{display:block;font-size:21px;line-height:1.2}#lv .tk{display:flex;flex-wrap:wrap;gap:5px}#lv .tk span{border:1.5px solid #fff;border-radius:5px;padding:3px 7px;font-size:14px;font-weight:600}#lv .tk .u{background:#ffd27a;color:#3a2400;border-color:#ffd27a}
-#desk{position:absolute;z-index:4;right:16px;top:74px;width:min(380px,calc(100% - 32px));max-height:calc(100% - 160px);overflow-y:auto;background:#fbfefc;color:#12302e;border-radius:12px;padding:20px;display:grid;gap:12px;box-shadow:0 10px 40px #0007}#desk[hidden]{display:none}#desk h3{margin:0;font-size:24px;line-height:1.15}#desk label{display:block;font-size:15px;font-weight:600;margin-bottom:4px}#desk input{width:100%;min-height:46px;font:16px "Inter Tight","Segoe UI",sans-serif;padding:0 12px;border:1.5px solid #6b7280;border-radius:6px;background:#fff;color:#12302e}#desk form{display:grid;gap:12px}#desk .a{background:#0b6b66;color:#fff;border:0;padding:0 16px}#desk .b{background:transparent;color:#12302e;border:1.5px solid #6b7280;padding:0 14px;text-decoration:none;display:inline-flex;align-items:center;font-size:15px;min-height:44px;border-radius:6px;font-weight:600}#desk .er{background:#f64800;color:#160b05;padding:10px 12px;border-radius:6px;font-weight:600}#desk .er:empty{display:none}
-#hot{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#note{font-size:13px;margin-top:auto}
 #view{position:relative;overflow:hidden;background:#9cc3e2}
 #view canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}
-#stops{position:absolute;left:16px;right:16px;bottom:18px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border-radius:8px;overflow:hidden;max-width:640px;margin:auto}
+#stops{position:absolute;left:16px;right:16px;bottom:18px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border-radius:8px;overflow:hidden;max-width:640px;margin:auto}
 #stops button{border:0;background:transparent;color:#160b05;border-radius:0;padding:0 4px;position:relative;z-index:1}
 #stops button[aria-current=true]{background:var(--lime)}
 #bar{position:absolute;left:0;bottom:0;height:4px;background:#0b6b66;width:0;z-index:2}
 #fail{position:absolute;inset:0;background:#000;color:#fff;text-align:center;display:grid;align-content:center;gap:10px}#fail img{width:100%;display:block}
 .spin{position:absolute;left:51.8%;top:calc(50% - 10px);width:34px;height:34px;margin:-17px;border-radius:50%;background:repeating-conic-gradient(#fff 0 10deg,transparent 10deg 30deg);-webkit-mask:radial-gradient(transparent 9px,#000 10px);mask:radial-gradient(transparent 9px,#000 10px);animation:sp 1.2s steps(12) infinite}@keyframes sp{to{rotate:360deg}}
 @media(max-width:820px){#stage{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}#view{order:-1}
-#panel{padding:14px 16px 16px;gap:9px}#panel{max-height:46vh;padding-bottom:72px!important}#panel h3,#name,#note{display:none}#lv .tm{grid-template-columns:repeat(5,minmax(0,1fr))}#desk{top:66px;max-height:calc(100% - 76px)}#panel label{position:absolute;clip-path:inset(50%)}#panel dl{font-size:14px;grid-template-columns:repeat(2,minmax(0,1fr))}#stops{bottom:10px;left:10px;right:10px}#stops button{font-size:14px}}
+#panel{padding:14px 16px 16px;gap:9px}#panel h3,#name,#note{display:none}#panel label{position:absolute;clip-path:inset(50%)}#panel dl{font-size:14px;grid-template-columns:repeat(2,minmax(0,1fr))}#stops{bottom:10px;left:10px;right:10px}#stops button{font-size:14px}}
 </style>
-<dialog id="track" aria-label="3D walk into a clinic"><div id="walk"><div id="stage">
+<section id="track" aria-label="3D walk into a clinic"><div id="stage">
  <div id="panel">
   <h3>Find a clinic</h3>
   <div><label for="pick">Choose a clinic in Greater Gaborone</label><select id="pick"></select></div>
   <p id="name"></p>
   <dl id="facts"></dl>
   <div class="row"><button class="btn go" id="play">Walk inward</button><a class="btn" id="gmap" target="_blank" rel="noopener">Google Maps</a><a class="btn ghost" id="dir" target="_blank" rel="noopener">Directions</a></div>
-  <div id="live" hidden><div id="lt" role="group" aria-label="About this clinic"></div><div id="lv"></div></div>
   <p id="note"></p>
  </div>
- <div id="view"><div id="fail"><img src="img/adam-s.webp" alt=""><i class="spin"></i><p>Opening the 3D clinic</p></div><div id="stops"><button data-t="0">Street</button><button data-t=".2">Gate</button><button data-t=".4">Reception</button><button data-t=".58">Rooms</button><button data-t="1">Ward</button><span id="bar"></span></div><div id="desk" role="dialog" aria-label="Sign in to book" hidden></div><div id="corner"><button class="sky" type="button">Day view</button><button id="shut">Back to the map</button></div></div>
-</div></div></dialog>
+ <div id="view"><div id="fail"><img src="img/adam-s.webp" alt=""><i class="spin"></i><p>Opening the 3D clinic</p></div><div id="stops"><button data-t="0">Street</button><button data-t=".34">Gate</button><button data-t=".66">Reception</button><button data-t="1">Ward</button><span id="bar"></span></div></div>
+</div></section>
 
 <style>
 .band{padding:clamp(40px,6vw,80px) max(5vw,16px)}.in{max-width:1200px;margin:auto;display:grid;gap:26px}
@@ -179,9 +96,11 @@ addEventListener("scroll",run,{passive:true});addEventListener("resize",run);run
 .list h4{margin:0;font-size:18px;line-height:1.25}.list p{font-size:15px;max-width:52ch}.list a{color:var(--link)}
 .list button{border:0;background:var(--brick);color:#fff;padding:0 14px}
 h3{font-size:22px;font-weight:800;margin-bottom:12px}
+#mapband{background:light-dark(#d9e9f5,#22303a)}#mapband iframe{width:100%;height:min(60vh,480px);border:0;border-radius:8px}
 .lime{background:var(--bg)}.lime p{max-width:62ch}.lime a{color:inherit}
 footer{background:var(--brick);color:#fff;padding:28px max(5vw,16px);font-size:14px}footer p{max-width:80ch;margin:auto;max-width:1200px}
 </style>
+<section class="band" id="mapband" hidden><div class="in"><h2 id="maphead"></h2><iframe id="mapframe" title="Google Map of the selected clinic" loading="lazy"></iframe></div></section>
 <section class="band" id="clinics"><div class="in"><h2>Ten government clinics, five private</h2><div class="two"><div><h3>Government</h3><ul class="list" id="gov"></ul></div><div><h3>Private</h3><ul class="list" id="pri"></ul></div></div></div></section>
 <style>
 #services{background:#7fd1ae;color:#160b05;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}
@@ -200,17 +119,18 @@ footer{background:var(--brick);color:#fff;padding:28px max(5vw,16px);font-size:1
 <section class="band" id="safe"><div class="in"><div><h2>Keep everyone safe inside</h2><dl><dt>Clean your hands</dt><dd>Wash or sanitise when you arrive and when you leave.</dd><dt>Cover a cough</dt><dd>Ask for a mask at reception if you are coughing.</dd><dt>Speak up early</dt><dd>Tell staff at once about fever with a rash, trouble breathing or heavy bleeding.</dd></dl></div><span class="mo" id="raised" data-m="raised" style="aspect-ratio:3840/3174"><img srcset="img/raised-s.webp 1400w, img/raised.webp 3840w" sizes="(max-width:820px) 100vw, 3840px" src="img/raised.webp" alt="Two raised hands in teal gloves" loading="lazy"></span></div></section>
 <div class="duo"><span class="mo" data-m="mask" style="aspect-ratio:3840/3840"><img srcset="img/mask-s.webp 1400w, img/mask.webp 3840w" sizes="(max-width:820px) 100vw, 3840px" src="img/mask.webp" alt="Clinician in blue gown fitting a mask" style="object-position:45% 70%" loading="lazy"></span><span class="mo" data-m="pull" style="aspect-ratio:2880/3840"><img srcset="img/pull-s.webp 1050w, img/pull.webp 2880w" sizes="(max-width:820px) 100vw, 3840px" src="img/pull.webp" alt="Blue glove being stretched over a hand" style="object-position:50% 45%" loading="lazy"></span></div>
 <section id="booking"><div class="w"><span class="mo" data-m="adam" style="aspect-ratio:3840/1331"><img srcset="img/adam-s.webp 1400w, img/adam.webp 3840w" sizes="(max-width:820px) 100vw, 3840px" src="img/adam.webp" alt="Two hands reaching for each other with a loading symbol between them" loading="lazy"></span><i class="spin"></i></div><h2>Online booking is not open at these clinics yet</h2><p>It starts once each clinic confirms its appointment types, staff and times. Until then, call or walk in.</p><div class="row" style="justify-content:center"><a class="btn" href="#clinics">See phone numbers</a><a class="btn ghost" href="#demo">Try the booking system</a></div></section>
-<style>#doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}#doors a{display:grid;align-content:center;min-height:104px;padding:16px 18px;border-radius:10px;color:#fff;text-decoration:none;font-size:15px;line-height:1.35}#doors b{font-size:20px;line-height:1.3}#doors a:hover{filter:brightness(1.12)}#doors a:nth-child(1){background:#1b7f4f}#doors a:nth-child(2){background:#137450}#doors a:nth-child(3){background:#0b6b66}#doors a:nth-child(4){background:#0b6878}#doors a:nth-child(5){background:#0b5c80}#doors a:nth-child(6){background:#0b4f70}</style>
-<section class="band" id="demo"><div class="in"><div><h2>Sign in to the booking system</h2><p style="max-width:64ch;margin-top:10px">One sign-in for everybody. The system reads your account and takes you to your own screens. The clinic and the people are made up, so do not enter real patient details.</p></div><div id="entry"><div class="ecta"><a class="ebtn pri" href="/user">Sign in</a><a class="ebtn sec" href="/app#new">Create an account</a></div><p class="enote">New patients can create their own account. Staff accounts are made by the administrator.</p><details class="edem"><summary>Demo accounts, for marking</summary><p>Every account uses the password <code>Clinic-demo-1</code>. Sign in with any of these usernames:</p><ul><li><b>patient</b> &mdash; book, take a token, track the visit</li><li><b>reception</b> &mdash; register patients and run the line</li><li><b>clinician</b> &mdash; call patients and prescribe</li><li><b>pharmacy</b> &mdash; prepare and hand over medicine</li><li><b>manager</b> &mdash; totals, open clinic days and the live operations panel</li><li><b>admin</b> &mdash; accounts and rules</li></ul></details></div></div></section>
+<section class="band" id="demo"><div class="in"><div><h2>Try the booking system</h2><p style="max-width:64ch;margin:10px 0 20px">Sign in as a patient, receptionist, clinician, manager or administrator and follow one visit from booking to follow-up. The clinic and the people are made up. Do not enter real patient details.</p><a class="btn" style="background:#0b6b66;color:#fff" href="/app">Open the booking system</a></div></div></section>
 
 <style>.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}.split>div{padding:48px max(5vw,16px);align-self:center;display:grid;gap:18px}.split .mo{min-height:100%}.split a{color:inherit}
 #who{background:#0b5060;color:#fff}#how{background:#56b8aa;color:#170706}@media(max-width:820px){.split{grid-template-columns:minmax(0,1fr)}#who .mo{order:-1}.split .mo{aspect-ratio:auto!important;width:100%;height:112vw;min-height:0}}</style>
 <section class="split" id="who"><div><h2>Government or private?</h2><div><h3>Government clinics</h3><p>The Ministry of Health gives standard hours as weekdays, 7:30am to 4:30pm, with a nurse on call outside them. Some clinics run 24 hours. A general consultation is P5 for citizens, and free for under-fives and over-65s. <a href="https://www.moh.gov.bw/clinics.html" target="_blank" rel="noopener">Ministry of Health</a></p></div><div><h3>Private clinics</h3><p>Each one sets its own fees. Before you go, ask the price and whether it takes your medical aid.</p></div><div><h3>In an emergency</h3><p>Call 997.</p></div></div><span class="mo" data-m="nhs" style="aspect-ratio:2560/3840"><img srcset="img/nhs-s.webp 933w, img/nhs.webp 2560w" sizes="(max-width:820px) 100vw, 3840px" src="img/nhs.webp" alt="Collage of a surgeon seen from behind, tying a mask" loading="lazy"></span></section>
 <section class="split" id="how"><span class="mo" data-m="shake" style="aspect-ratio:2470/3840"><img srcset="img/shake-s.webp 901w, img/shake.webp 2470w" sizes="(max-width:820px) 100vw, 3840px" src="img/shake.webp" alt="Two hands gripping each other firmly, printed in red and grey" loading="lazy"></span><div><h2>How these 15 were chosen</h2><p>This is a working shortlist, not an official ranking.</p><p>Government clinics were picked for 24-hour listings first, then for spread across the city and Tlokweng.</p><p>Private clinics come from the pilot list and have a current Google Maps listing.</p><p>Each clinic still has to confirm its own details.</p></div></section>
 
-<footer><p><a href="/sprints" style="color:inherit">See how this website was planned: the sprint board</a></p><p>Addresses, hours and phone numbers: Google Maps, checked 15 December 2026. The 3D scenes are models, not photographs. Photographs are illustrative and do not show these clinics or their staff. Interiors are illustrative and do not show any clinic's real floor plan.</p></footer>
+<footer><p>Addresses, hours and phone numbers: Google Maps, checked 15 December 2026. The 3D scenes are models, not photographs. Photographs are illustrative and do not show these clinics or their staff. Interiors are illustrative and do not show any clinic's real floor plan.</p></footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>{
+const $=s=>document.querySelector(s);
 // m = exterior model, w = ward type, k = exterior confirmed by a photo that shows the clinic's sign
 const C=[
 ["g","Mafitlhakgosi Clinic","Tlokweng","Open 24 hours","+267 392 8563","ChIJxxPme0Jcux4RbpP24dRbxtE",-24.655531,25.9708695,"maf","mat","A reviewer reports a maternity ward.",1],
@@ -231,256 +151,43 @@ const C=[
 ].map(a=>({own:a[0],n:a[1],a:a[2],h:a[3],p:a[4],id:a[5],la:a[6],lo:a[7],m:a[8],w:a[9],x:a[10],k:a[11]}));
 const gurl=c=>`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.n+" Gaborone")}&query_place_id=${c.id}`;
 const durl=c=>`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(c.n+" Gaborone")}&destination_place_id=${c.id}`;
-const get=async(u,b)=>{const r=await fetch(u,b?{method:"POST",headers:{"Content-Type":"application/json","X-Requested-With":"MediClinicTrack"},body:JSON.stringify(b)}:{}),j=await r.json();if(!r.ok)throw Error(j.error||"Something went wrong. Try again.");return j};
-window.MCT={C,gurl,durl,get,on:[],need:"",net:null,word:{open:"Open","in use":"In use",closed:"Closed"},
- load:async()=>{try{MCT.net=await get("/api/public/clinics");MCT.on.forEach(f=>f())}catch{MCT.net=null}},
- line:l=>`${l.waiting} waiting, ${l.total==null?"not moving right now":"about "+l.total+" min for the whole visit"}${l.distancing?". Distancing is on":""}`,near:i=>{const n=MCT.net;if(!n||!MCT.need)return null;return n.clinics[i].services[MCT.need]||null}};MCT.load();setInterval(()=>document.hidden||MCT.load(),20000);
-}</script>
-<script src="vendor/three.min.js"></script>
-<script>{
-// The night map: every clinic at its true relative position, 10 units to a kilometre, north away from the viewer.
-const $=s=>document.querySelector(s),C=MCT.C,calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
-const px=c=>(c.lo-25.9255)*1011.8,pz=c=>-(c.la+24.6475)*1108,ll=(la,lo)=>[px({lo}),pz({la})];
-const STEPS=[["Pick a clinic","Ten government and five private clinics are on one map. Click a name to see its hours and phone number."],["Open it","Walk from the street, through the gate and reception, to the ward. It opens only when you ask for it."],["Book a visit","Try the sample booking system: choose a free time and it is yours. Two people can never get the same one."],["Follow up","The clinician sets a date to return, and reception sees who is overdue."]];
-$("#steps").innerHTML=STEPS.map((s,i)=>`<li><b>0${i+1}</b><h2>${s[0]}</h2><div class="more"><p>${s[1]}</p></div></li>`).join("");
-let UZ=1,UX=0,UY=0;const map=$("#map"),cv=$("#city"),scene=$("#scene"),lis=[...document.querySelectorAll("#steps li")];
-const ease=x=>{x=Math.max(0,Math.min(1,x));return x<.5?2*x*x:1-(2-2*x)**2/2},ramp=(a,b,x)=>Math.max(0,Math.min(1,(x-a)/(b-a)));
-const P=()=>ramp(0,1,(scrollY-map.offsetTop)/(map.offsetHeight-innerHeight));
-let sel=-1,foc=0,cur=P(),step=-1,ready=0,R=null,tick=()=>{};
-// ---- pins
-const order=C.map((_,i)=>i),num=i=>i+1,short=n=>n.replace(" (Extension 15)","").replace(/ (Clinic|Medical Centre|Health Center)$/,"");
-const pins=C.map((c,i)=>{const b=document.createElement("button");b.className="pin "+c.own;b.type="button";b.innerHTML=`<i>${num(i)}</i><span>${short(c.n)}</span><em hidden></em>`;b.setAttribute("aria-label",`${c.n}, ${c.own=="g"?"government":"private"} clinic`);b.setAttribute("aria-pressed",false);b.onclick=()=>pick(i);$("#pins").append(b);const l=document.createElementNS("http://www.w3.org/2000/svg","line");$("#wires").append(l);return{b,l,w:0,h:0}});
-const marks=[["Kgale Hill",...ll(-24.688,25.862),7],["Gaborone Dam",...ll(-24.707,25.928),0]].map(m=>{const e=document.createElement("span");e.className="lm";e.textContent=m[0];$("#pins").append(e);return{e,v:new THREE.Vector3(m[1],m[3],m[2])}});
-const vansUI=[0,1,2,3,4].map(()=>{const e=document.createElement("span");e.className="amb";e.hidden=true;$("#pins").append(e);return{e,v:new THREE.Vector3()}});
-// need finder: reported first, then usual, with the reason for each
-function needs(){const n=MCT.net;if(!n)return;const q=$("#need");if(!q.options.length){q.innerHTML='<option value="">Show all clinics</option>'+n.needs.map(x=>`<option>${x}</option>`).join("");$("#find").hidden=false}
- q.value=MCT.need;let a=0,b=0;pins.forEach((p,i)=>{const s=MCT.near(i);p.b.classList.toggle("no",!!MCT.need&&!s);p.b.setAttribute("aria-label",`${C[i].n}, ${C[i].own=="g"?"government":"private"} clinic${MCT.need?s?", can help":", not listed for this":""}`);if(s)s[0]=="reported"?a++:b++});
- pins.forEach((p,i)=>{const l=n.clinics[i].line,e=p.b.querySelector("em");e.hidden=false;e.textContent=l.waiting;e.className=l.level=="busy"?"busy":"";p.b.setAttribute("aria-label",p.b.getAttribute("aria-label")+`, ${l.waiting} in line, ${l.level}`)});measure();
- $("#found").textContent=MCT.need?`${a+b} clinic${a+b==1?"":"s"} can help. ${a?a+(a==1?" has":" have")+" a report of this service. ":""}${b?b+" usually offer"+(b==1?"s":"")+" it. ":""}Call before you go.`:"";if(sel>=0)pick(sel,1)}
-$("#need").onchange=e=>{MCT.need=e.target.value;needs()};MCT.on.push(needs);
-const endT=()=>map.offsetTop+map.offsetHeight-innerHeight;
-// Land where every clinic is named and the legend is readable, not at the very end.
-const mapT=()=>map.offsetTop+(map.offsetHeight-innerHeight)*.75;
-$("#tomap").onclick=e=>{e.preventDefault();const to=mapT(),was=scrollY;
- scrollTo({top:to,behavior:calm?"instant":"smooth"});
- // Some embedded viewers ignore a smooth scrollTo. If nothing has moved, set the
- // position outright. Never scrollIntoView: on a phone that lands past the map.
- setTimeout(()=>{if(Math.abs(scrollY-was)<4&&Math.abs(scrollY-to)>4){
-   document.documentElement.scrollTop=document.body.scrollTop=to}},calm?30:900);
- // Only on a wide screen, where the list sits beside the map instead of over it.
- if(matchMedia("(min-width:1200px)").matches)showScout(true)};
-function pick(i,quiet){sel=i;pins.forEach((p,k)=>p.b.setAttribute("aria-pressed",k==i));const c=C[i],k=$("#card");$("#steps").hidden=i>=0;$("#find").hidden=i>=0||!MCT.net;k.hidden=i<0;measure();if(i<0)return;
- k.innerHTML=`<h2 tabindex="-1">${c.n}</h2><dl>${[["Type",c.own=="g"?"Government clinic":"Private clinic"],["Where",c.a],["Hours",c.h],["Phone",c.p||"Not listed"],...(MCT.net?[["In line",MCT.line(MCT.net.clinics[i].line)],["Bookings",MCT.net.clinics[i].free_today+" times free today"]]:[])].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>${MCT.need?`<p class="why"><b>${MCT.need}:</b> ${(MCT.near(i)||[0,"Not listed for this clinic"])[1]}. Call to check.</p>`:""}<button class="btn go2" style="justify-content:center">Open this clinic</button><div class="row"><a class="btn" target="_blank" rel="noopener" href="${MCT.gurl(c)}">Google Maps</a><a class="btn" target="_blank" rel="noopener" href="${MCT.durl(c)}">Directions</a><button class="btn">All clinics</button></div>`;
- k.querySelector(".go2").onclick=()=>MCT.open(i);k.querySelector(".row button").onclick=()=>{const b=pins[i].b;pick(-1);b.focus()};if(!quiet)k.querySelector("h2").focus({preventScroll:true})}
-addEventListener("keydown",e=>{if(e.key=="Escape"&&!e.defaultPrevented&&sel>=0&&!$("#track").open){const b=pins[sel].b;pick(-1);b.focus()}});
-const measure=()=>pins.forEach(p=>{p.w=p.b.offsetWidth;p.h=p.b.offsetHeight});
-// ---- interface as a pure function of scroll
-function ui(p){const h=ease(p/.38),o=1-ramp(.1,.24,p),s=$("#side").style,q=ramp(.08,.24,p);
- $("#tilt").style.transform=`translateY(${-34*h}vh) rotateX(${62*h}deg) scale(${1-.12*h})`;$("#hero").style.opacity=o;$("#hero").style.visibility=o?"visible":"hidden";
- s.opacity=q;s.transform=`translateY(${40*(1-q)}px)`;s.visibility=q?"visible":"hidden";$("#veil").style.opacity=1-ramp(.08,.36,p);$("#cue i").style.transform=`scaleX(${1-ramp(0,.1,p)})`;$("#cue").style.opacity=1-ramp(.04,.12,p);
- const k=p<.4?0:p<.62?1:p<.82?2:3;if(k!=step){step=k;lis.forEach((l,i)=>l.toggleAttribute("data-on",i==k))}
- const v=ramp(.3,.5,p);$("#pins").style.opacity=v;$("#pins").style.visibility=v>.05?"visible":"hidden";$("#key").style.opacity=v}
-const head=()=>$("#top").classList.toggle("solid",scrollY>map.offsetHeight-innerHeight*.9);addEventListener("scroll",head,{passive:true});head();
-// ---- camera
-const cam=new THREE.OrthographicCamera(-1,1,1,-1,1,900),YAW=.42,tgt=new THREE.Vector3(),v=new THREE.Vector3();
-let w=0,h=0;const mix=(a,b,t)=>a+(b-a)*t;
-function frame(p){const t=ease(p/.92),asp=w/h,wide=asp>1.1,need=Math.max(108,wide?196/asp:150/asp);let size=mix(wide?74:92,need,t)/UZ,el=mix(.56,.86,t),x=mix(6,0,t)+UX,z=mix(14,2,t)+UY;
- // shift so the city starts low in the frame and ends clear of the panel
- let sx=mix(0,wide?-.12:0,t)*size*asp,sy=mix(.3,wide?.02:-.14,t)*size;
- if(foc>0&&sel>=0){const c=C[sel],f=ease(foc);size=mix(size,wide?46:60,f);x=mix(x,px(c),f);z=mix(z,pz(c),f);el=mix(el,.62,f);sx=mix(sx,wide?-.14*size*asp:0,f);sy=mix(sy,wide?0:-.2*size,f)}
- cam.left=-size*asp/2+sx;cam.right=size*asp/2+sx;cam.top=size/2+sy;cam.bottom=-size/2+sy;tgt.set(x,0,z);cam.position.set(x+Math.sin(YAW)*Math.cos(el)*300,Math.sin(el)*300,z+Math.cos(YAW)*Math.cos(el)*300);cam.lookAt(tgt);cam.updateProjectionMatrix();cam.updateMatrixWorld()}
-const scr=(x,y,z)=>{v.set(x,y,z).project(cam);return[(v.x+1)*w/2,(1-v.y)*h/2]};
-function place(){const B=C.map((c,i)=>{const a=scr(px(c),5,pz(c)),p=pins[i];return{i,a,x:a[0],y:a[1]-26,w:p.w+6,h:p.h+6}});
- for(let k=0;k<60;k++){let hit=0;for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j],ox=(a.w+b.w)/2-Math.abs(a.x-b.x),oy=(a.h+b.h)/2-Math.abs(a.y-b.y);if(ox>0&&oy>0){hit=1;if(oy<ox){const s=(a.y<=b.y?-1:1)*oy/2;a.y+=s;b.y-=s}else{const s=(a.x<=b.x?-1:1)*ox/2;a.x+=s;b.x-=s}}}if(!hit)break}
- for(const b of B){const p=pins[b.i],off=foc>.5&&sel!=b.i,gone=off&&(b.a[0]<40||b.a[0]>w-40||b.a[1]<70||b.a[1]>h-40);p.b.style.visibility=p.l.style.visibility=gone?"hidden":"inherit";b.x=Math.max(b.w/2+4,Math.min(w-b.w/2-4,b.x));p.b.style.transform=`translate(${b.x-p.w/2}px,${b.y-p.h/2}px)`;p.b.style.opacity=off?.55:1;p.l.setAttribute("x1",b.x);p.l.setAttribute("y1",b.y+p.h/2);p.l.setAttribute("x2",b.a[0]);p.l.setAttribute("y2",b.a[1]+8)}
- for(const q of vansUI)if(!q.e.hidden){const a=scr(q.v.x,q.v.y,q.v.z),gone=a[0]<50||a[0]>w-50||a[1]<70||a[1]>h-20;q.e.style.visibility=gone?"hidden":"inherit";q.e.style.transform=`translate(${a[0]}px,${a[1]+10}px) translateX(-50%)`}
- for(const m of marks){const q=scr(m.v.x,m.v.y,m.v.z);m.e.style.transform=`translate(${q[0]}px,${q[1]-8}px) translateX(-50%)`;m.e.style.opacity=1-foc}}
-function size(){const a=scene.clientWidth,b=scene.clientHeight;if(a==w&&b==h)return;w=a;h=b;measure();if(R){R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.setSize(w,h,false)}}
-// ---- the city
-try{
-R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:"high-performance"});R.outputEncoding=THREE.sRGBEncoding;R.setClearColor(0x0b2027);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;
-const S=new THREE.Scene(),V=THREE,col=c=>new V.Color(c).convertSRGBToLinear(),duo=[],lam=(c,e,d)=>{const m=new V.MeshLambertMaterial({color:col(c),emissive:e?col(e):col(0)});duo.push([m,c,d??c,1]);return m};
-const hemi=new V.HemisphereLight(0x9fdcd6,0x0c2a2c,.75);S.add(hemi);const moon=new V.DirectionalLight(0xcfeee8,.95);moon.position.set(-60,90,20);moon.castShadow=true;moon.shadow.mapSize.set(2048,2048);Object.assign(moon.shadow.camera,{left:-85,right:85,top:85,bottom:-85,near:1,far:260});moon.shadow.bias=-.0008;moon.shadow.normalBias=.08;S.add(moon);
-let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
-const add=(g,m,x,y,z,o={})=>{const q=new V.Mesh(g,m);q.position.set(x,y,z);if(o.ry)q.rotation.y=o.ry;if(o.rx)q.rotation.x=o.rx;q.castShadow=o.c!==0;q.receiveShadow=o.r!==0;(o.p||S).add(q);return q},box=(a,b,c,m,x,y,z,o)=>add(new V.BoxGeometry(a,b,c),m,x,y+b/2,z,o);
-const flat=(c,o=1,d)=>{const m=new V.MeshBasicMaterial({color:col(c),transparent:o<1,opacity:o,depthWrite:o==1});duo.push([m,c,d??c,0]);return m};
-add(new V.PlaneGeometry(700,700),lam(0x16383f,0,0xcfe0d2),0,0,0,{rx:-Math.PI/2,c:0});
-// street grid
-const GR=9.6;{const g=[];for(let i=-13;i<=13;i++){g.push(i*GR,.03,-125,i*GR,.03,125,-125,.03,i*GR,125,.03,i*GR)}const b=new V.BufferGeometry();b.setAttribute("position",new V.Float32BufferAttribute(g,3));const gm=new V.LineBasicMaterial({color:col(0x2f626a)});duo.push([gm,0x2f626a,0xf4faf6,0]);S.add(new V.LineSegments(b,gm))}
-const keep=[[0,0,9]];const near=(x,z,k=0)=>keep.some(q=>(x-q[0])**2+(z-q[1])**2<(q[2]+k)**2);
-// landmarks
-const [kx,kz]=ll(-24.688,25.862),[dx,dz]=ll(-24.707,25.928);keep.push([kx,kz,13],[dx,dz,19]);
-{const g=new V.IcosahedronGeometry(1,3),a=g.attributes.position;for(let i=0;i<a.count;i++){const n=1+.12*Math.sin(a.getX(i)*7+a.getZ(i)*5)+.08*Math.sin(a.getY(i)*11);a.setXYZ(i,a.getX(i)*n,a.getY(i)*n,a.getZ(i)*n)}g.computeVertexNormals();const m=lam(0x2c5f4e,0,0x86ab78);m.flatShading=true;for(const[a,b,s,y]of[[0,0,9,7],[7,4,6,4.2],[-7,3,6,3.6]]){const q=add(g,m,kx+a,0,kz+b);q.scale.set(s,y,s)}
-const s=new V.Shape();for(let i=0;i<40;i++){const t=i/40*6.283,r=14+3*Math.sin(t*3)+2*Math.cos(t*5);s[i?"lineTo":"moveTo"](Math.cos(t)*r*1.25,Math.sin(t)*r*.72)}add(new V.ShapeGeometry(s),lam(0x125a73,0x0b3a4c,0x62b8d6),dx,.05,dz,{rx:-Math.PI/2,c:0})}
-// routes to the shared hub
-const routes=C.map((c,i)=>{const x=px(c),z=pz(c)+3.4,mid=Math.round((z/2)/GR)*GR||(z>0?GR:-GR),pts=[[x,z],[x,mid],[0,mid],[0,0]],path=new V.CurvePath(),r=2.2,vv=q=>new V.Vector3(q[0],.16,q[1]);let a=vv(pts[0]);
- for(let k=1;k<4;k++){const b=vv(pts[k]);if(a.distanceTo(b)<.05)continue;if(k==3){path.add(new V.LineCurve3(a,b));break}const n=vv(pts[k+1]),d1=b.clone().sub(a),d2=n.clone().sub(b),q=Math.min(r,d1.length()/2,d2.length()/2||r),s=b.clone().sub(d1.setLength(q)),e=b.clone().add(d2.setLength(q));path.add(new V.LineCurve3(a,s));path.add(new V.QuadraticBezierCurve3(s,b,e));a=e}return path});
-const trail=[];routes.forEach(r=>{const n=Math.ceil(r.getLength());for(let k=0;k<=n;k++){const q=r.getPointAt(k/n);trail.push([q.x,q.z])}});
-const onRoute=(x,z)=>trail.some(q=>Math.abs(q[0]-x)<1.9&&Math.abs(q[1]-z)<1.9);
-const rt=flat(0x3fe0c8,1,0x0b8f86),rh=flat(0x2aa79a,.2,0x4fb9ac);const jam={light:[rt,1],busy:[flat(0xffb703,1,0xe08a00),2.1],heavy:[flat(0xff6b57,1,0xd13a25),3.1]},roads=[];routes.forEach(r=>{const q={r,m:null,l:""};roads.push(q);add(new V.TubeGeometry(r,90,.55,6),rh,0,0,0,{c:0,r:0})});
-C.forEach(c=>keep.push([px(c),pz(c),5.4]));
-// city blocks: instanced, windows from one canvas
-const winTex=(cols,rows,p)=>{const a=document.createElement("canvas");a.width=cols*16;a.height=rows*16;const g=a.getContext("2d");g.fillStyle="#000";g.fillRect(0,0,a.width,a.height);for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)if(rnd()<p){g.fillStyle=["#ffcf87","#ffe1ad","#f7b565","#bff3e2"][rnd()*4|0];g.globalAlpha=.55+rnd()*.45;g.fillRect(x*16+4,y*16+4,8,8)}const t=new V.CanvasTexture(a);t.encoding=V.sRGBEncoding;t.anisotropy=4;return t};
-const kinds=[[2,1,.55],[4,3,.45],[5,8,.42]].map(k=>({k,l:[]}));
-for(let gx=-12;gx<12;gx++)for(let gz=-12;gz<12;gz++)for(let a=0;a<3;a++)for(let b=0;b<3;b++){const x=gx*GR+2+a*2.8,z=gz*GR+2+b*2.8,d=Math.hypot(x,z),den=.86-d/150;if(rnd()>den||near(x,z)||onRoute(x,z)||d>105)continue;const core=Math.hypot(x+10,z-2)<20,H=core&&rnd()<.5?4+rnd()*6:rnd()<.28?2.2+rnd()*1.8:.8+rnd()*.9;kinds[H>4?2:H>2?1:0].l.push([x+rnd()*.4,z+rnd()*.4,1.5+rnd()*.8,H,1.5+rnd()*.8])}
-const sides=[],dayWin=(cols,rows)=>{const a=document.createElement("canvas");a.width=cols*16;a.height=rows*16;const g=a.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,a.width,a.height);g.fillStyle="#7fa0a6";for(let y=0;y<rows;y++)for(let x=0;x<cols;x++)g.fillRect(x*16+4,y*16+4,8,8);const t=new V.CanvasTexture(a);t.encoding=V.sRGBEncoding;t.anisotropy=4;return t};
-const M4=new V.Matrix4(),top=lam(0x3d6368,0,0xe3ebe4);for(const{k,l}of kinds){const side=new V.MeshLambertMaterial({color:col(0x4a7076),emissive:0xffffff,emissiveMap:winTex(...k),emissiveIntensity:.9}),I=new V.InstancedMesh(new V.BoxGeometry(1,1,1),[side,side,top,top,side,side],l.length);sides.push([side,dayWin(k[0],k[1])]);l.forEach((q,i)=>{M4.makeScale(q[2],q[3],q[4]);M4.setPosition(q[0],q[3]/2,q[1]);I.setMatrixAt(i,M4);const s=.8+rnd()*.4;I.setColorAt(i,new V.Color(s,s,s))});I.castShadow=I.receiveShadow=true;I.frustumCulled=false;S.add(I)}
-// trees
-{const l=[];for(let i=0;i<900&&l.length<420;i++){const a=rnd()*6.283,d=Math.sqrt(rnd())*108,x=Math.cos(a)*d,z=Math.sin(a)*d;if(near(x,z,-1.6)||onRoute(x,z)||kinds.some(k=>k.l.some(q=>Math.abs(q[0]-x)<1.7&&Math.abs(q[1]-z)<1.7)))continue;l.push([x,z,.5+rnd()*.6])}const m=lam(0x35805f,0,0x6aa871);m.flatShading=true;const I=new V.InstancedMesh(new V.IcosahedronGeometry(1,1),m,l.length);l.forEach((q,i)=>{M4.makeScale(q[2],q[2]*1.15,q[2]);M4.setPosition(q[0],q[2]*1.1,q[1]);I.setMatrixAt(i,M4)});I.castShadow=true;I.frustumCulled=false;S.add(I)}
-// clinics, drawn larger than life so they can be read
-const wall=lam(0xc98a6c,0x3a2016,0xc4795a),white=lam(0xe9f4f1,0x35524f,0xffffff),roofG=lam(0x2fae74,0x0e4a30,0x239a60),roofB=lam(0x4fb0d8,0x114a63,0x2d93bd),lit=flat(0xffdf9e,1,0x3d5f6b),sign=flat(0x8ff0b8,1,0x148a4e),signB=flat(0xa5e6ff,1,0x0b6fa0),yard=lam(0x37606a,0,0xd8cbb4),vest=lam(0xf3faf7,0x4a5f5b),skin=lam(0x6b4430,0x1c0f08);
-const ring=(x,z,c,r=4.6)=>{add(new V.RingGeometry(r-.16,r,48),flat(c,1,0x0b7a75),x,.07,z,{rx:-Math.PI/2,c:0});add(new V.CircleGeometry(r-.2,40),flat(c,.13),x,.06,z,{rx:-Math.PI/2,c:0})};
-const plus=(x,y,z,s,m,p)=>{box(s,s*.32,.16,m,x,y-s*.16,z,{c:0,p});box(s*.32,s,.16,m,x,y-s*.5,z,{c:0,p})};
-const folk=[];C.forEach((c,i)=>{const g=new V.Group();g.position.set(px(c),0,pz(c));S.add(g);const o={p:g},gov=c.own=="g";ring(px(c),pz(c),gov?0x35d08a:0x4fb0d8);box(6.6,.12,5.4,yard,0,0,.2,o);
- if(gov){box(5,1.7,2.6,wall,0,.1,-.7,o);const s=new V.Shape([new V.Vector2(-1.65,0),new V.Vector2(1.65,0),new V.Vector2(0,1.15)]);const r=add(new V.ExtrudeGeometry(s,{depth:5.5,bevelEnabled:false}),roofG,-2.75,1.8,-.7,{p:g,ry:Math.PI/2});box(1.8,1.3,1.6,wall,-1.9,.1,1.2,o);const r2=add(new V.ConeGeometry(1.5,.9,4),roofG,-1.9,1.85,1.2,{p:g,ry:Math.PI/4})}
- else{box(5,2.1,3,white,0,.1,-.7,o);box(5.4,.22,3.4,roofB,0,2.2,-.7,o);box(2.6,.14,1.2,roofB,.6,1.35,1.3,o);box(1.8,.9,1.6,white,-1.4,2.4,-.9,o)}
- for(const x of gov?[0,1,2]:[-1.8,-.9,1.5,2.1])box(.5,.6,.06,lit,x,.8,gov?.62:.83,{p:g,c:0});box(.7,1.1,.06,lit,gov?-1:.4,.12,gov?.63:.83,{p:g,c:0});
- box(.14,3.6,.14,white,2.7,0,1.8,o);plus(2.7,4.2,1.8,1.5,gov?sign:signB,g);
- for(let k=0;k<3;k++){const f=new V.Group();add(new V.CylinderGeometry(.16,.2,.62,8),k?[roofG,roofB][k-1]:vest,0,.42,0,{p:f});add(new V.SphereGeometry(.16,8,6),skin,0,.88,0,{p:f});g.add(f);folk.push({f,a:rnd()*6,s:.3+rnd()*.3,x:-.5+k*1.1,z:2.1+k*.25})}});
-// hub: the shared system, not a real building
-ring(0,0,0x8ff0b8,6.4);ring(0,0,0x3fe0c8,4.4);add(new V.CylinderGeometry(3.2,3.4,.7,40),lam(0x23505a,0x0d2d33,0xf3faf7),0,.35,0);add(new V.CylinderGeometry(2.2,2.2,.3,40),flat(0x3fe0c8,1,0x0b8f86),0,.85,0,{c:0});const hub=new V.Group();S.add(hub);hub.position.y=3;plus(0,0,0,2.6,sign,hub);
-{const n=44,g=new V.InstancedMesh(new V.SphereGeometry(.16,8,6),flat(0x8ff0b8,1,0x148a4e),n);for(let i=0;i<n;i++){M4.makeTranslation(Math.cos(i/n*6.283)*7.4,.2,Math.sin(i/n*6.283)*7.4);g.setMatrixAt(i,M4)}S.add(g)}
-const paintRoads=()=>roads.forEach((q,i)=>{const l=MCT.net?.traffic[i]||"light";if(l==q.l)return;q.l=l;if(q.m){S.remove(q.m);q.m.geometry.dispose()}const[m,k]=jam[l];q.m=add(new V.TubeGeometry(q.r,90,.15*k,6),m,0,l=="light"?0:.04*k,0,{c:0,r:0})});paintRoads();
-// light running along the routes, slower where traffic is heavy, and the ambulances
-const dot=new V.SphereGeometry(.36,10,8),dm=flat(0xd8fff2),runs=[];routes.forEach((r,i)=>{for(let k=0;k<2;k++)runs.push({r,o:add(dot,dm,0,0,0,{c:0,r:0}),t:k/2+i*.07,v:5/r.getLength()})});
-const vans=vansUI.map((ui,k)=>{const g=new V.Group();box(1.9,.95,1,white,0,.2,0,{p:g});box(1.4,.18,1.04,roofG,-.1,.6,0,{p:g});const b=box(.34,.18,.7,flat(0x58b7ff),.2,1.15,0,{p:g,c:0});S.add(g);g.visible=false;return{g,b,ui,k,t:0,dir:1,car:null}});
-const at=q=>q.ui.v.set(q.g.position.x,0,q.g.position.z),park=q=>{const c=C[q.car.base_id-1],n=q.k%2?-1:1;q.g.position.set(px(c)+3.9*n,0,pz(c)+2.6);q.g.rotation.y=0;at(q)};
-const fleet=()=>{paintRoads();(MCT.net?.ambulances||[]).forEach((c,k)=>{const q=vans[k];if(!q)return;const was=q.car?.state+q.car?.going_to;q.car=c;q.g.visible=true;q.ui.e.hidden=false;q.ui.e.className="amb"+(c.state=="available"?" free":"");q.ui.e.textContent=c.callsign+(c.state=="available"?" free":c.state=="on a call"?" on a call":" off duty");if(was!=c.state+c.going_to){q.t=0;if(c.state!="on a call")park(q);else{const a=routes[c.going_to-1].getPointAt(.35);q.g.position.set(a.x,0,a.z);q.t=routes[c.base_id-1].getLength()*.5;at(q)}}})};MCT.on.push(fleet);if(MCT.net)fleet();
-let clock=0;tick=d=>{clock+=d;hub.rotation.y=clock*.5;for(const q of runs){q.t=(q.t+q.v*d*({busy:.55,heavy:.28}[MCT.net?.traffic[routes.indexOf(q.r)]]||1))%1;q.r.getPointAt(q.t,q.o.position);q.o.position.y=.35}for(const q of vans){if(!q.car)continue;if(q.car.state=="on a call"&&q.car.going_to){const A=routes[q.car.base_id-1],B=routes[q.car.going_to-1],la=A.getLength(),lb=B.getLength();q.t=Math.min(la+lb-1.5,q.t+d*5);const on=q.t<la,r=on?A:B,u=Math.min(.995,on?q.t/la:1-(q.t-la)/lb),a=r.getPointAt(Math.max(0,u)),b=r.getTangentAt(Math.max(0,u));if(q.t>=la+lb-1.5&&!calm)q.t=0;q.g.position.set(a.x,0,a.z);q.g.rotation.y=Math.atan2(-b.z,b.x)+(on?0:Math.PI)}q.b.visible=q.car.state=="on a call"&&Math.sin(clock*9+q.k)>0;q.ui.v.set(q.g.position.x,0,q.g.position.z)}for(const q of folk){const s=Math.sin(clock*q.s+q.a);q.f.position.set(q.x+s*.9,.1+Math.abs(Math.sin(clock*5+q.a))*.05,q.z)}};tick(.01);
-R.domElement.addEventListener("click",e=>{if(P()<.45)return;const b=scene.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let m=1e9,n=-1;C.forEach((c,i)=>{const q=scr(px(c),1,pz(c)),d=Math.hypot(q[0]-x,q[1]-y);if(d<m){m=d;n=i}});if(m<Math.max(26,h/cam.top*1.5))pick(n)});
-const sky=d=>{for(const[m,a,b,e]of duo){m.color.copy(col(d?b:a));if(e){m.userData.e??=m.emissive.clone();d?m.emissive.setHex(0):m.emissive.copy(m.userData.e)}}for(const[m,t]of sides){m.color.copy(col(d?0xf1ece0:0x4a7076));m.map=d?t:null;m.emissiveIntensity=d?0:.9;m.needsUpdate=true}
- hemi.color.set(d?0xf4fbff:0x9fdcd6);hemi.groundColor.set(d?0xb9c7a8:0x0c2a2c);hemi.intensity=d?.62:.75;moon.color.set(d?0xfff0d2:0xcfeee8);moon.intensity=d?.78:.95};sky(SKY.day);SKY.on.push(sky);
-MCT.draw=()=>R.render(S,cam);
-}catch(e){console.error(e);R=null;MCT.draw=()=>{};cv.hidden=true}
-let last=0;
-function loop(n){requestAnimationFrame(loop);const d=Math.min(.05,(n-last)/1000);last=n;if(window.__hold||$("#track").open||scrollY>map.offsetTop+map.offsetHeight)return;size();const t=P();cur=calm?t:Math.abs(t-cur)<.0004?t:cur+(t-cur)*.2;const g=sel>=0?1:0;foc=calm?g:Math.abs(g-foc)<.002?g:foc+(g-foc)*.09;if(!calm&&!document.body.classList.contains("still"))tick(d);frame(cur);ui(cur);if(cur>.28)place();MCT.draw();if(!ready){ready=1;setTimeout(()=>$("#load").classList.add("off"),350)}}
-// ---- scout: move freely, and compare traffic and queues
-{const sc=document.createElement("div");sc.id="nav3d";
- sc.innerHTML='<button type="button" class="wide" id="scoutB" aria-expanded="false">All clinics</button><div class="zz"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">\u2212</button><button type="button" id="zres" aria-label="Reset the view">\u27f3</button></div>';
- scene.append(sc);
- const panel=document.createElement("div");panel.id="scout";panel.hidden=true;
- panel.setAttribute("aria-label","Clinics by queue and traffic");
- panel.innerHTML='<h2>Scout the city</h2><div class="srt" role="group" aria-label="Sort by"><button type="button" data-s="wait" aria-pressed="true">Shortest wait</button><button type="button" data-s="busy" aria-pressed="false">Busiest</button><button type="button" data-s="traffic" aria-pressed="false">Traffic</button></div><ol></ol><p style="font-size:12px;margin:0">Drag the map to move. Scroll or use + and \u2212 to zoom. Practice data.</p>';
- scene.append(panel);
- let srt="wait";
- const TR=t=>{const s=String(t||"").toLowerCase();return s.includes("heav")?2:s.includes("busy")||s.includes("moder")?1:0};
- function draw(){const n=MCT.net;const ol=panel.querySelector("ol");
-  if(!n){ol.innerHTML='<li>Loading the clinics\u2026</li>';return}
-  const rows=C.map((c,i)=>{const L=n.clinics[i].line||{},tr=TR(n.traffic&&n.traffic[i]);
-   return{i,n:c.n,own:c.own,wait:L.minutes==null?999:L.minutes,q:L.waiting||0,tr,
-          ok:!MCT.need||!!MCT.near(i),trw:["Light","Busy","Heavy"][tr]}});
-  rows.sort((a,b)=>srt=="wait"?a.wait-b.wait:srt=="busy"?b.q-a.q:b.tr-a.tr||a.wait-b.wait);
-  ol.innerHTML=rows.map(r=>`<li><button type="button" data-i="${r.i}" class="${r.ok?"":"no"}"><i>${r.i+1}</i><span><span class="nm">${r.n}</span><small>${r.q} in line${r.wait<999?" \u00b7 about "+r.wait+" min":""} \u00b7 ${r.own=="g"?"Government":"Private"}</small></span><span class="tg t${r.tr}">${r.trw}</span></button></li>`).join("");}
- panel.querySelector("ol").onclick=e=>{const b=e.target.closest("button[data-i]");if(!b)return;
-  const y=map.offsetTop+(map.offsetHeight-innerHeight)*.55;scrollTo({top:y,behavior:calm?"instant":"smooth"});setTimeout(()=>pick(+b.dataset.i),calm?0:420)};
- panel.querySelector(".srt").onclick=e=>{const b=e.target.closest("button[data-s]");if(!b)return;
-  srt=b.dataset.s;[...panel.querySelectorAll(".srt button")].forEach(x=>x.setAttribute("aria-pressed",String(x==b)));draw()};
- const wide=()=>matchMedia("(min-width:1200px)").matches;
- const showScout=v=>{const open=v===undefined?panel.hidden:v;panel.hidden=!open;
-  $("#scoutB").setAttribute("aria-expanded",String(open));
-  $("#scoutB").textContent=open&&!wide()?"Hide the list":"All clinics";if(open)draw()};
- window.showScout=showScout;
- $("#scoutB").onclick=()=>showScout();
- // On a wide screen the list is part of the page, open from the start.
- const dock=()=>{if(wide()){panel.hidden=false;draw();$("#scoutB").setAttribute("aria-expanded","true");$("#scoutB").textContent="All clinics"}};
- dock();addEventListener("resize",dock);
- MCT.scout=draw;
- const clamp=()=>{UZ=Math.max(.75,Math.min(4,UZ));UX=Math.max(-70,Math.min(70,UX));UY=Math.max(-70,Math.min(70,UY))};
- $("#zin").onclick=()=>{UZ*=1.3;clamp()};$("#zout").onclick=()=>{UZ/=1.3;clamp()};
- $("#zres").onclick=()=>{UZ=1;UX=0;UY=0};
- scene.addEventListener("wheel",e=>{if(e.target.closest("#scout,#side,#key"))return;
-  if(!e.ctrlKey&&Math.abs(e.deltaY)>0&&UZ<=1&&e.deltaY>0)return; e.preventDefault();UZ*=e.deltaY<0?1.11:.9;clamp()},{passive:false});
- let drag=null;
- scene.addEventListener("pointerdown",e=>{if(e.target.closest(".pin,#side,#key,#nav3d,#scout,#cue"))return;
-  drag={x:e.clientX,y:e.clientY,ux:UX,uy:UY};scene.setPointerCapture?.(e.pointerId);scene.style.cursor="grabbing"});
- addEventListener("pointermove",e=>{if(!drag)return;const k=.11/UZ;
-  UX=drag.ux-(e.clientX-drag.x)*k;UY=drag.uy-(e.clientY-drag.y)*k;clamp()});
- addEventListener("pointerup",()=>{drag=null;scene.style.cursor=""});
- scene.tabIndex=0;scene.setAttribute("aria-label","Map of the clinics. Use the arrow keys to move and plus or minus to zoom.");
- scene.addEventListener("keydown",e=>{const s=6/UZ;const k={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];
-  if(k){UX+=k[0];UY+=k[1];clamp();e.preventDefault()}
-  else if(e.key=="+"||e.key=="="){UZ*=1.3;clamp();e.preventDefault()}
-  else if(e.key=="-"){UZ/=1.3;clamp();e.preventDefault()}
-  else if(e.key=="0"){UZ=1;UX=0;UY=0;e.preventDefault()}});
-}
-document.fonts.ready.then(measure);requestAnimationFrame(loop);
-}</script>
-<script>{
-const $=s=>document.querySelector(s),{C,gurl,durl}=MCT;
 const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+// Google's map frame works on your own site; claude.ai blocks outside frames, so there the links are used.
+const hosted=!!window.claude||/claude/.test(location.hostname)||window.self!==window.top;
 let cur=0,build=()=>{};
 $("#pick").innerHTML=["g","p"].map(o=>`<optgroup label="${o=="g"?"Government":"Private"}">${C.map((c,i)=>c.own==o?`<option value="${i}">${c.n}</option>`:"").join("")}</optgroup>`).join("");
 for(const [o,s] of [["g","#gov"],["p","#pri"]])$(s).innerHTML=C.map((c,i)=>c.own==o?`<li><div><h4>${c.n}</h4><p>${c.a}. ${c.h}.${c.p?" "+c.p+".":""} ${c.x} <a href="${gurl(c)}" target="_blank" rel="noopener">Google Maps</a></p></div><button data-i="${i}" aria-label="Walk into ${c.n}">Walk in</button></li>`:"").join("");
-const TR=$("#track"),span=()=>Math.max(1,TR.scrollHeight-TR.clientHeight);
-const T=()=>Math.max(0,Math.min(1,TR.scrollTop/span()));
-const goT=t=>{TR.scrollTop=t*span()};
-function choose(i){cur=+i;$("#desk").hidden=true;const c=C[cur];$("#pick").value=cur;$("#name").textContent=c.n;
+const top0=()=>$("#track").offsetTop,span=()=>$("#track").offsetHeight-innerHeight;
+const T=()=>Math.max(0,Math.min(1,(scrollY-top0())/span()));
+const goT=t=>scrollTo({top:top0()+t*span(),behavior:"instant"});
+function choose(i){cur=+i;const c=C[cur];$("#pick").value=cur;$("#name").textContent=c.n;
  $("#facts").innerHTML=[["Type",c.own=="g"?"Government clinic":"Private clinic"],["Address",c.a],["Hours",c.h],["Phone",c.p||"Not listed"]].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("");
  $("#gmap").href=gurl(c);$("#dir").href=durl(c);
  $("#note").textContent=c.k?"Gate and sign modelled from a photo of this clinic. Interior is illustrative.":"General local clinic model. This building still needs its own photo.";
- live();build(c)}
+ if(!hosted){$("#mapband").hidden=false;$("#maphead").textContent=c.n+" on Google Maps";$("#mapframe").src=`https://www.google.com/maps?q=${c.la},${c.lo}&z=16&output=embed`}
+ build(c)}
 // scroll-driven walk
 let playing=0;
 const stopPlay=()=>{playing=0;$("#play").textContent="Walk inward"};
 function play(){if(playing)return stopPlay();if(calm)return goT(1);if(T()>.97)goT(0);playing=1;$("#play").textContent="Pause";let l=performance.now(),t=T();
- const f=n=>{if(!playing)return;t+=Math.min(60,n-l)/30000;l=n;goT(Math.min(1,t));t>=1?stopPlay():requestAnimationFrame(f)};requestAnimationFrame(f)}
+ const f=n=>{if(!playing)return;t+=Math.min(60,n-l)/17000;l=n;goT(Math.min(1,t));t>=1?stopPlay():requestAnimationFrame(f)};requestAnimationFrame(f)}
 $("#play").onclick=play;
 for(const e of ["wheel","touchmove"])addEventListener(e,()=>playing&&stopPlay(),{passive:true});
 $("#pick").onchange=e=>{stopPlay();choose(e.target.value);goT(0)};
-$("#clinics").onclick=e=>{const b=e.target.closest("button");if(b)MCT.open(+b.dataset.i)};
-let glide=0;const fly=z=>{stopPlay();const a=T(),s=performance.now(),id=++glide;if(calm)return goT(z);const f=n=>{if(id!=glide)return;const u=Math.min(1,(n-s)/2200),q=u*u*(3-2*u);goT(a+(z-a)*q);u<1&&requestAnimationFrame(f)};requestAnimationFrame(f)};
-// What is happening inside: rooms, free times, who can help, ambulances
-const SPOT=[.4,.58,.68,.78,.63,.73,.83,1],esc=x=>String(x??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),WORD=MCT.word,tag=s=>`<span class="tag ${s=="in use"?"u":s=="closed"?"c":""}">${WORD[s]}</span>`,dn=d=>new Date(d+"T12:00").toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
-let now=null,seg=0;
-let mine=null;const role=()=>{try{return localStorage.getItem("mct-role")}catch{}};
-async function live(keep){const i=cur;try{const d=await MCT.get("/api/public/clinics/"+(i+1));let m=null;if(role()=="patient")try{m=await MCT.get("/api/line")}catch{try{localStorage.removeItem("mct-role")}catch{}}if(i!=cur)return;now=d;mine=m?.ticket?m:null;$("#live").hidden=false;if(!keep)seg=MCT.need&&mine?.clinic_id!=i+1?4:0;const a=$("#lv").contains(document.activeElement)&&document.activeElement.dataset.f;panel();if(a)$(`#lv [data-f="${a}"]`)?.focus();MCT.rooms?.(d.rooms,crowd())}catch{now=null;$("#live").hidden=true;MCT.rooms?.([])}}
-// Who stands in the line you see: your own queue if you hold a token here, otherwise the longest one
-function crowd(){const l=now.line,me=mine?.clinic_id==cur+1?mine:null,st=l.stages.find(x=>x.stage==(me?me.stage:l.slowest));return st?{name:st.name,gap:l.distancing?1.6:.8,list:st.tokens.map(t=>({...t,me:t.token==me?.token})),away:me?.place=="home"}:null}
-const spot=m=>{if(m.stage=="consult"){const r=now.rooms.findIndex(r=>r.name==(m.served_by?.room||m.doctor?.room));return SPOT[r>0?r:1]}return SPOT[{registration:0,vitals:3,pharmacy:4}[m.stage]]};
-function panel(){if(!now)return;$("#lt").innerHTML=["Right now","Rooms","Book","Medicine","Find help","Ambulance"].map((x,i)=>`<button type="button" aria-pressed="${i==seg}" data-s="${i}">${x}</button>`).join("");const R=now.rooms,open=R.filter(r=>r.state=="open").length,pr='<p class="pr">Practice data, not this clinic\u2019s real status.</p>';
- $("#lv").innerHTML=seg==0?nowHTML()+pr:seg==3?medHTML():seg==1?`<p><b>${open} of ${R.length} rooms open.</b> Choose one to go there.</p>${R.map((r,i)=>`<button type="button" class="rm" data-r="${i}"><span>${esc(r.name)}</span>${tag(r.state)}</button>`).join("")}${pr}`
- :seg==2?now.clinicians.map(p=>`<h4>${esc(p.full_name)}, ${esc(p.profession.toLowerCase())}</h4>${p.times.length?`<p>${dn(p.day)}</p><div class="tm">${p.times.slice(0,8).map(t=>`<button type="button" data-w="${p.clinician_id}" data-k="${t.slot_id}" data-h="${t.time}" aria-label="Book ${t.time} with ${esc(p.full_name)}">${t.time}</button>`).join("")}</div>`:"<p>No free times in the next few weeks.</p>"}`).join("")+pr
- :seg==4?needHTML():ambHTML()}
-function nowHTML(){const l=now.line,here=mine?.clinic_id==cur+1,m=mine,q=now.quicker,big=t=>`<p style="font-size:26px;font-weight:800;line-height:1.15">${t}</p>`,go=(t,a)=>`<button type="button" class="btn go" style="width:100%;justify-content:center;min-height:48px" ${a}>${t}</button>`;
- const rd=here&&m.medicines.length&&m.medicines.every(x=>x.status=="ready"),say=here&&(m.status=="called"?"It is your turn. Go there now.":rd?"Your medicine is ready.":m.minutes==null?"No one is serving this queue yet.":m.ahead?`${m.ahead} ahead of you. About ${m.minutes} min.`:"You are next.");
- return(here?`<div class="me"><p>You are ${m.token}, ${m.place=="home"?"waiting at home":"in the clinic"}</p>${big(say)}<ol>${m.steps.map(x=>`<li class="${x.state}"><b>${x.name}</b><span>${x.state=="skipped"?"Not needed":x.state=="done"?"Done":x.state=="now"?m.status=="called"?"Now":m.ahead+" ahead":x.at?"About "+x.at:"Not known"}</span></li>`).join("")}</ol><p>${m.leave?"Finished by about "+m.leave+".":""} ${m.doctor?esc(m.doctor.full_name)+(m.doctor.state=="in"?" is in.":" is back at "+m.doctor.back_at+"."):"No doctor is in yet."}</p>${go("Show me where to go",'data-f="where" data-z="'+spot(m)+'"')}<a class="btn" style="width:100%;justify-content:center;margin-top:8px" href="/app#patient">Open my visit</a></div>`
- :`${big({quiet:"Quiet",steady:"Steady",busy:"Busy"}[l.level]+": "+l.waiting+" in line")}<p>${l.total==null?"The line is not moving, because no one is serving one of the queues.":`Whole visit if you join now: <b>${l.total} minutes</b>, done by about <b>${l.leave}</b>.`}</p>${m?`<p><b>You hold ${m.token} at ${esc(m.clinic)}.</b></p>`:go("Take a token and wait at home",'data-f="join" data-join')+'<p class="er" role="alert"></p>'}`)
- +`<h4>The four queues</h4>${l.stages.map(x=>`<div class="rm" style="border-radius:6px;cursor:default"><span>${x.name}<br><small>${x.serving.length?"Serving "+x.serving.join(", ")+". ":""}${x.waiting} waiting</small></span><span class="tag ${x.wait==null?"c":x.wait>=20?"u":""}">${x.wait==null?"Not moving":x.wait?x.wait+" min":"No wait"}</span></div>`).join("")}`
- +(here?"":`<h4>Ways to save time</h4><ul class="tips"><li>Register at home${l.total!=null&&l.walk_in_total>l.total?` and save about ${l.walk_in_total-l.total} minutes`:" and skip the first queue"}.</li><li>For repeat medicine, skip the doctor and go straight to the pharmacy.</li>${q&&q.total!=null&&(l.total==null||q.total+10<=l.total)?`<li>${esc(q.clinic)} is quicker, about ${q.total} minutes in all.</li>`:""}</ul>${q&&q.total!=null&&(l.total==null||q.total+10<=l.total)?`<button type="button" class="btn" data-f="quick" data-c="${q.clinic_id-1}">Walk into ${esc(q.clinic)}</button>`:""}`)
- +`${l.distancing?"<p><b>Distancing is on.</b> Every second seat stays empty. Wait at home until your turn is close.</p>":""}${l.urgent?`<p>${l.urgent} urgent patient${l.urgent==1?" goes":"s go"} first.</p>`:""}<h4>Doctors and nurses</h4>${now.clinicians.map(p=>`<div class="rm" style="border-radius:6px;cursor:default"><span>${esc(p.full_name)}<br><small>${p.duty=="vitals"?"Vital signs":"Consultations"}${p.state=="away"?", back at "+p.back_at:""}</small></span><span class="tag ${p.state=="away"?"u":p.state=="out"?"c":""}">${p.state=="in"?"In":p.state=="away"?"Away":"Out today"}</span></div>`).join("")}`}
-function medHTML(){const s=now.medicines.filter(m=>m.level!="in stock").length;return`<p><b>${s?s+" running low or out.":"Everything listed is in stock."}</b></p>${now.medicines.map(m=>`<div class="rm" style="border-radius:6px;cursor:default"><span>${esc(m.name)}</span><span class="tag ${m.level=="low"?"u":m.level=="out"?"c":""}">${m.level=="out"?"Out":m.level=="low"?"Low":"In stock"}</span></div>`).join("")}<p class="pr">Practice data, not this clinic’s real shelf. Do not stop or change your medicine because of it.</p>`}
-function needHTML(){const n=MCT.net;if(!n)return"<p>Loading.</p>";const s=MCT.near(cur),l=n.clinics.map((c,i)=>[c,i,MCT.need&&c.services[MCT.need]]).filter(x=>x[2]).sort((a,b)=>(a[2][0]=="usual")-(b[2][0]=="usual")||b[0].free_today-a[0].free_today);
- return`<label for="n2">What do you need help with?</label><select id="n2"><option value="">Choose one</option>${n.needs.map(x=>`<option ${x==MCT.need?"selected":""}>${x}</option>`).join("")}</select>${MCT.need?`<p><b>${s?"Yes, this clinic may help.":"This clinic is not listed for this."}</b> ${s?s[1]+". ":""}Call before you go.</p><h4>${l.length} clinic${l.length==1?"":"s"} can help</h4>${l.map(([c,i,x])=>`<button type="button" class="rm" data-c="${i}"><span>${esc(c.name)}${i==cur?" (you are here)":""}<br><small>${x[0]=="reported"?"Reported":"Usually offered"}, ${c.free_today} free today</small></span><span class="tag ${x[0]=="reported"?"":"u"}">${x[0]=="reported"?"Reported":"Usual"}</span></button>`).join("")}`:"<p>You will see whether this clinic can help, and which others can.</p>"}`}
-function ambHTML(){const a=now.ambulances,f=a.find(x=>x.state=="available");return`<p><b>In a real emergency, call 997.</b></p>${f?`<p>Nearest free: <b>${f.callsign}</b>, from ${esc(f.base)}. ${f.km} km, about <b>${f.minutes} minutes</b> in ${f.traffic} traffic.</p>`:"<p>No ambulance is free right now.</p>"}${a.map(x=>`<div class="rm" style="cursor:default;border-radius:6px"><span>${x.callsign}<br><small>${x.state=="available"?x.minutes+" min away":x.going?"Going to "+esc(x.going):"At "+esc(x.base)}</small></span><span class="tag ${x.state=="available"?"":x.state=="on a call"?"u":"c"}">${x.state=="available"?"Free":x.state=="on a call"?"On a call":"Off duty"}</span></div>`).join("")}<p class="pr">Practice data. Times are estimated from distance and traffic.</p>`}
-$("#lt").onclick=e=>{const b=e.target.closest("button");if(b){seg=+b.dataset.s;panel();$(`#lt [data-s="${seg}"]`).focus()}};
-$("#lv").onchange=e=>{if(e.target.id=="n2"){MCT.need=e.target.value;MCT.on.forEach(f=>f());panel();$("#n2").focus()}};
-$("#lv").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.z)fly(+b.dataset.z);else if("join"in b.dataset&&role()=="patient")MCT.get("/api/line",{clinic_id:cur+1}).then(()=>{live(1);MCT.load()}).catch(x=>{const e=$("#lv .er");if(e)e.textContent=x.message});else if("join"in b.dataset){try{sessionStorage.setItem("mct-want",JSON.stringify({line:cur+1}))}catch{}location.href="/app#patient"}else if(b.dataset.r)fly(SPOT[b.dataset.r]);else if(b.dataset.c){choose(+b.dataset.c);goT(0)}else if(b.dataset.k)desk(b.dataset)};
-MCT.on.push(()=>{if(TR.open)live(1)});
-// The reception desk: sign in here and the time is booked without leaving the walk
-async function desk(q){const k=$("#desk"),c=C[cur],p=now.clinicians.find(x=>x.clinician_id==q.w),shut='<button type="button" class="b" data-x>Not now</button>',head=t=>`<h3>${t}</h3><p>${esc(c.n)}<br><b>${dn(p.day)}, ${q.h}</b> with ${esc(p.full_name)}</p>`;k.hidden=false;
- const full=()=>{try{sessionStorage.setItem("mct-want",JSON.stringify({clinic:cur+1,who:+q.w,date:p.day,slot:+q.k}))}catch{}};
- const book=async()=>{const r=await MCT.get("/api/appointments",{type_id:1,slot_id:q.k});k.innerHTML=`<h3>You are booked</h3><p>MCT-${r.appointment_id}, ${esc(c.n)}<br><b>${dn(p.day)}, ${q.h}</b> with ${esc(p.full_name)}</p><p>This is a practice booking, so do not travel for it.</p><div class="row"><a class="b" href="/app#patient">See my visits</a><button type="button" class="b" data-x>Keep walking</button></div>`;k.querySelector("[data-x]").focus();live(1);MCT.load()};
- let me=null;try{me=await MCT.get("/api/me")}catch{}
- if(me?.role=="patient"){k.innerHTML=head("Book this visit?")+`<p>Signed in as ${esc(me.name)}.</p><p class="er" role="alert"></p><div class="row"><button type="button" class="a" data-go>Book it</button>${shut}</div>`;k.querySelector("[data-go]").onclick=()=>book().catch(x=>{k.querySelector(".er").textContent=x.message;live(1)});k.querySelector("[data-go]").focus()}
- else{k.innerHTML=head("Sign in to book")+`<p class="er" role="alert"></p><form><div><label for="du">Username</label><input id="du" name="username" autocomplete="username" required></div><div><label for="dp">Password</label><input id="dp" name="password" type="password" autocomplete="current-password" required></div><div class="row"><button class="a">Sign in and book</button><button type="button" class="b" data-demo>Use the demo account</button></div></form><p style="font-size:15px">New here, or using Google? <a href="/app#patient" data-full style="color:#0b6b66">Open the full sign-in page</a>. Your time is carried over.</p><div class="row">${shut}</div>`;
-  k.querySelector("[data-demo]").onclick=()=>{$("#du").value="patient";$("#dp").value="Clinic-demo-1";k.querySelector(".a").focus()};k.querySelector("[data-full]").onclick=full;k.querySelector("form").onsubmit=async e=>{e.preventDefault();try{await MCT.get("/api/login",{...Object.fromEntries(new FormData(e.target)),as:"patient"});try{localStorage.setItem("mct-role","patient")}catch{}await book()}catch(x){k.querySelector(".er").textContent=x.message;live(1)}};$("#du").focus()}}
-$("#desk").onclick=e=>{if(e.target.closest("[data-x]")){$("#desk").hidden=true;$("#lt button")?.focus()}};
-$("#stops").onclick=e=>{const b=e.target.closest("button");if(b)fly(+b.dataset.t)};
+$("#clinics").onclick=e=>{const b=e.target.closest("button");if(b){stopPlay();choose(b.dataset.i);goT(0);play()}};
+let glide=0;
+$("#stops").onclick=e=>{const b=e.target.closest("button");if(!b)return;stopPlay();const z=+b.dataset.t,a=T(),s=performance.now(),id=++glide;if(calm)return goT(z);
+ const f=n=>{if(id!=glide)return;const u=Math.min(1,(n-s)/2200),q=u*u*(3-2*u);goT(a+(z-a)*q);u<1&&requestAnimationFrame(f)};requestAnimationFrame(f)};
 addEventListener("wheel",()=>glide++,{passive:true});
-function marks(t){$("#bar").style.width=t*100+"%";const b=[...document.querySelectorAll("#stops button")];let k=t<.1?0:t<.3?1:t<.5?2:t<.88?3:4;b.forEach((x,i)=>x.setAttribute("aria-current",i==k))}
+function marks(t){$("#bar").style.width=t*100+"%";const b=[...document.querySelectorAll("#stops button")];let k=t<.2?0:t<.52?1:t<.82?2:3;b.forEach((x,i)=>x.setAttribute("aria-current",i==k))}
 
-// Opened only from a clinic on the map or in the list.
-let made=0;
-MCT.open=i=>{document.documentElement.style.overflow="hidden";TR.showModal();$("#name").tabIndex=-1;if(!made){made=1;setTimeout(()=>{init();go(i)},60)}else go(i)};
-const go=MCT.go=i=>{stopPlay();choose(i);goT(0);$("#shut").focus()};
-$("#shut").onclick=()=>TR.close();TR.addEventListener("close",()=>{stopPlay();document.documentElement.style.overflow=""});
-function init(){try{
+try{
 const R=new THREE.WebGLRenderer({antialias:true,powerPreference:"high-performance"});
 R.outputEncoding=THREE.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.shadowMap.autoUpdate=false;
 $("#view").prepend(R.domElement);$("#fail").remove();
 const S=new THREE.Scene();S.fog=new THREE.Fog(0xa9c4d8,70,210);
 const cam=new THREE.PerspectiveCamera(58,1,.08,400);
-const hemi=new THREE.HemisphereLight(0xdcecff,0xb89478,.9);S.add(hemi);const lampA=new THREE.PointLight(0xffd79a,0,26,1.6),lampB=new THREE.PointLight(0xffe2b0,0,20,1.6);lampA.position.set(-3,4.6,17);lampB.position.set(0,2.7,3.2);S.add(lampA,lampB);
+S.add(new THREE.HemisphereLight(0xdcecff,0xb89478,.9));
 const sun=new THREE.DirectionalLight(0xfff0d6,1.2);sun.position.set(-24,34,36);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
 Object.assign(sun.shadow.camera,{left:-38,right:38,top:34,bottom:-34,near:1,far:120});sun.shadow.bias=-.0006;sun.shadow.normalBias=.05;S.add(sun);
 let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
@@ -497,7 +204,7 @@ const tFloor=tex(128,128,(g,w,h)=>{g.fillStyle="#a9a297";g.fillRect(0,0,w,h);g.f
 const tCeil=tex(128,128,(g,w,h)=>{g.fillStyle="#bdbab2";g.fillRect(0,0,w,h);g.fillStyle="#efede7";g.fillRect(2,2,w-3,h-3)},1,1);
 const tBreeze=tex(64,64,(g,w,h)=>{g.fillStyle="#d8c6b4";g.fillRect(0,0,w,h);g.fillStyle="#6d4a3c";for(const[x,y]of[[16,16],[48,16],[16,48],[48,48]]){g.beginPath();g.arc(x,y,10,0,7);g.fill()}g.strokeStyle="#d8c6b4";g.lineWidth=5;g.beginPath();g.moveTo(0,0);g.lineTo(64,64);g.moveTo(64,0);g.lineTo(0,64);g.stroke()},1,1);
 const M={brick:mat({map:tBrick}),rail:mat({color:0x26282b}),white:mat({color:0xf3f1ec}),cream:mat({color:0xe3d3b6}),pink:mat({color:0xb98a7c}),glass:new THREE.MeshPhongMaterial({color:0x2c3d49,shininess:110,specular:0xaaccee}),
- pave:mat({map:tPave}),sand:mat({map:tSand}),tar:mat({color:0x6d6a68}),conc:mat({color:0xc9c4ba}),roofG:mat({map:tRib,color:0x2c9a58,side:2}),roofW:mat({map:tRib,color:0xf1f3f3,side:2}),roofD:mat({map:tRib,color:0x4d7266,side:2}),breeze:mat({map:tBreeze}),win:new THREE.MeshPhongMaterial({color:0x2c3d49,shininess:110,specular:0xaaccee,emissive:0xffc877,emissiveIntensity:0}),trunk:mat({color:0x6b4f3a}),tyre:mat({color:0x1d1d1f}),hub:mat({color:0xc4c7ca}),
+ pave:mat({map:tPave}),sand:mat({map:tSand}),tar:mat({color:0x6d6a68}),conc:mat({color:0xc9c4ba}),roofG:mat({map:tRib,color:0x2c9a58,side:2}),roofW:mat({map:tRib,color:0xf1f3f3,side:2}),roofD:mat({map:tRib,color:0x4d7266,side:2}),breeze:mat({map:tBreeze}),trunk:mat({color:0x6b4f3a}),tyre:mat({color:0x1d1d1f}),hub:mat({color:0xc4c7ca}),
  steel:new THREE.MeshPhongMaterial({color:0xc9ced2,shininess:80}),grey:mat({color:0x9a9d9e})};
 const leaf=[0x4f7a34,0x5c8a3c,0x3f6a2d,0x6b9446].map(c=>mat({color:c,flatShading:true})),flame=mat({color:0xd1432a,flatShading:true});
 // interior materials glow slightly, as rooms are lit from inside
@@ -516,7 +223,7 @@ function hip(w,d,w2,d2,h,m,x,y,z){const a=w/2,b=d/2,c=w2/2,e=d2/2;box(w,.16,d,m=
 // gable whose ridge runs along x ("x") or z ("z")
 function gable(w,d,h,m,wall,x,y,z,ax,ov=.5){if(ax=="z"){const a=w/2+ov,b=d/2+ov,dy=-h*ov/(w/2);faces([[[-a,dy,b],[-a,dy,-b],[0,h,-b],[0,h,b]],[[a,dy,-b],[a,dy,b],[0,h,b],[0,h,-b]]],m,x,y+.08,z);faces([[[-w/2,0,d/2],[w/2,0,d/2],[0,h,d/2]],[[w/2,0,-d/2],[-w/2,0,-d/2],[0,h,-d/2]]],wall,x,y,z)}
  else{const a=w/2+ov,b=d/2+ov*.6,dy=-h*.6*ov/(d/2);faces([[[-a,dy,b],[a,dy,b],[a,h,0],[-a,h,0]],[[a,dy,-b],[-a,dy,-b],[-a,h,0],[a,h,0]]],m,x,y+.08,z);faces([[[w/2,0,d/2],[w/2,0,-d/2],[w/2,h,0]],[[-w/2,0,-d/2],[-w/2,0,d/2],[-w/2,h,0]]],wall,x,y,z)}}
-function win(x,y,z,w,h,fr=M.white){box(w,h,.06,M.win,x,y,z+.02);box(w+.14,.08,.12,fr,x,y-.08,z+.04);box(w+.1,.07,.1,fr,x,y+h,z+.04);for(const i of[-.5,-.12,.2,.5])box(.06,h,.1,fr,x+w*i,y,z+.04);box(w,.05,.1,fr,x,y+h*.72,z+.04)}
+function win(x,y,z,w,h,fr=M.white){box(w,h,.06,M.glass,x,y,z+.02);box(w+.14,.08,.12,fr,x,y-.08,z+.04);box(w+.1,.07,.1,fr,x,y+h,z+.04);for(const i of[-.5,-.12,.2,.5])box(.06,h,.1,fr,x+w*i,y,z+.04);box(w,.05,.1,fr,x,y+h*.72,z+.04)}
 function ac(x,y,z){box(.95,.68,.34,M.white,x,y,z+.2);const c=add(new THREE.CylinderGeometry(.24,.24,.03,20),M.rail,x-.14,y+.34,z+.385,{rx:Math.PI/2});box(.05,.3,.3,M.rail,x-.35,y-.2,z+.16);box(.05,.3,.3,M.rail,x+.35,y-.2,z+.16)}
 // facade wall at z=0 with a door gap; leaves the way in open
 function front(W,H,m,D,s=1){const q=2.4;box((W-q)/2,H,.3,m,-(W+q)/4,0,0,{s});box((W-q)/2,H,.3,m,(W+q)/4,0,0,{s});box(q,H-2.5,.3,m,0,2.5,0,{s});box(.3,H,D,m,-W/2+.15,0,-D/2,{s});box(.3,H,D,m,W/2-.15,0,-D/2,{s});box(W,H,.3,m,0,0,-D,{s});
@@ -531,7 +238,7 @@ function car(x,z,ry,c,kind="car"){const g=new THREE.Group();g.position.set(x,0,z
  else if(kind=="bakkie"){wb=1.5;prof([[-2.4,.45],[2.35,.45],[2.35,.95],[1.35,1.05],[.8,1.65],[-.3,1.68],[-.4,1.0],[-2.4,1.0]],1.65,p,o);prof([[-.22,1.08],[1.15,1.08],[.74,1.56],[-.22,1.58]],1.69,M.glass,o)}
  else{prof([[-2.15,.38],[2.15,.38],[2.15,.78],[1.15,.95],[.45,1.42],[-1.05,1.44],[-1.8,.98],[-2.15,.92]],1.62,p,o);prof([[-1.55,.98],[.95,.98],[.38,1.35],[-1,1.37]],1.66,M.glass,o)}
  for(const a of[-1,1])for(const b of[-1,1]){add(new THREE.CylinderGeometry(.34,.34,.24,18),M.tyre,a*wb,.34,b*.78,{g,rx:Math.PI/2});add(new THREE.CylinderGeometry(.19,.19,.26,12),M.hub,a*wb,.34,b*.78,{g,rx:Math.PI/2})}}
-function sign(lines,w,h,x,y,z,bg="#f4f3ee"){const t=tex(1024,Math.round(1024*h/w),(g,W,H)=>{g.fillStyle=bg;g.fillRect(0,0,W,H);g.strokeStyle="#8b8b88";g.lineWidth=10;g.strokeRect(5,5,W-10,H-10);g.textAlign="center";g.textBaseline="middle";const tot=lines.reduce((a,l)=>a+l[1],0);let yy=0;for(const l of lines){const hh=H*l[1]/tot;if(l[3]){g.fillStyle=l[3];g.fillRect(10,yy,W-20,hh-8)}let f=hh*.68;do{g.font=`800 ${f}px Inter Tight,Arial,sans-serif`;f*=.95}while(g.measureText(l[0]).width>W*.92);g.fillStyle=l[2];g.fillText(l[0],W/2,yy+hh/2+4);yy+=hh}});
+function sign(lines,w,h,x,y,z,bg="#f4f3ee"){const t=tex(1024,Math.round(1024*h/w),(g,W,H)=>{g.fillStyle=bg;g.fillRect(0,0,W,H);g.strokeStyle="#8b8b88";g.lineWidth=10;g.strokeRect(5,5,W-10,H-10);g.textAlign="center";g.textBaseline="middle";const tot=lines.reduce((a,l)=>a+l[1],0);let yy=0;for(const l of lines){const hh=H*l[1]/tot;if(l[3]){g.fillStyle=l[3];g.fillRect(10,yy,W-20,hh-8)}let f=hh*.68;do{g.font=`800 ${f}px Overpass,Arial,sans-serif`;f*=.95}while(g.measureText(l[0]).width>W*.92);g.fillStyle=l[2];g.fillText(l[0],W/2,yy+hh/2+4);yy+=hh}});
  box(w+.08,h+.08,.06,M.grey,x,y-.04,z-.04);add(new THREE.PlaneGeometry(w,h),mat({map:t,emissive:0xffffff,emissiveMap:t,emissiveIntensity:.22}),x,y+h/2,z+.005,{c:0})}
 function rails(x0,x1,z,h=1.5,y=.1){const n=Math.round((x1-x0)/.16),g=new THREE.InstancedMesh(new THREE.BoxGeometry(.035,h,.035),M.rail,n),m=new THREE.Matrix4();for(let i=0;i<n;i++){m.setPosition(x0+(i+.5)*(x1-x0)/n,y+h/2,z);g.setMatrixAt(i,m)}g.castShadow=true;G.add(g);for(const q of[.2,h-.15])box(x1-x0,.05,.05,M.rail,(x0+x1)/2,y+q,z)}
 const pier=(x,z,h=1.9,m=M.brick)=>{box(.62,h,.62,m,x,0,z);faces([[[-.38,0,.38],[.38,0,.38],[0,.24,0]],[[.38,0,.38],[.38,0,-.38],[0,.24,0]],[[.38,0,-.38],[-.38,0,-.38],[0,.24,0]],[[-.38,0,-.38],[-.38,0,.38],[0,.24,0]]],M.white.clone(),x,h,z).material.side=2};
@@ -542,7 +249,7 @@ const back=(a)=>a.forEach(t=>tree(...t));
 
 const ext={
 green(c){ // red brick, green ribbed roof with raised gablet, breeze-block wall
- drive(5.4);front(20,3,M.brick,52);hip(24.5,38,9,20,2.1,M.roofG,0,3.15,-16.2);gable(8.4,16,2.5,M.roofG,M.brick,0,4.9,-13,"z",.9);
+ drive(5.4);front(20,3,M.brick,33);hip(24.5,38,9,20,2.1,M.roofG,0,3.15,-16.2);gable(8.4,16,2.5,M.roofG,M.brick,0,4.9,-13,"z",.9);
  for(const x of[-9.6,-6.4,-3.2,3.2,6.4,9.6])box(.5,3.1,.5,M.brick,x,0,2);
  for(const x of[-7.6,-4.6,4.6,7.6])win(x,1.35,.15,1.5,1,M.white);
  box(13,2.8,9,M.brick,-18.5,0,-5);hip(15.5,11.5,9,1,1.7,M.roofG,-18.5,2.95,-5);win(-21,1.2,-.5,1.5,1);win(-16,1.2,-.5,1.5,1);
@@ -551,7 +258,7 @@ green(c){ // red brick, green ribbed roof with raised gablet, breeze-block wall
  sign([[c.n.toUpperCase(),3,"#1d7a44"],["GOVERNMENT CLINIC",1.6,"#fff","#1d7a44"]],2.95,1,5.07,.4,14.19);lamp(15,9);car(9,7.5,.2,0xeeeeec,"van");car(-9,8,3,0xdfe2e4);
  back([[-20,20,1.5,1],[19,19,1.45,1],[-26,4,1.6],[24,-4,1.5],[-13,-32,2],[15,-38,2.1],[-30,-20,2]])},
 guard(c){ // brick piers, white-roofed guard house, big white ribbed roofs, ambulance in the yard
- drive(7,-.2,20);front(19,3.3,M.cream,52);hip(22.5,36,17,30,1.1,M.roofW,0,3.4,-16.2);box(16,1.3,28,M.cream,0,4.3,-16.5);hip(19,31,7,20,1.6,M.roofW,0,5.7,-16.5);
+ drive(7,-.2,20);front(19,3.3,M.cream,33);hip(22.5,36,17,30,1.1,M.roofW,0,3.4,-16.2);box(16,1.3,28,M.cream,0,4.3,-16.5);hip(19,31,7,20,1.6,M.roofW,0,5.7,-16.5);
  for(const x of[-7,-4.2,4.2,7])win(x,1.3,.15,1.6,1.05);box(5,.18,3,M.roofW,0,2.9,1.6);for(const x of[-2.2,2.2])cyl(.08,2.9,M.grey,x,0,2.9);
  box(9,3,12,M.pink,-17,0,-3);gable(9,12,2,M.roofW,M.roofW,-17,3,-3,"z",.5);
  box(3.6,2.5,3.2,M.brick,-6.6,0,12.6);hip(5.2,4.8,.1,.1,1.35,M.roofW,-6.6,2.65,12.6);win(-6.6,1,14.2,1.9,1.1);
@@ -561,7 +268,7 @@ guard(c){ // brick piers, white-roofed guard house, big white ribbed roofs, ambu
  car(-5.6,6.5,-1.35,0xf6f6f4,"van");car(-8.6,5,-1.4,0xc9d3d8,"bakkie");car(9.5,19.5,1.85,0xa9b0b6);car(14,19.2,1.7,0xc6c3b4);car(-12,19.5,.1,0x777c80,"bakkie");car(14,9,1.6,0xb1221f);
  back([[-11.5,3,1.25,0,1],[15,11,1.25,1],[21,10,1.2,1],[-28,10,1.5],[-31,-6,1.8],[24,-12,1.8],[-12,-38,2]])},
 maf(c){ // from the photo: brick pier with notice board, barred fence, welcome sign, paved yard, dark green roofs
- drive(8,-.2,26,0);front(26,3.5,M.brick,52);gable(26,9,1.9,M.roofD,M.brick,0,3.5,-4.4,"x",1.1);hip(27,28,10,18,1.8,M.roofD,0,3.6,-22);
+ drive(8,-.2,26,0);front(26,3.5,M.brick,33);gable(26,9,1.9,M.roofD,M.brick,0,3.5,-4.4,"x",1.1);hip(27,28,10,18,1.8,M.roofD,0,3.6,-22);
  for(const x of[-10.5,-7.4,-4.3,4.3,7.4,10.5])win(x,1.25,.15,1.6,1);
  box(8,2.9,11,M.brick,-14,0,6.5);gable(8,11,2,M.roofD,M.brick,-14,2.95,6.5,"z",1.1);
  box(13.2,.75,.36,M.brick,-11.5,0,14);rails(-18,-5,14,1.15,.75);box(1.5,2.25,.5,M.brick,-4.6,0,14);box(1.7,.12,.7,M.brick,-4.6,2.25,14);
@@ -572,7 +279,7 @@ maf(c){ // from the photo: brick pier with notice board, barred fence, welcome s
  car(6.8,4.4,1.5,0xf4f4f2,"van");car(10.3,4.4,1.6,0xe4e6e8);car(13.6,4.6,1.5,0xd6d8da);
  back([[-6.4,10.4,.6],[-20,-8,2],[17,-2,1.6],[21,12,1.3,1],[-24,18,1.4,1],[8,-40,2]])},
 gable(c){ // white gable end, pinkish plinth, three windows, two air-con units
- drive(16,-.2,15);drive(5,15,26.6);const W=18;front(W,3,M.white,52);gable(W,33,2,M.roofW,M.white,0,3,-16.5,"z",.7);
+ drive(16,-.2,15);drive(5,15,26.6);const W=18;front(W,3,M.white,33);gable(W,33,2,M.roofW,M.white,0,3,-16.5,"z",.7);
  for(const s of[-1,1])box(7.8,.45,.36,M.pink,s*5.1,0,0);box(.36,.45,33,M.pink,-8.85,0,-16.5);box(.36,.45,33,M.pink,8.85,0,-16.5);
  for(const x of[-6.7,-3.1,4.9])win(x,1.15,.15,x>0?2.3:1.75,1.1);ac(-4.9,2.35,.15);ac(2.6,2.5,.15);for(const x of[-6.7,-3.1,3.1,6.7])for(let i=0;i<3;i++)box(.07,.14,.02,M.grey,x+i*.1,2.75,.16);
  cyl(.06,3,M.white,8.9,0,.3);sign([[c.n.toUpperCase(),2,"#1e6b8c"]],2.5,.5,0,2.78,.2);
@@ -581,7 +288,7 @@ gable(c){ // white gable end, pinkish plinth, three windows, two air-con units
  cyl(.05,2.3,M.grey,12,0,24.5);add(new THREE.CylinderGeometry(.42,.42,.04,8),mat({color:0xc4202a}),12,2.5,24.55,{rx:Math.PI/2,ry:0});lamp(17,25);
  back([[-9,-12,2.2],[-2,-38,2.5],[12,-30,1.9],[-20,-9,1.5],[26,6,1.6,1],[-27,9,1.4],[33,-12,1.8,1]])},
 mall(c){ // shopping-centre unit
- drive(30,-.2,25);front(34,4,M.cream,52);box(35,1.5,.6,mat({color:0xb7653f}),0,4,.1);box(35,.15,33,M.grey,0,4.1,-16.5);box(34,.16,3.4,M.roofW,0,3.1,1.8);for(let i=-3;i<=3;i++)if(i)box(.36,3.1,.36,M.cream,i*4.6,0,3.1);
+ drive(30,-.2,25);front(34,4,M.cream,33);box(35,1.5,.6,mat({color:0xb7653f}),0,4,.1);box(35,.15,33,M.grey,0,4.1,-16.5);box(34,.16,3.4,M.roofW,0,3.1,1.8);for(let i=-3;i<=3;i++)if(i)box(.36,3.1,.36,M.cream,i*4.6,0,3.1);
  for(const x of[-14,-9.7,-5,5,9.7,14]){box(3.7,2.5,.08,M.glass,x,.2,.2);for(const k of[-1.85,0,1.85])box(.07,2.5,.12,M.white,x+k,.2,.22);box(3.8,.07,.12,M.white,x,2.1,.22)}
  sign([[c.n.toUpperCase(),2,"#1e5f86"]],9,1.15,0,4.17,.42);for(const x of[-11.5,11.5])box(5.6,.8,.06,mat({color:x<0?0x7fa8bd:0xd8b34c}),x,4.35,.42);
  for(const x of[-12,-9,-6,6,9,12])box(.1,.02,4.6,M.white,x-1.5*Math.sign(x),.035,9.5,{c:0});car(-7.4,9.2,1.57,0xe9e9e6);car(-13.4,9.4,-1.57,0x36506b);car(7.5,9.4,1.57,0x8c2420);car(13.4,9,1.57,0xb9bec2,"bakkie");
@@ -609,25 +316,6 @@ function reception(priv){box(.95,.012,11.6,I.strip,.0,.042,-6,{c:0});box(.75,.26
   for(const [z,m] of [[-6.2,I.lime],[-7.8,I.pinkc],[-9.4,I.teal]]){box(.03,1,.75,I.white,-5.92,1.25,z,{c:0});box(.02,.3,.6,m,-5.9,1.85,z,{c:0});for(let i=0;i<4;i++)box(.02,.04,.5,I.grey,-5.9,1.4+i*.1,z,{c:0})}
   box(.45,1.5,.4,I.white,5.4,0,-2)}
  const ck=add(new THREE.CylinderGeometry(.26,.26,.05,28),I.white,2.4,2.2,-11.9,{rx:Math.PI/2});add(new THREE.TorusGeometry(.26,.025,8,28),I.black,2.4,2.2,-11.87);box(.02,.17,.02,I.black,2.4,2.2,-11.86);box(.12,.02,.02,I.black,2.46,2.19,-11.86)}
-// Corridor between reception and the ward: three rooms on each side, each seen through its door and window
-const ZC=-12.1,CELL=4.66,LAY=[[1,-1,0],[2,-1,1],[3,-1,2],[4,1,0],[5,1,1],[6,1,2]];
-function corridor(){const len=CELL*3,zm=ZC-len/2;box(13.4,.05,len,I.floor,0,-.01,zm,{s:.6,c:0});box(13.4,.05,len,I.ceil,0,2.9,zm,{s:.6,c:0});box(.95,.012,len,I.strip,0,.042,zm,{c:0});for(const s of[-1,1]){box(.1,2.9,len,I.wall,s*6.6,0,zm,{c:0});for(let k=0;k<=3;k++)box(4.9,2.9,.1,I.wall,s*4.15,0,ZC-k*CELL,{c:0})}
- for(let k=0;k<3;k++){panel(0,ZC-(k+.5)*CELL);for(const s of[-1,1])panel(s*4.1,ZC-(k+.5)*CELL)}
- for(const[r,s,k]of LAY){const z0=ZC-k*CELL,x=s*1.7,w=(a,b,y,h,m=I.wallB,d=.1)=>box(d,h,b-a,m,x,y,z0-(a+b)/2,{c:0});w(0,.35,0,2.9);w(.35,1.6,2.15,.75);w(1.6,1.85,0,2.9);w(1.85,4.2,0,.85);w(1.85,4.2,2.3,.6);w(4.2,CELL,0,2.9);w(.31,.37,0,2.15,I.wood,.18);w(1.58,1.64,0,2.15,I.wood,.18);
-  const c=[s*4.6,z0-CELL/2],X=s*6.1;
-  if(r==1||r==2){box(.75,.05,1.7,I.wood,s*4.2,.72,c[1]+.9);for(const a of[-.75,.75])box(.65,.72,.05,I.steel,s*4.2,0,c[1]+.9+a);box(.05,.36,.55,I.black,s*4.35,.95,c[1]+.9);box(.1,.2,.1,I.black,s*4.35,.77,c[1]+.9);person(s*5.1,c[1]+.9,r==1?I.white:I.blue,-s*1.4);chair(s*3.1,c[1]+.9,I.lime);bed(s*4.9,c[1]-1.25,s);box(.04,1,.75,I.white,s*6.5,1.2,c[1]+.6,{c:0});box(.02,.5,.4,I.teal,s*6.47,1.5,c[1]+.6,{c:0})}
-  if(r==3){bed(s*4.7,c[1]-.5,s);const g=G;curtain(s*4.6,c[1]-1.55,2.6,I.teal);box(.55,.85,1.5,I.white,X,0,c[1]+1.4);box(.5,.12,.5,I.steel,X,.85,c[1]+1.4);cyl(.02,.35,I.steel,X+s*.15,.9,c[1]+1.4);box(.6,.05,.4,I.steel,s*3.2,.8,c[1]+1.2);for(const a of[-.25,.25])cyl(.02,.8,I.steel,s*3.2+a,0,c[1]+1.2);for(let q=0;q<4;q++)box(.08,.1,.08,[I.blue,I.white,I.pinkc,I.teal][q],s*3.2-.2+q*.13,.85,c[1]+1.2);person(s*3.7,c[1]+.5,I.scrub,-s*2)}
-  if(r==4){for(let y=0;y<4;y++){box(.35,.04,3.9,I.white,X+s*.2,.5+y*.5,c[1]);for(let q=0;q<13;q++)box(.22,.2+((q*7+y)%3)*.07,.2,[I.teal,I.blue,I.pinkc,I.lime,I.white,I.exit][(q*5+y*3)%6],X+s*.2,.54+y*.5,c[1]-1.8+q*.3)}box(.55,1,2.6,I.teal,s*3.5,0,c[1]-.2);box(.7,.06,2.8,I.white,s*3.5,1,c[1]-.2);box(.05,.3,.45,I.black,s*3.6,1.15,c[1]+.3);person(s*4.6,c[1]-.3,I.white,-s*1.5)}
-  if(r==5){box(.7,.88,4,I.white,X,0,c[1]);box(.75,.05,4.1,I.steel,X,.88,c[1]);for(const a of[-1.2,.2]){box(.3,.06,.22,I.black,X,.93,c[1]+a);box(.08,.4,.08,I.white,X+s*.08,.95,c[1]+a);cyl(.04,.25,I.black,X-s*.05,1.2,c[1]+a).rotation.z=s*.5}for(let q=0;q<9;q++)cyl(.025,.16,[I.pinkc,I.lime,I.blue][q%3],X-s*.1,.94,c[1]+1+q*.09);box(.7,1.75,.7,I.white,X,0,c[1]-1.95+.1);box(.8,.9,1.4,I.white,s*3.6,0,c[1]-.6);box(.5,.35,.5,I.grey,s*3.6,.9,c[1]-.6);person(s*5,c[1]-.5,I.white,s*1.5)}
-  if(r==6){bed(s*4.8,c[1]-1.2,s);for(let q=0;q<8;q++)add(new THREE.SphereGeometry(.11,10,8),[I.pinkc,I.lime,I.blue,I.teal][q%4],s*(3+(q%3)*.35),.12,c[1]+1+((q*5)%4)*.22);box(.5,.4,.5,I.lime,s*3.9,0,c[1]+1.5);box(.5,.4,.5,I.pinkc,s*4.6,0,c[1]+1.5);box(.06,.9,1.3,I.white,s*6.5,1.2,c[1]+.6,{c:0});for(let q=0;q<4;q++)box(.03,.25,.25,[I.pinkc,I.lime,I.blue,I.teal][q],s*6.46,1.35+(q%2)*.36,c[1]+.3+(q>1)*.45,{c:0});person(s*5.3,c[1]+.5,I.blue,-s*1.6)}}}
-// Doors, blinds and signs follow the live status
-let doorG=null,doorMats=[],LC=null,MINE=im(0xffb000);const SG={open:["OPEN","#1b7f4f"],"in use":["IN USE","#b45f00"],closed:["CLOSED","#5a6664"]};
-function doors(list,line){if(line!==undefined)LC=line;if(!root)return;if(doorG){root.remove(doorG);doorG.traverse(o=>{o.geometry&&o.geometry.dispose();o.material&&o.material.map&&o.material.map.dispose()})}const keep=G;doorG=G=new THREE.Group();root.add(doorG);
- const put=(r,x,y,z,w=1.02,h=.46)=>{const q=list[r];if(!q)return;const t=SG[q.state];sign([[q.name.replace("Consulting room","Consulting").replace(" and waiting",""),1,"#12302e"],[t[0],1.05,"#ffffff",t[1]]],w,h,x,y,z)};
- for(const[r,s,k]of LAY){const q=list[r];if(!q)continue;const z0=ZC-k*CELL,x=s*1.7,o=q.state=="open",d=box(1.2,2.1,.05,I.wood,0,0,0);d.geometry.translate(.6,0,0);d.position.set(x,1.05,z0-.37);d.rotation.y=o?(s>0?-.25:Math.PI+.25):Math.PI/2;if(q.state=="closed")box(.04,1.42,2.3,I.grey,x+s*.04,.87,z0-3.02,{c:0});else if(!o)box(.04,.62,2.3,I.white,x+s*.04,1.67,z0-3.02,{c:0});put(r,s*1.17,2.3,z0-.3);doorG.children.slice(-2).forEach(o=>o.userData.flag=z0-.3);{const g=G;G=new THREE.Group();G.position.set(x-s*.07,0,z0-2.75);G.rotation.y=-s*Math.PI/2;g.add(G);put(r,0,2.3,0,1.9,.54);G=g}}
- put(0,-2.9,2.2,-11.86,1.5,.6);put(7,0,2.42,ZC-3*CELL+.12,1.9,.44);if(LC){const L=LC,cl=[I.blue,I.pinkc,I.lime,I.teal,I.white],LZ=-8.8;sign([[L.name+" line",1,"#ffffff","#0b6b66"]],1.25,.3,-.45,2.42,LZ);L.list.slice(0,L.gap>1?5:9).forEach((t,i)=>{const z=LZ+i*L.gap,X=Math.max(-2.45,-1.3-i*.38*L.gap/.8);person(X,z,t.me?MINE:cl[i%5],Math.PI);if(L.gap>1)box(.7,.012,.05,I.exit,X,.045,z+.8,{c:0});sign([[t.me?"YOU":t.token,1,t.me?"#160b05":t.urgent?"#ffffff":"#12302e",t.me?"#ffb000":t.urgent?"#b42318":"#f4f3ee"]],t.me?.62:.4,t.me?.26:.15,X,t.me?2.14:1.5,z+(t.me?0:.24))})}
- doorG.traverse(o=>lin(o.material));G=keep;R.shadowMap.needsUpdate=true;dirty=1}
-MCT.rooms=doors;
 function bed(x,z,s,cot){const g=new THREE.Group();g.position.set(x,0,z);G.add(g);const o={g};box(2,.1,.92,I.steel,0,.5,0,o);box(1.95,.17,.88,I.sheet,0,.6,0,o);const b=box(.75,.14,.86,I.sheet,s*.62,.76,0,{g,rz:s*.42});box(.45,.12,.62,I.white,s*.7,.96,0,{g,rz:s*.42});box(1.15,.06,.95,cot?I.pinkc:I.blue,-s*.38,.755,0,o);box(.05,.95,.92,I.white,s*1.02,.3,0,o);box(.05,.62,.92,I.white,-s*1.02,.3,0,o);
  for(const a of[-.85,.85])for(const k of[-.36,.36])cyl(.03,.5,I.steel,a,0,k,o);for(const k of[-1,1]){box(.9,.03,.03,I.steel,s*.1,1.02,k*.48,o);for(const a of[-.3,0,.3])box(.025,.32,.025,I.steel,s*.1+a,.72,k*.48,o)}
  cyl(.02,1.9,I.steel,s*.95,0,.7,o);box(.3,.02,.02,I.steel,s*.95,1.9,.7,o);box(.13,.24,.05,I.screen,s*.95-.1,1.62,.7,o);box(.42,.75,.42,I.wood,s*.95,0,-.85,o);
@@ -640,34 +328,32 @@ function ward(kind){box(.95,.012,kind=="con"?10:18,I.strip,0,.042,kind=="con"?-1
  else{const n=kind=="mat"?4:5,st=kind=="mat"?4:3.2;for(let i=0;i<n;i++)for(const s of[-1,1]){const z=-16-i*st;bed(s*3.75,z,s,kind=="mat");curtain(s*3.75,z-st/2+.1,2.3,i%2?I.teal:I.blue)}
   person(1.5,-21.5,I.white,-.5);person(-1.6,-27,I.scrub,.4);box(.6,.8,.45,I.steel,.2,.1,-26);box(1.4,.85,.5,I.white,0,0,end+.4)}}
 
-const sky=new THREE.Mesh(new THREE.SphereGeometry(200,32,16),new THREE.MeshBasicMaterial({side:1,fog:false,map:tex(2048,1024,(g,w,h)=>{const q=g.createLinearGradient(0,0,0,h*.52);q.addColorStop(0,"#3f78b4");q.addColorStop(.7,"#93bfe0");q.addColorStop(1,"#dbe8ee");g.fillStyle=q;g.fillRect(0,0,w,h);for(let i=0;i<70;i++){const y=h*(.24+rnd()*.23),far=(y/h-.24)/.23,s=(46-30*far)*(.6+rnd()),x=160+rnd()*(w-320);for(let k=0;k<46;k++){const u=(rnd()-.5)*2,X=x+u*s*2.6,H=(1-u*u)*s*.6,Y=y-rnd()*H,r=s*(.14+rnd()*.28),c=g.createRadialGradient(X,Y,0,X,Y,r),L=Y>y-H*.25?"214,224,234":"255,255,255";c.addColorStop(0,`rgba(${L},.55)`);c.addColorStop(.5,`rgba(${L},.3)`);c.addColorStop(1,`rgba(${L},0)`);g.fillStyle=c;g.fillRect(X-r,Y-r,2*r,2*r)}}})}));S.add(sky);sky.userData.d=sky.material.map;
+const sky=new THREE.Mesh(new THREE.SphereGeometry(200,32,16),new THREE.MeshBasicMaterial({side:1,fog:false,map:tex(2048,1024,(g,w,h)=>{const q=g.createLinearGradient(0,0,0,h*.52);q.addColorStop(0,"#3f78b4");q.addColorStop(.7,"#93bfe0");q.addColorStop(1,"#dbe8ee");g.fillStyle=q;g.fillRect(0,0,w,h);for(let i=0;i<70;i++){const y=h*(.24+rnd()*.23),far=(y/h-.24)/.23,s=(46-30*far)*(.6+rnd()),x=160+rnd()*(w-320);for(let k=0;k<46;k++){const u=(rnd()-.5)*2,X=x+u*s*2.6,H=(1-u*u)*s*.6,Y=y-rnd()*H,r=s*(.14+rnd()*.28),c=g.createRadialGradient(X,Y,0,X,Y,r),L=Y>y-H*.25?"214,224,234":"255,255,255";c.addColorStop(0,`rgba(${L},.55)`);c.addColorStop(.5,`rgba(${L},.3)`);c.addColorStop(1,`rgba(${L},0)`);g.fillStyle=c;g.fillRect(X-r,Y-r,2*r,2*r)}}})}));S.add(sky);
 
-const night=d=>{hemi.color.set(d?0xdcecff:0x7fa0d8);hemi.groundColor.set(d?0xb89478:0x1c2430);hemi.intensity=d?.9:.34;sun.color.set(d?0xfff0d6:0x9fbcf0);sun.intensity=d?1.2:.3;lampA.intensity=d?0:1.5;lampB.intensity=d?0:1.1;M.win.emissiveIntensity=d?0:.85;S.fog.color.set(d?0xa9c4d8:0x101d30);sky.material.map=d?sky.userData.d:starry();sky.material.needsUpdate=true;for(const k in I)if(I[k].emissive&&k!="screen")I[k].emissiveIntensity=d?.3:.68;dirty=1};
-let stars=0;const starry=()=>stars||(stars=tex(2048,1024,(g,w,h)=>{const q=g.createLinearGradient(0,0,0,h*.52);q.addColorStop(0,"#050b18");q.addColorStop(.7,"#122542");q.addColorStop(1,"#2b4560");g.fillStyle=q;g.fillRect(0,0,w,h);for(let i=0;i<900;i++){g.globalAlpha=.25+Math.random()*.75;g.fillStyle="#fff";const r=Math.random()<.06?1.5:.8;g.beginPath();g.arc(Math.random()*w,Math.random()*h*.46,r,0,7);g.fill()}g.globalAlpha=1;const x=w*.2,y=h*.3,m=g.createRadialGradient(x,y,0,x,y,70);m.addColorStop(0,"rgba(235,244,255,.5)");m.addColorStop(1,"rgba(235,244,255,0)");g.fillStyle=m;g.fillRect(x-70,y-70,140,140);g.fillStyle="#f2f6ff";g.beginPath();g.arc(x,y,15,0,7);g.fill()}));
 const done=new Set(),lin=m=>{if(!m||done.has(m))return;done.add(m);m.color.convertSRGBToLinear();m.emissive&&m.emissive.convertSRGBToLinear()};let root=null,dirty=1;
-build=c=>{if(root){S.remove(root);root.traverse(o=>{o.geometry&&o.geometry.dispose()})}seed=11+c.n.length*97;root=G=new THREE.Group();S.add(G);ground();ext[c.m](c);reception(c.own=="p");corridor();{const g=G;G=new THREE.Group();G.position.z=-CELL*3;g.add(G);partition(-12,10,I.wallB);ward(c.w);G=g}doorG=null;root.traverse(o=>lin(o.material));R.shadowMap.needsUpdate=true;dirty=1;if(now)doors(now.rooms,crowd())};
+build=c=>{if(root){S.remove(root);root.traverse(o=>{o.geometry&&o.geometry.dispose()})}seed=11+c.n.length*97;root=G=new THREE.Group();S.add(G);ground();ext[c.m](c);reception(c.own=="p");ward(c.w);root.traverse(o=>lin(o.material));R.shadowMap.needsUpdate=true;dirty=1};
 
-const K=[[0,[7.5,3.9,33],[-2,2.7,0]],[.1,[2,2.3,23.5],[-2.2,1.9,4]],[.2,[0,1.8,17],[0,1.9,0]],[.3,[0,1.65,3.4],[0,1.55,-8]],[.36,[.7,1.65,-.5],[-.9,1.35,-9]],[.4,[1.1,1.65,-1.1],[-1,1.3,-9]],[.48,[0,1.62,-8],[0,1.5,-18]],[.53,[0,1.62,-11.6],[0,1.4,-22]],...[0,1,2].flatMap(k=>[[.58+k*.1,[.95,1.6,ZC-k*CELL-1.5],[-4.2,1,ZC-k*CELL-2.5]],[.63+k*.1,[-.95,1.6,ZC-k*CELL-1.9],[4.2,1,ZC-k*CELL-2.6]]]),[.9,[0,1.62,-25.2],[0,1.35,-32]],[1,[0,1.75,-26.95],[0,1,-36]]];
+const K=[[0,[7.5,3.9,33],[-2,2.7,0]],[.17,[2,2.3,23.5],[-2.2,1.9,4]],[.34,[0,1.8,17],[0,1.9,0]],[.5,[0,1.65,3.4],[0,1.55,-8]],[.6,[.7,1.65,-.5],[-.9,1.35,-9]],[.66,[1.1,1.65,-1.1],[-1,1.3,-9]],[.78,[-.5,1.62,-7.5],[0,1.4,-15]],[.87,[0,1.62,-11],[0,1.3,-20]],[1,[0,1.75,-12.9],[0,1,-22]]];
 const cv=j=>new THREE.CatmullRomCurve3(K.map(k=>new THREE.Vector3(...k[j])),false,"catmullrom",.4),cp=cv(1),cl=cv(2),v1=new THREE.Vector3,v2=new THREE.Vector3;
 let yaw=0,pit=0,shown=T(),w0=0,h0=0;
-function pose(t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const u=(i+(t-K[i][0])/(K[i+1][0]-K[i][0]))/(K.length-1);cp.getPoint(u,v1);cl.getPoint(u,v2);cam.position.copy(v1);cam.lookAt(v2);cam.rotation.order="YXZ";cam.rotation.setFromQuaternion(cam.quaternion,"YXZ");cam.rotation.y+=yaw;cam.rotation.x=Math.max(-1,Math.min(1,cam.rotation.x+pit));cam.rotation.z=0;const q=Math.max(0,Math.min(1,(t-.27)/.1)),f=(w0<h0?68:52)+q*(w0<h0?6:14);if(cam.fov!=f){cam.fov=f;cam.updateProjectionMatrix()}}
+function pose(t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const u=(i+(t-K[i][0])/(K[i+1][0]-K[i][0]))/(K.length-1);cp.getPoint(u,v1);cl.getPoint(u,v2);cam.position.copy(v1);cam.lookAt(v2);cam.rotation.order="YXZ";cam.rotation.setFromQuaternion(cam.quaternion,"YXZ");cam.rotation.y+=yaw;cam.rotation.x=Math.max(-1,Math.min(1,cam.rotation.x+pit));cam.rotation.z=0;const q=Math.max(0,Math.min(1,(t-.44)/.16)),f=(w0<h0?68:52)+q*(w0<h0?6:14);if(cam.fov!=f){cam.fov=f;cam.updateProjectionMatrix()}}
 function size(){const v=$("#view"),w=v.clientWidth,h=v.clientHeight;if(w==w0&&h==h0||!w||!h)return;w0=w;h0=h;R.setPixelRatio(Math.min(devicePixelRatio,1.75));R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();dirty=1}
-const draw=t=>{pose(t);if(doorG)for(const o of doorG.children)if(o.userData.flag)o.visible=o.userData.flag<cam.position.z-1.6;R.render(S,cam)};window.__shot=t=>{size();shown=t;draw(t)};
+const draw=t=>{pose(t);R.render(S,cam)};window.__shot=t=>{size();shown=t;draw(t)};
 let was=-1;
-function loop(){requestAnimationFrame(loop);if(window.__halt)return;size();const t=T();shown+=calm?t-shown:(t-shown)*.16;if(Math.abs(t-shown)<.0002)shown=t;if(!TR.open)return;if(shown!=was||dirty){draw(shown);marks(shown);was=shown;dirty=0}}
+function loop(){requestAnimationFrame(loop);if(window.__halt)return;size();const t=T();shown+=calm?t-shown:(t-shown)*.16;if(Math.abs(t-shown)<.0002)shown=t;const tr=$("#track"),y=scrollY-tr.offsetTop;if(y>tr.offsetHeight||y<-innerHeight*1.2)return;if(shown!=was||dirty){draw(shown);marks(shown);was=shown;dirty=0}}
 const el=R.domElement;let drag=null;
 el.onpointerdown=e=>{drag=[e.clientX,e.clientY,yaw,pit];el.setPointerCapture(e.pointerId)};
 el.onpointermove=e=>{if(!drag)return;yaw=Math.max(-2.2,Math.min(2.2,drag[2]+(e.clientX-drag[0])*.004));if(e.pointerType=="mouse")pit=Math.max(-.6,Math.min(.6,drag[3]+(e.clientY-drag[1])*.003));dirty=1};
 el.onpointerup=el.onpointercancel=()=>drag=null;
-night(SKY.day);SKY.on.push(night);loop();
-document.fonts&&document.fonts.load("800 40px Inter Tight").then(()=>build(C[cur]));
-}catch(e){console.error(e);const f=$("#fail")||$("#view").appendChild(Object.assign(document.createElement("p"),{id:"fail"}));f.innerHTML="";f.style.padding="30px";f.textContent="3D could not start in this browser. All 15 clinics, with map links, are listed below.";build=()=>{}}}
+choose(0);loop();
+document.fonts&&document.fonts.load("800 40px Overpass").then(()=>build(C[cur]));
+}catch(e){console.error(e);const f=$("#fail")||$("#view").appendChild(Object.assign(document.createElement("p"),{id:"fail"}));f.innerHTML="";f.style.padding="30px";f.textContent="3D could not start in this browser. All 15 clinics, with map links, are listed below.";if(!$("#name").textContent){build=()=>{};choose(0)}}
 }</script>
 <style>
 .mo{display:block;position:relative;overflow:hidden}.mo img{display:block;width:100%;height:100%;object-fit:cover}.mo canvas{position:absolute;inset:0;width:100%;height:100%}.mo.live img{opacity:0}
 .mo.soft img{animation:drift 14s ease-in-out infinite alternate}@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.09) translate(-1.2%,-1%)}}body.still .mo.soft img,body.still .spin{animation-play-state:paused}
-#pause{position:fixed;z-index:14;right:14px;bottom:14px;width:44px;padding:0;background:#12151c;border:1.5px solid #fff;border-radius:50%;display:grid;place-items:center}#pause::before{content:"";width:13px;height:15px;border:solid #fff;border-width:0 4.5px}#pause[aria-pressed=true]::before{width:0;height:0;border:solid transparent;border-width:8px 0 8px 13px;border-left-color:#fff;margin-left:3px}#pause[hidden]{display:none}
-@media(min-width:1200px){#scout{top:76px;bottom:28px;max-height:none;width:320px;box-shadow:0 18px 46px rgba(0,0,0,.18);backdrop-filter:blur(10px)}#scout::-webkit-scrollbar{width:8px}#scout::-webkit-scrollbar-thumb{background:rgba(125,150,145,.5);border-radius:99px}#nav3d{right:max(356px,calc(2vw + 338px))}#nav3d #scoutB{display:none}#key{right:auto}}#scout{background:rgba(255,255,255,.97);color:#12302e}#scout h2{color:#12302e}#scout .nm{color:#12302e;font-weight:600}#scout li small{color:#44605b}#scout li button{background:rgba(247,251,249,.9);border:1px solid rgba(18,48,46,.12);color:#12302e}#scout li button:hover{background:#fff;border-color:rgba(11,107,102,.5)}#scout .srt button{border-color:rgba(18,48,46,.18);color:#12302e}#scout .srt button[aria-pressed=true]{background:#0b6b66;border-color:#0b6b66;color:#fff}@media(prefers-color-scheme:dark){#scout{background:rgba(10,36,33,.97);color:#e8f4ee}#scout h2,#scout .nm{color:#e8f4ee}#scout li small{color:#a9c4bd}#scout li button{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#e8f4ee}#scout li button:hover{background:rgba(255,255,255,.12)}#scout .srt button{border-color:rgba(255,255,255,.22);color:#e8f4ee}}#entry{display:grid;gap:16px;align-content:start}.ecta{display:flex;flex-wrap:wrap;gap:12px}.ebtn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:13px;font-size:17px;font-weight:600;text-decoration:none;border:2px solid transparent}.ebtn.pri{background:#0b6b66;color:#fff}.ebtn.pri:hover{background:#09524e}.ebtn.sec{background:transparent;color:#0b5551;border-color:#0b6b66}.ebtn.sec:hover{background:rgba(11,107,102,.10)}.ebtn:focus-visible{outline:3px solid #f64800;outline-offset:3px}.enote{margin:0;font-size:15px;color:#44605b;max-width:52ch}.edem{font-size:15px}.edem summary{cursor:pointer;padding:9px 0;font-weight:600}.edem summary:focus-visible{outline:3px solid #f64800;outline-offset:3px}.edem p{margin:6px 0 10px;max-width:60ch}.edem code{background:rgba(11,107,102,.12);padding:2px 7px;border-radius:6px;font-weight:600}.edem ul{margin:0;padding-left:20px;display:grid;gap:5px}#steps{background:rgba(255,255,255,.95);border:1px solid rgba(18,48,46,.10);border-radius:16px;padding:12px 16px;box-shadow:0 14px 38px rgba(0,0,0,.16);backdrop-filter:blur(10px)}#steps li{color:#44605b}#steps h2{color:#12302e}#steps .more p{color:#2f4f4c;border-left-color:rgba(18,48,46,.20)}#steps li[data-on] h2{color:#0b2027}#cue{background:rgba(255,255,255,.92);color:#12302e;padding:6px 14px 9px;border-radius:99px;box-shadow:0 8px 22px rgba(0,0,0,.14)}@media(prefers-color-scheme:dark){.ebtn.sec{color:#9fe0cf;border-color:#2fa37a}.ebtn.sec:hover{background:rgba(47,163,122,.16)}.enote{color:#a9c4bd}.edem code{background:rgba(255,255,255,.14)}#steps{background:rgba(10,36,33,.95);border-color:rgba(255,255,255,.14)}#steps li{color:#a9c4bd}#steps h2,#steps li[data-on] h2{color:#e8f4ee}#steps .more p{color:#cfe3dc;border-left-color:rgba(255,255,255,.22)}#cue{background:rgba(10,36,33,.92);color:#e8f4ee}}</style>
+#pause{position:fixed;z-index:20;left:14px;bottom:14px;width:44px;padding:0;background:#12151c;border:1.5px solid #fff;border-radius:50%;display:grid;place-items:center}#pause::before{content:"";width:13px;height:15px;border:solid #fff;border-width:0 4.5px}#pause[aria-pressed=true]::before{width:0;height:0;border:solid transparent;border-width:8px 0 8px 13px;border-left-color:#fff;margin-left:3px}#pause[hidden]{display:none}
+</style>
 <button id="pause" aria-pressed="false" aria-label="Pause motion" title="Pause motion"></button>
 <script>{
 // Pictures in 3D. One hidden WebGL canvas draws whichever pictures are on screen, using a depth map for parallax.
@@ -728,6 +414,4 @@ function loop(now){if(dead)return;requestAnimationFrame(loop);const d=now-last;l
 requestAnimationFrame(loop);window.__mo=async T=>{t=T;s=m=[0,0];step(performance.now())};gc.addEventListener("webglcontextlost",()=>{dead=1;soft()})}
 const tr=document.querySelector("#track");addEventListener("scroll",()=>{const r=tr.getBoundingClientRect();btn.hidden=calm||r.top<innerHeight*.6&&r.bottom>innerHeight*.4},{passive:true});
 }</script>
-<script>{let v=0;try{v=+sessionStorage.getItem("mct-open");sessionStorage.removeItem("mct-open")}catch{}if(v)setTimeout(()=>MCT.open(v-1),400)}</script>
-<script src="guide.js"></script>
 </body></html>

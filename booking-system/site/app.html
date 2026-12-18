@@ -1,16 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Appointments | MediClinicTrack</title><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20256%20256%27%3E%3Cdefs%3E%3ClinearGradient%20id%3D%27g%27%20x1%3D%270%27%20y1%3D%270%27%20x2%3D%271%27%20y2%3D%271%27%3E%3Cstop%20offset%3D%270%27%20stop-color%3D%27%232fa37a%27%2F%3E%3Cstop%20offset%3D%271%27%20stop-color%3D%27%230b6b66%27%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%27256%27%20height%3D%27256%27%20rx%3D%2758%27%20fill%3D%27url%28%23g%29%27%2F%3E%3Cpath%20d%3D%27M108%2042h40a12%2012%200%200%201%2012%2012v54h54a12%2012%200%200%201%2012%2012v40a12%2012%200%200%201-12%2012h-54v54a12%2012%200%200%201-12%2012h-40a12%2012%200%200%201-12-12v-54H42a12%2012%200%200%201-12-12v-40a12%2012%200%200%201%2012-12h54V54a12%2012%200%200%201%2012-12z%27%20fill%3D%27%23fff%27%2F%3E%3Cpath%20d%3D%27M52%20128h26l12-22%2016%2044%2014-30%2010%2018%2012-10h26%27%20fill%3D%27none%27%20stroke%3D%27%230b6b66%27%20stroke-width%3D%2711%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%2F%3E%3C%2Fsvg%3E">
-<script>try{const v=localStorage.getItem("mct-sky");if(v)document.documentElement.style.colorScheme=v=="day"?"light":"dark"}catch{}</script>
+<title>Appointments | MediClinicTrack</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <style>
-@font-face{font-family:"Inter Tight";src:url(/vendor/inter-tight.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#fbfefc,#0c1716);--ink:light-dark(#12302e,#eaf5f1);--blue:#0b6b66;--line:light-dark(#cfd2d8,#343a45);--edge:light-dark(#6b7280,#8b93a3);--soft:light-dark(#e3f3ee,#16302d);--link:light-dark(#0b6b66,#8fdcc8)}
-*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight","Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Segoe UI",sans-serif}
 h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,40px);line-height:1.1;font-weight:800}h2{font-size:22px;font-weight:800;margin-bottom:8px}a{color:var(--link)}
 :focus-visible{outline:3px solid #f64800;outline-offset:2px}
 main:focus{outline:0}.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;color:#12151c;padding:10px;z-index:9}
 header{background:linear-gradient(100deg,#1b7f4f,#0b7a75 55%,#0b6486);color:#fff;padding:10px max(4vw,16px);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}header a{color:#fff;font-weight:800;font-size:20px;text-decoration:none;margin-right:auto;min-height:44px;display:flex;align-items:center}
-main{max-width:1080px;margin:auto;padding:28px max(4vw,16px) 140px;display:grid;gap:30px}
+main{max-width:1080px;margin:auto;padding:28px max(4vw,16px) 80px;display:grid;gap:30px}
 button{font-size:16px;font-weight:600;line-height:1.2;font-family:inherit;min-height:44px;border-radius:6px;cursor:pointer;padding:0 16px;background:var(--blue);color:#fff;border:1.5px solid var(--blue)}
 button.alt{background:transparent;color:var(--ink);border-color:var(--edge)}header button.alt{color:#fff;border-color:#fff}
 label,legend{display:block;font-weight:600;margin-bottom:5px;padding:0}input,select{width:100%;min-height:46px;font-size:16px;font-family:inherit;padding:0 12px;border:1.5px solid var(--edge);border-radius:6px;background:var(--bg);color:var(--ink)}
@@ -22,106 +21,20 @@ form,.g{display:grid;gap:16px}.f2{display:grid;grid-template-columns:repeat(auto
 #msg{padding:12px 16px;border-radius:6px;background:var(--soft);font-weight:600}#msg:empty{display:none}#msg.bad{background:#f64800;color:#160b05}
 .ap{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center}.ap small{font-size:15px;display:block}.ap .row{justify-content:flex-end}
 .st{display:inline-block;border:1.5px solid currentColor;border-radius:4px;padding:0 7px;font-size:14px;font-weight:600;margin-left:6px}
-.afilt{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));align-items:end;margin:14px 0}.aback{justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}.aback p{margin:0;font-size:14px;color:light-dark(#4e625e,#a9c4bd)}a.btn.alt{text-decoration:none;display:inline-flex;align-items:center}.apg{align-items:center;gap:14px;margin-top:12px}.apg span{font-size:14px;color:light-dark(#4e625e,#a9c4bd)}.nform{display:grid;gap:8px;margin:4px 0 14px;padding:12px 14px;border:1px solid light-dark(#dbe5e2,#27463f);border-radius:12px;background:var(--soft)}.nform small{font-size:13px;color:light-dark(#4e625e,#a9c4bd)}.fu{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0}.fu legend{font-weight:700;padding:0 6px}.qnote{display:block;margin-top:4px;padding:3px 9px;border-left:3px solid #b45f00;background:light-dark(#fff6ea,#33240f);color:light-dark(#5a3500,#f3d2a2);font-size:14px;border-radius:0}.waf{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));align-items:end}.waf .row{grid-column:1/-1}.tie select{min-height:40px;margin-right:8px;max-width:210px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.ops h2{margin-bottom:12px}
-.opg{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
-.opc{background:var(--soft);border:1px solid light-dark(#dbe5e2,#27463f);border-radius:16px;padding:16px;color:var(--ink,inherit)}
-.opc h3{margin:0 0 12px;font-size:15px}
-.opc svg{width:100%;height:auto;display:block}
-.opn{margin:10px 0 0;font-size:13px;color:light-dark(#4e625e,#a9c4bd)}
-.bq{display:grid;grid-template-columns:118px 1fr auto;align-items:center;gap:10px;margin-bottom:9px}
-.bq span{font-size:13px}
-.bq b{font-size:13px;font-variant-numeric:tabular-nums}
-.bq i{display:block;height:10px;border-radius:99px;background:light-dark(#dbe5e2,#27463f);overflow:hidden}
-.bq u{display:block;height:100%;border-radius:99px;background:#0b6b66;text-decoration:none;transition:width .4s}
-.bq u.warm{background:#b45f00}.bq u.hot{background:#b4231f}
-.rmg{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
-.rmc{background:light-dark(#fff,#0f2724);border:1px solid light-dark(#dbe5e2,#27463f);border-left:4px solid #2fa37a;border-radius:10px;padding:9px 10px}
-.rmc b{display:block;font-size:13px}
-.rmc small{font-size:11px;color:light-dark(#5d7472,#a9c4bd)}
-.rmc.use{border-left-color:#b45f00}.rmc.shut{border-left-color:#7d918c;background:light-dark(#f5f8f7,#13302c)}.rmc.shut b,.rmc.shut small{color:light-dark(#5d7472,#a9c4bd)}
 .kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:20px}.kp b{display:block;font-size:42px;line-height:1.1}
 .tw{overflow-x:auto}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 12px 9px 0;border-top:1px solid var(--line)}
-.login{max-width:430px;width:100%}
-.door{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);border-radius:14px;overflow:hidden;border:1px solid var(--line)}.door>.login{padding:34px clamp(20px,5vw,56px);max-width:none;align-content:start;min-height:560px}.door>.login>*{max-width:400px;width:100%}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);padding-bottom:12px}.tabs button{background:transparent;color:var(--ink);border-color:transparent}.tabs button[aria-pressed=true]{background:var(--soft);border-color:var(--link)}.tabs b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--blue);color:#fff;font-size:14px;margin-left:6px;padding:0 6px}
-.shell{display:grid;gap:26px}.pane{min-width:0}
-.sidenav{display:flex;gap:6px;overflow-x:auto;padding:0 0 12px;border-bottom:1px solid var(--line);scrollbar-width:thin}
-.sidenav .navlab{display:none}
-.sidenav button{flex:0 0 auto;background:transparent;color:var(--ink);border-color:transparent;border-radius:999px;font-weight:600}
-.sidenav button[aria-pressed=true],.sidenav button[aria-current=true]{background:var(--soft);border-color:var(--link)}
-.sidenav b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--blue);color:#fff;font-size:14px;margin-left:6px;padding:0 6px}
-@media(min-width:1000px){.shell{grid-template-columns:230px minmax(0,1fr);gap:34px;align-items:start}
-.sidenav{position:sticky;top:18px;flex-direction:column;overflow:visible;gap:3px;border:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:16px;padding:12px 10px;background:var(--soft)}
-.sidenav .navlab{display:block;margin:2px 0 8px 12px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:light-dark(#3b5a56,#a9c4bd)}
-.sidenav button{width:100%;justify-content:flex-start;text-align:left;border-radius:11px;min-height:46px;padding:10px 14px}
-.sidenav button:hover{background:var(--bg)}
-.sidenav button[aria-pressed=true],.sidenav button[aria-current=true]{background:var(--bg);border-color:var(--line)}}
-#who{margin-left:auto}
-.bk{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start}.bk form{gap:30px}.bk legend{font-size:20px;font-weight:800;margin-bottom:10px}
-#ds{display:block}.cal{width:100%;max-width:430px}
-.cwk{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
-.cwk b{font-size:17px}
-.cwk button{min-width:44px;min-height:44px;font-size:20px;line-height:1}
-.cdw{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px}
-.cdw i{font-style:normal;font-size:12px;text-align:center;color:light-dark(#5d7472,#a9c4bd)}
-.cgr{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.cgr>i:empty{min-height:0}
-.dy{position:relative;display:block}
-.dy input{position:absolute;opacity:0;width:0;height:0}
-.dy>span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;border:1.5px solid light-dark(#bcd6cd,#2f564e);border-radius:10px;background:light-dark(#fff,#0f2724);cursor:pointer}
-.dy>span b{font-size:15px;font-weight:600}
-.dy>span small{font-size:10px;color:light-dark(#0b6b66,#6fd3b4)}
-.dy input:checked+span{background:#0b6b66;border-color:#0b6b66;color:#fff}
-.dy input:checked+span small{color:#d8ebe4}
-.dy input:focus-visible+span{outline:3px solid #12302e;outline-offset:2px}
-.dy.off{font-style:normal}
-.dy.off>span{border-style:dashed;border-color:light-dark(#dbe5e2,#27463f);background:light-dark(#f5f8f7,#13302c);color:light-dark(#5d7472,#a9c4bd);cursor:default}
-.dy.off>span small{color:light-dark(#5d7472,#a9c4bd)}
-.chint{margin-top:10px;font-size:13px;color:light-dark(#4e625e,#a9c4bd)}
-.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,165px),1fr));gap:8px}.opts.d{grid-template-columns:repeat(auto-fill,minmax(98px,1fr))}
-.opts label{position:relative;margin:0;font-weight:400}.opts input{position:absolute;inset:0;opacity:0;height:100%;min-height:0;cursor:pointer}.opts span{display:grid;align-content:center;min-height:62px;padding:8px 14px;border:1.5px solid var(--edge);border-radius:8px;line-height:1.3}.opts span b{font-size:17px}.opts small{font-size:14px;white-space:pre-line}.opts.d span{text-align:center;padding:8px 4px}
-.opts input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}.opts input:focus-visible+span{outline:3px solid #f64800;outline-offset:2px}.opts input:disabled{cursor:not-allowed}.opts input:disabled+span{background:var(--soft);border-style:dashed}.part{font-weight:600;margin:12px 0 6px}
-main.gate{max-width:none;padding:0;gap:0}#gate{display:flex;min-height:calc(100dvh - 64px);position:relative;background:#021a1c;overflow:hidden;isolation:isolate}
-#gate .leaf{flex:1 1 0;position:relative;overflow:hidden;color:#fff;text-decoration:none;min-width:0;transition:flex-grow .9s cubic-bezier(.7,0,.15,1)}#side{flex:0 0 0;width:0;overflow:hidden;background:var(--bg);position:relative;z-index:3;transition:flex-basis .9s cubic-bezier(.7,0,.15,1)}#side>*{width:min(480px,100vw);padding:0 40px}#side>.login{max-width:none;padding-top:36px;padding-bottom:90px}#side>#msg{margin:20px 40px 0;width:auto;max-width:400px;padding:12px 16px}
-#gate[data-s=p] #side,#gate[data-s=s] #side{flex-basis:480px}#gate[data-s=p] .p,#gate[data-s=s] .s{flex-grow:3.2}
-#gate .lay{position:absolute;inset:-4%;transition:transform .5s cubic-bezier(.2,.7,.2,1)}#gate .lay>div{position:absolute;inset:0;animation:drift 16s ease-in-out infinite alternate}#gate img,#gate .lay svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}#gate .lay svg{mix-blend-mode:screen}@keyframes drift{from{transform:scale(1)}to{transform:scale(1.07) translate(-1%,-1.2%)}}
-#gate .leaf:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(2,18,22,.86),rgba(2,18,22,.2) 45%,rgba(2,18,22,.1) 62%,rgba(2,18,22,.82));transition:opacity .5s}#gate .leaf:hover:after{opacity:.8}
-#gate .leaf:focus-visible{outline:4px solid #fff;outline-offset:-8px}#gate .cap{position:absolute;z-index:2;left:36px;right:24px;top:34px;display:grid;gap:8px;justify-items:start;transition:opacity .4s}#gate .cap b{font-size:clamp(34px,4.4vw,60px);line-height:1;font-weight:800}#gate .cap span{font-size:18px;max-width:17em;line-height:1.35}#gate .cap i{font-style:normal;font-weight:600;background:#fff;color:#12302e;border-radius:6px;padding:11px 18px;margin-top:8px;transition:transform .25s}#gate .leaf:hover .cap i{transform:translateX(6px)}
-#gate[data-s=p] .p i,#gate[data-s=s] .s i{display:none}#gate[data-s=p] .s .cap,#gate[data-s=s] .p .cap{left:20px;right:12px}#gate[data-s=p] .s .cap b,#gate[data-s=s] .p .cap b{font-size:24px}#gate[data-s=p] .s .cap span,#gate[data-s=s] .p .cap span{display:none}#gate[data-s=p] .s .cap i,#gate[data-s=s] .p .cap i{padding:9px 14px;margin-top:2px}
-#gate .glow{animation:lub 1.25s ease-in-out infinite;transform-box:fill-box;transform-origin:center}@keyframes lub{0%,100%{opacity:.35;transform:scale(.9)}14%{opacity:1;transform:scale(1.12)}28%{opacity:.5;transform:scale(.97)}42%{opacity:.9;transform:scale(1.07)}62%{opacity:.35;transform:scale(.92)}}
-#gate .ring{fill:none;stroke:#7dfbe6;stroke-width:2;animation:ring 2.5s cubic-bezier(.2,.6,.3,1) infinite;transform-box:fill-box;transform-origin:center}@keyframes ring{from{transform:scale(.5);opacity:.8}to{transform:scale(2.2);opacity:0}}#gate .run{fill:none;stroke:#b6fff0;stroke-linecap:round;stroke-dasharray:60 1400;animation:run 3.75s linear infinite;filter:drop-shadow(0 0 7px #3fe0c8)}@keyframes run{from{stroke-dashoffset:60}to{stroke-dashoffset:-1250}}
-#ecg{position:absolute;z-index:2;left:0;bottom:70px;width:100%;height:120px;pointer-events:none}#gate .still{position:absolute;z-index:4;left:24px;bottom:18px;background:rgba(2,18,22,.7);border-color:#fff;color:#fff;min-height:40px;font-size:15px}
-#gate.enter #side{flex-basis:0}#gate.enter .leaf .lay{transform:scale(1.5)!important;transition-duration:.7s}#gate.enter{filter:brightness(1.25);transition:filter .6s}body.still #gate *{animation-play-state:paused!important}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:820px){#gate{flex-direction:column;min-height:calc(100dvh - 64px)}#gate .leaf{flex:1 1 270px}#gate[data-s] #side{flex:0 0 auto;width:100%}#side>*{padding:0 20px;width:100%}#side>#msg{margin:16px 20px 0}#side>.login{padding-top:26px;padding-bottom:30px}#gate[data-s=p] .p,#gate[data-s=s] .s{flex:0 0 auto;min-height:210px;order:-1}#gate[data-s=p] .s,#gate[data-s=s] .p{flex:0 0 auto;min-height:150px;order:2}#gate[data-s] .cap{position:relative;left:auto;right:auto;top:auto;padding:26px 24px 22px 20px}#gate .cap{left:20px;top:22px}#gate .cap span{font-size:16px}#ecg{height:80px;bottom:auto;top:125px}#gate:not([data-s]) #ecg{top:calc(50% - 40px)}#gate .still{left:auto;right:12px;bottom:auto;top:12px}}
-@media(prefers-reduced-motion:reduce){#gate *,#gate{animation:none!important;transition:none!important}}
-.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.who a{display:grid;place-items:center;text-align:center;min-height:50px;padding:6px 8px;border:1.5px solid var(--edge);border-radius:9px;color:var(--ink);text-decoration:none;font-weight:600;line-height:1.15;transition:transform .2s}.who a:hover{transform:translateY(-2px)}.who a[aria-current]{background:var(--blue);border-color:var(--blue);color:#fff}
-.way{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.way li{position:relative;padding-top:34px;font-size:15px;line-height:1.3}.way li:before{content:"";position:absolute;top:10px;left:0;right:-8px;height:4px;background:rgba(255,255,255,.35)}.way li:last-child:before{right:0}.way li:after{content:"";position:absolute;top:2px;left:0;width:20px;height:20px;border-radius:50%;background:#0b5b57;border:3px solid #fff}.way li.done:before,.way li.skipped:before{background:#8ff0b8}.way li.done:after,.way li.skipped:after{background:#8ff0b8}.way li.now:after{background:#fff;box-shadow:0 0 0 6px rgba(255,255,255,.35);animation:lub 1.6s ease-in-out infinite}.way b{display:block;font-size:17px}
-.sos{margin-top:14px;padding:14px;border:2px solid light-dark(#b4231f,#ff8a80);border-radius:12px;background:light-dark(#fff6f5,#3a1513);color:light-dark(#2b1210,#ffe9e6)}.sos p{margin:0 0 10px}.sos b{color:light-dark(#8f1b17,#ffd2cc)}.sos .pr2{margin:10px 0 0;font-size:14px;color:light-dark(#5a3a37,#f0cfca)}a.btn{text-decoration:none;display:inline-flex;align-items:center;font-size:16px;font-weight:600;line-height:1.2;min-height:44px;border-radius:6px;padding:0 16px;background:var(--blue);color:#fff;border:1.5px solid var(--blue)}.sos a.btn.pr{background:#b4231f;border-color:#b4231f;color:#fff;font-weight:700}.sos a.btn.pr:hover{background:#8f1b17}.sos a.btn.pr:focus-visible{outline:3px solid light-dark(#1d2b29,#fff);outline-offset:2px}.pickr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}.pickr>div{border:1.5px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px;align-content:space-between}.pickr .t{font-size:30px;font-weight:800;line-height:1}.pickr button{width:100%}.pickr h3{margin:0;font-size:18px;line-height:1.2}.save{background:var(--soft);border-radius:12px;padding:16px 18px}.rx{border-left:4px solid var(--blue);padding:4px 0 4px 14px}
-.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;align-items:end}.desk{background:var(--soft);border-radius:10px;padding:16px;margin:8px 0 14px}
-@media(max-width:820px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.way{grid-template-columns:minmax(0,1fr);gap:14px}.way li{padding:0 0 0 34px}.way li:before{top:10px;left:8px;right:auto;width:4px;height:calc(100% + 8px)}.way li:last-child:before{height:0}}
-.tok{background:linear-gradient(120deg,#1b7f4f,#0b7a75 55%,#0b6486);color:#fff;border-radius:14px;padding:24px;display:grid;gap:18px}.tok .n{font-size:clamp(52px,9vw,84px);font-weight:800;line-height:1}.tok dl{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px}.tok dt{font-size:15px}.tok dd{margin:0;font-size:26px;font-weight:800;line-height:1.2}.tok p{font-size:18px;font-weight:600}.dots{display:flex;flex-wrap:wrap;gap:6px}.dots span{padding:6px 10px;border:1.5px solid var(--edge);border-radius:6px;font-weight:600;font-size:15px}.dots .u{background:#b45f00;color:#fff;border-color:#b45f00}.dots .me{background:var(--blue);color:#fff;border-color:var(--blue)}.prac{font-size:15px;border:1.5px dashed var(--edge);border-radius:8px;padding:10px 14px}.sum{position:sticky;top:20px;background:var(--soft);border-radius:12px;padding:20px;display:grid;gap:14px}.sum dl{margin:0;display:grid;gap:10px}.sum dt{font-size:14px}.sum dd{margin:0;font-weight:700;font-size:17px}aside.sum button{width:100%;min-height:50px}
-@media(max-width:820px){.bk,.door{grid-template-columns:minmax(0,1fr)}.bk{gap:24px}.sum{position:static}}.or{display:flex;align-items:center;gap:12px;font-size:15px}.or:before,.or:after{content:"";flex:1;border-top:1px solid var(--line)}#goo{min-height:46px}#goo>button{width:100%}details{border-top:1px solid var(--line);padding:12px 0}summary{font-weight:600;cursor:pointer;min-height:32px}
+.login{max-width:430px}details{border-top:1px solid var(--line);padding:12px 0}summary{font-weight:600;cursor:pointer;min-height:32px}
 @media(max-width:600px){.ap{grid-template-columns:minmax(0,1fr)}.ap .row{justify-content:flex-start}}
-@media(prefers-reduced-motion:reduce){#ph *,#ph,.way li:after{animation:none!important}}.wm{display:inline-flex;align-items:center;gap:10px}.wm img{display:block;border-radius:8px;flex:none;width:30px;height:30px;box-shadow:0 0 0 2px rgba(255,255,255,.24),0 3px 10px rgba(0,0,0,.25)}</style></head><body><a class="skip" href="#main">Skip to content</a>
-<header><a href="/" class="wm"><img src="/img/logo.svg" alt="" width="30" height="30">MediClinicTrack</a><span id="who"></span><button class="alt" id="out" hidden>Sign out</button></header>
+</style></head><body><a class="skip" href="#main">Skip to content</a>
+<header><a href="/">MediClinicTrack</a><span id="who"></span><button class="alt" id="out" hidden>Sign out</button></header>
 <main id="main" tabindex="-1"><p id="msg" role="status" aria-live="polite"></p><div id="v" class="g" style="gap:34px"></div></main>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-let me=null,opt=null,day="",picked=null,tab=0,place=1;
-const ROLES={patient:["Patient","Book, take a token and track your visit"],reception:["Reception","Register patients and run the line"],clinician:["Clinician","Call patients, take vital signs, prescribe"],pharmacy:["Pharmacy","Prepare and hand over medicine"],manager:["Clinic manager","See totals and open clinic days"],admin:["Administrator","Manage accounts and approval rules"]};
-const lastUser=()=>{try{return localStorage.getItem("mct-user")||""}catch{return""}};
-const keepUser=u=>{try{localStorage.setItem("mct-user",u||"")}catch{}};
-const hello=()=>{const h=new Date().getHours();return h<12?"Good morning":h<18?"Good afternoon":"Good evening"};
-const door=()=>{const pathRole=location.pathname.split("/").filter(Boolean)[1];return ROLES[pathRole]?pathRole:(ROLES[location.hash.slice(1)]?location.hash.slice(1):"patient")};
-// a refused booking comes back with the next free time: offer it as one tap
-const offer=(text,sug,book)=>{const m=$("#msg");m.className="bad";m.textContent=text+" ";
- const b=document.createElement("button");b.type="button";b.className="alt";
- b.textContent=`Book ${new Date(sug.starts_at.replace(" ","T")).toLocaleString("en-GB",{weekday:"short",day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})} instead`;
- b.onclick=run(async()=>{b.disabled=true;await book(sug.slot_id)});m.append(b);m.scrollIntoView({block:"nearest"});b.focus()};
+let me=null,opt=null,day="",picked=null;
 const say=(t,bad)=>{const m=$("#msg");m.textContent=t;m.className=bad?"bad":"";if(t)m.scrollIntoView({block:"nearest"})};
 async function api(path,body){let r;try{r=await fetch("/api/"+path,body?{method:"POST",headers:{"Content-Type":"application/json","X-Requested-With":"MediClinicTrack"},body:JSON.stringify(body)}:{})}catch{throw Error("The system cannot be reached. Check the connection and try again.")}
- const j=await r.json().catch(()=>({error:"Something went wrong. Try again."}));if(r.status==401&&me){me=null;signIn();throw Error("You were signed out after 20 minutes without activity. Sign in again.")}if(!r.ok){const er=Error(j.error||"Something went wrong. Try again.");er.data=j;throw er}return j}
-const run=f=>async e=>{if(e?.type=="submit")e.preventDefault();const b=e?.submitter,t=b?.textContent;let w;if(b){b.disabled=true;b.setAttribute("aria-busy","true");w=setTimeout(()=>{if(b.isConnected)b.textContent="Please wait…"},400)}try{await f(e)}catch(x){say(x.message,1)}finally{if(b){clearTimeout(w);b.disabled=false;b.removeAttribute("aria-busy");if(b.isConnected&&b.textContent!==t)b.textContent=t}}};
+ const j=await r.json().catch(()=>({error:"Something went wrong. Try again."}));if(r.status==401&&me){me=null;signIn();throw Error("You were signed out after 20 minutes without activity. Sign in again.")}if(!r.ok)throw Error(j.error||"Something went wrong. Try again.");return j}
+const run=f=>async e=>{if(e.type=="submit")e.preventDefault();const b=e?.submitter;if(b)b.disabled=true;try{await f(e)}catch(x){say(x.message,1)}finally{if(b)b.disabled=false}};
 const data=f=>Object.fromEntries(new FormData(f)),today=()=>me.now.slice(0,10);
 const nice=s=>new Date(s.slice(0,10)+"T12:00").toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short",year:"numeric"})+(s.length>10?", "+s.slice(11):"");
 const add=(d,n)=>{const x=new Date(d+"T12:00Z");x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
@@ -130,351 +43,58 @@ const sel=(n,l,o)=>`<div><label for="${n}">${l}</label><select id="${n}" name="$
 const st=s=>`<span class="st">${s}</span>`,none=t=>`<p>${t}</p>`;
 const item=(h,s,b="")=>`<div class="ap"><div>${h}<small>${s}</small></div><div class="row">${b}</div></div>`;
 const btn=(t,a,v,c="")=>`<button class="${c}" data-a="${a}" data-v="${esc(v)}">${t}</button>`;
-const acts={};$("#v").addEventListener("submit",run(async e=>{if(e.target.id!="wf")return;
- await api("watch",{clinic_id:+$("#wc").value,service_id:+$("#ws").value});
- await views.patient();say("Done. We will tell you the day it is back.")}));
-$("#v").onclick=run(async e=>{const b=e.target.closest("[data-a]");if(b)await acts[b.dataset.a](b.dataset.v,b)});
+const acts={};$("#v").onclick=run(async e=>{const b=e.target.closest("[data-a]");if(b)await acts[b.dataset.a](b.dataset.v,b)});
 
-// The sign-in scene: a pulse runs along the real tube in the photo, and the heart line answers each key you press
-const SC={p:{t:"Your place in line, from home.",d:"Every key you press is a heartbeat.",w:540,h:960,c:[243,690,78],u:"M252 612C268 566 296 522 344 492S456 458 548 462M548 628C458 628 366 616 296 604S178 552 168 496S196 430 262 402S372 354 442 330S462 286 428 268S386 250 364 244",k:7},s:{t:"Ready when your patients are.",d:"Every key you press is a heartbeat.",w:235,h:353,c:[99,191,17],u:"M98 176C90 150 84 120 74 88S56 52 42 34M106 178C100 148 92 112 82 80S64 46 50 30",k:2.6}};
-let beats=[],ecgOn=0;const still=()=>document.body.classList.contains("still")||matchMedia("(prefers-reduced-motion:reduce)").matches;
-const leaf=(k,h,img,alt,t,d,b)=>{const q=SC[k],[x,y,r]=q.c;return`<a class="leaf ${k}" href="#${h}"><div class="lay"><div><img src="/img/${img}.webp" alt="${alt}"><svg viewBox="0 0 ${q.w} ${q.h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="rg${k}"><stop offset="0" stop-color="#7dfbe6" stop-opacity=".7"/><stop offset="1" stop-color="#3fe0c8" stop-opacity="0"/></radialGradient></defs><circle class="glow" cx="${x}" cy="${y}" r="${r*1.5}" fill="url(#rg${k})"/><circle class="ring" cx="${x}" cy="${y}" r="${r}" style="stroke-width:${q.k/3}"/><path class="run" d="${q.u}" stroke-width="${q.k}" pathLength="1250"/></svg></div></div><div class="cap"><b>${t}</b><span>${d}</span><i>${b}</i></div></a>`};
-// Both photos stay on screen. Choosing one parts them and the form opens in between.
-function gate(side){let g=$("#gate");if(!g){$("#main").classList.add("gate");$("#v").innerHTML=`<div id="gate"><h1 class="vh">Sign in to MediClinicTrack</h1>${leaf("p","patient","login-patient","A stethoscope resting on a teal surface","Patients","Take a token, book a time and watch your place in line.","Fill in a patient demo account")}<div id="side"></div>${leaf("s","reception","login-staff","A clinician in blue scrubs holding a clipboard, with a stethoscope around the neck","Clinic staff","Reception, clinicians, pharmacy and managers.","Fill in a staff demo account")}<canvas id="ecg" aria-hidden="true"></canvas><button type="button" class="alt still">Pause motion</button></div>`;g=$("#gate");$("#side").append($("#msg"));beat()}
- g.classList.remove("enter");$("#gate>h1")?.toggleAttribute("hidden",!!side);if(side)g.dataset.s=side;else{delete g.dataset.s;$("#side>.login")?.remove()}$("#side").inert=!side}
-const ungate=()=>{try{localStorage.removeItem("mct-role")}catch{}if($("#gate")){ecgOn++;$("#main").prepend($("#msg"));$("#main").classList.remove("gate")}};
-function beat(){const g=$("#gate"),cv=$("#ecg"),x=cv.getContext("2d"),id=++ecgOn,lays=g.querySelectorAll(".lay"),b=g.querySelector(".still"),calm=matchMedia("(prefers-reduced-motion:reduce)").matches;beats=[performance.now()];
- b.hidden=calm;b.textContent=document.body.classList.contains("still")?"Play motion":"Pause motion";b.onclick=()=>{b.textContent=document.body.classList.toggle("still")?"Play motion":"Pause motion"};
- g.onpointermove=e=>{if(!still())lays.forEach((l,i)=>l.style.transform=`translate(${(e.clientX/innerWidth-.5)*(i?18:-18)}px,${(e.clientY/innerHeight-.5)*-14}px)`)};
- $("#side").oninput=()=>{const n=performance.now();if(n-beats[beats.length-1]>110)beats.push(n)};
- const P=[[0,0],[.05,.12],[.1,0],[.15,-.12],[.2,1],[.25,-.38],[.3,0],[.4,.22],[.5,0]],wave=u=>{for(let i=1;i<P.length;i++)if(u<P[i][0]){const a=P[i-1],c=P[i],t=(u-a[0])/(c[0]-a[0]);return a[1]+(c[1]-a[1])*t}return 0};
- const draw=n=>{if(id!=ecgOn||!cv.isConnected)return;const w=cv.clientWidth,h=cv.clientHeight,k=Math.min(devicePixelRatio,2);if(cv.width!=Math.round(w*k)||cv.height!=Math.round(h*k)){cv.width=Math.round(w*k);cv.height=Math.round(h*k)}
-  if(calm||!document.body.classList.contains("still")){if(!calm&&n-beats[beats.length-1]>1250)beats.push(n);while(beats.length>60)beats.shift();x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,w,h);const G=x.createLinearGradient(0,0,w,0);G.addColorStop(0,"rgba(125,251,230,.15)");G.addColorStop(.8,"#7dfbe6");G.addColorStop(1,"#fff");x.strokeStyle=G;x.lineWidth=2.5;x.lineJoin="round";x.shadowColor="#3fe0c8";x.shadowBlur=10;x.beginPath();for(let i=0;i<=w;i+=2){const t=n-(w-i)*4;let y=0;for(const b of beats){const u=(t-b)/900;if(u>=0&&u<.5)y+=wave(u)}i?x.lineTo(i,h*.62-y*h*.5):x.moveTo(i,h*.62-y*h*.5)}x.stroke()}
-  if(!calm)requestAnimationFrame(draw)};if(calm){beats=[0,1250,2500,3750,5000];draw(5600)}else requestAnimationFrame(draw)}
-const dive=async()=>{if(still())return;$("#gate").classList.add("enter");await new Promise(r=>setTimeout(r,560))};
-function signIn(){try{localStorage.removeItem("mct-role")}catch{}const r=door(),pt=r=="patient";document.title="Sign in | MediClinicTrack";$("#who").textContent="";$("#out").hidden=true;
- gate(pt?"p":"s");$("#side>.login")?.remove();$("#side").insertAdjacentHTML("beforeend",`
- <div class="login g"><div><h1>Sign <span style="white-space:nowrap">in</span></h1><p style="margin-top:6px">Use your account credentials. MediClinicTrack securely identifies your role and opens the correct workspace automatically.</p></div><div id="goo"></div><p class="or" id="orline" hidden><span>or use your username</span></p><form id="f">${inp("username","Username",`autocomplete="username" required value="${esc(ROLES[location.hash.slice(1)]?r:lastUser())}"`)}${inp("password","Password",'type="password" autocomplete="current-password" required')}<div class="row"><button>Sign in</button><button type="button" class="alt" id="demo">Use the demo account</button></div></form>
- ${pt?`<details><summary>New patient? Create an account</summary><form id="r" style="margin-top:12px">${inp("full_name","Full name",'autocomplete="name" required')}${inp("date_of_birth","Date of birth",'type="date" required')}${inp("phone","Phone, for example 71 234 567",'inputmode="tel" autocomplete="tel" required')}<div><label for="u2">Choose a username</label><input id="u2" name="username" autocomplete="username" required></div><div><label for="p2">Choose a password, 10 characters or more</label><input id="p2" name="password" type="password" autocomplete="new-password" minlength="10" required></div><label class="ck"><input type="checkbox" name="consent"> I agree that the clinic may use these details to manage my appointments.</label><div class="row"><button>Create account</button></div></form></details>`:`<p>Staff accounts are made by the administrator, so staff cannot register here.</p>`}
- <p><small>All the people in this system are made up. Do not enter real patient details.</small></p></div>`);
- if(pt){google().catch(()=>{});$("#r").onsubmit=run(async e=>{me=await api("register",data(e.target));await start()})}
- $("#f").onsubmit=run(async e=>{const d=data(e.target);const m=await api("login",d);keepUser(d.username);await dive();me=m;await start();say(m.name==m.username?`${hello()}. You are signed in as ${ROLES[m.role][0].toLowerCase()}.`:`${hello()}, ${m.name}. You are signed in as ${ROLES[m.role][0].toLowerCase()}.`)});$("#demo").onclick=()=>{$("#username").value=r;$("#password").value="Clinic-demo-1";say("The demo details are filled in. Choose Sign in.")};if(location.hash=="#new"){const d=$("details");if(d){d.open=true;d.scrollIntoView({block:"center"});setTimeout(()=>$("#full_name")?.focus(),250)}}
- else if(ROLES[location.hash.slice(1)]){$("#password").value="Clinic-demo-1";say("Demo details filled in for "+ROLES[r][0].toLowerCase()+". Choose Sign in.")}
- if($("#username").value)$("#password").focus();
- const g=$("#goo");if(g)new MutationObserver(()=>{$("#orline").hidden=!g.children.length}).observe(g,{childList:true});
- if($("#goo")?.children.length)$("#orline").hidden=false}
-addEventListener("hashchange",()=>{if(me)return;say("");signIn();const h=$("#side h1")||$("#gate>h1");h.tabIndex=-1;h.focus({preventScroll:true});scrollTo(0,0)});
-// Google draws its own button once a client ID is set; until then the button says what is missing
-async function google(){const g=await api("google"),box=$("#goo");if(!box)return;const plain=t=>{box.innerHTML='<button type="button" class="alt">Continue with Google</button>';box.firstChild.onclick=()=>say(t,1)};
- if(!g.client_id)return plain("Google sign-in is not switched on yet. Add the client ID as README.md explains, or use your username and password.");
- if(location.hostname=="127.0.0.1"){location.replace(location.href.replace("127.0.0.1","localhost"));return}
- const ready=()=>{google0().initialize({client_id:g.client_id,nonce:g.nonce,callback:run(async r=>{const a=await api("google",{credential:r.credential});if(a.needs_details)return details(a.name);me=a;await start()})});box.innerHTML="";google0().renderButton(box,{theme:"outline",size:"large",text:"continue_with",width:Math.min(400,box.clientWidth)})},google0=()=>window.google.accounts.id;
- if(window.google?.accounts)return ready();const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.onload=ready;s.onerror=()=>plain("Google cannot be reached. Check the internet connection, or use your username and password.");document.head.append(s)}
-function details(name){ungate();$("#v").innerHTML=`<div class="login g"><h1>Almost done</h1><p>Google confirmed who you are. The clinic also needs these details to find your record.</p><form id="gf">${inp("full_name","Full name",`autocomplete="name" required value="${esc(name)}"`)}${inp("date_of_birth","Date of birth",'type="date" required')}${inp("phone","Phone, for example 71 234 567",'inputmode="tel" autocomplete="tel" required')}<label class="ck"><input type="checkbox" name="consent"> I agree that the clinic may use these details to manage my appointments.</label><div class="row"><button>Create account</button></div></form></div>`;say("");$("#gf").onsubmit=run(async e=>{me=await api("google/finish",data(e.target));await start()})}
-async function start(){const rolePath="/user/"+me.role;if(location.pathname!==rolePath)history.replaceState(null,"",rolePath);if(me.role=="admin")try{const b=sessionStorage.getItem("mct-back");sessionStorage.removeItem("mct-back");if(b=="/sprints"){location.href="/sprints";return}}catch{}ungate();want={};tab=0;if(me.role=="patient")try{want=JSON.parse(sessionStorage.getItem("mct-want"))||{};tab=want.line||!want.clinic?0:1;sessionStorage.removeItem("mct-want")}catch{}
- opt=await api("options");day=today();picked=null;document.title=ROLES[me.role][0]+" | MediClinicTrack";$("#who").textContent=me.name+(me.name==me.username?"":", "+ROLES[me.role][0].toLowerCase())+(me.demo?", demo clock "+me.now.slice(11):"");$("#out").hidden=false;say("");try{localStorage.setItem("mct-role",me.role)}catch{}await views[me.role]();$("#main").focus()}
-$("#out").onclick=run(async()=>{await api("logout",{x:1});clearTimeout(timer);const r=me.role;me=null;history.replaceState(null,"","#"+r);signIn();say("You are signed out.")});
+function signIn(){$("#who").textContent="";$("#out").hidden=true;$("#v").innerHTML=`<div class="login g"><h1>Sign in</h1><form id="f">${inp("username","Username",'autocomplete="username" required')}${inp("password","Password",'type="password" autocomplete="current-password" required')}<div class="row"><button>Sign in</button></div></form>
+ <details><summary>New patient? Create an account</summary><form id="r" style="margin-top:12px">${inp("full_name","Full name",'autocomplete="name" required')}${inp("date_of_birth","Date of birth",'type="date" required')}${inp("phone","Phone, for example 71 234 567",'inputmode="tel" autocomplete="tel" required')}<div><label for="u2">Choose a username</label><input id="u2" name="username" autocomplete="username" required></div><div><label for="p2">Choose a password, 10 characters or more</label><input id="p2" name="password" type="password" autocomplete="new-password" minlength="10" required></div><label class="ck"><input type="checkbox" name="consent"> I agree that the clinic may use these details to manage my appointments.</label><div class="row"><button>Create account</button></div></form></details>
+ <details><summary>Demo accounts</summary><p>Usernames: patient, patient2, reception, clinician, clinician2, manager, admin. The password for each is <b>Clinic-demo-1</b>. All the people are made up. Do not enter real patient details.</p></details></div>`;
+ $("#f").onsubmit=run(async e=>{me=await api("login",data(e.target));await start()});$("#r").onsubmit=run(async e=>{me=await api("register",data(e.target));await start()})}
+async function start(){opt=await api("options");day=today();picked=null;$("#who").textContent=me.name+(me.name==me.username?"":" ("+me.role+")")+(me.demo?", demo clock "+me.now.slice(11):"");$("#out").hidden=false;say("");await views[me.role]();$("#main").focus()}
+$("#out").onclick=run(async()=>{await api("logout",{x:1});me=null;signIn();say("You are signed out.")});
 
-// The booking form, shared by patients and reception: visit, person, day, time, with a running summary.
-const card=(n,v,b,sm,on,dis="")=>`<label><input type="radio" name="${n}" value="${v}" ${on?"checked":""} ${dis}><span><b>${esc(b)}</b>${sm?`<small>${esc(sm)}</small>`:""}</span></label>`;
-const dname=(d,o)=>new Date(d+"T12:00").toLocaleDateString("en-GB",o);let want={};
-const clinicPick=(id,l,v)=>`<div><label for="${id}">${l}</label><select id="${id}" name="clinic_id">${["government","private"].map(g=>`<optgroup label="${g=="government"?"Government":"Private"}">${opt.clinics.filter(c=>c.sector==g).map(c=>`<option value="${c.clinic_id}" ${c.clinic_id==v?"selected":""}>${esc(c.name)}, ${esc(c.area)}</option>`).join("")}</optgroup>`).join("")}</select></div>`,practice='<p class="prac">Practice data. Rooms, staff and times are made up, so do not travel to a clinic because of them.</p>';
-const bookForm=t=>`<section><h2 style="font-size:26px">${t}</h2><div class="bk"><form id="b"><fieldset><legend>1. Which clinic?</legend>${clinicPick("ck","Clinic",want.clinic||place)}</fieldset><fieldset><legend>2. What is the visit for?</legend><div class="opts">${opt.types.map((x,i)=>card("type_id",x.type_id,x.name,x.needs_approval&&me.role=="patient"?"Reception must approve":"Confirmed at once",want.type?x.type_id==want.type:!i)).join("")}</div></fieldset>
-<fieldset><legend>3. Who would you like to see?</legend><div class="opts" id="cs"></div></fieldset><fieldset><legend>4. Which day?</legend><div class="opts d" id="ds"></div></fieldset><fieldset><legend>5. What time?</legend><div id="sl"></div></fieldset></form>
-<aside class="sum" aria-label="Your booking so far"><h2 style="margin:0">${picked?esc(picked.full_name):"Your booking"}</h2><dl id="so"></dl><button form="b">Book this visit</button></aside></div></section>`;
-const people=()=>{const l=opt.clinicians.filter(c=>c.clinic_id==$("#ck").value);$("#cs").innerHTML=l.map((c,i)=>card("clinician_id",c.clinician_id,c.full_name,c.profession+(c.room?", "+c.room.toLowerCase():""),want.who?c.clinician_id==want.who:!i)).join("")};
-const chosen=n=>$(`#b [name=${n}]:checked`);
-function summary(){const t=opt.types.find(x=>x.type_id==chosen("type_id")?.value),c=opt.clinicians.find(x=>x.clinician_id==chosen("clinician_id")?.value),d=chosen("date")?.value,s=chosen("slot_id");$("#so").innerHTML=[["Clinic",opt.clinics.find(x=>x.clinic_id==$("#ck").value)?.name],["Visit",t?.name],["With",c?.full_name],["Day",d&&dname(d,{weekday:"long",day:"numeric",month:"long"})],["Time",s?s.dataset.t:"Choose a time"]].map(x=>`<div><dt>${x[0]}</dt><dd>${esc(x[1]||"None free")}</dd></div>`).join("")}
-let calM="";
-const MON=["January","February","March","April","May","June","July","August","September","October","November","December"];
-const ymAdd=(ym,d)=>{const y=+ym.slice(0,4),m=+ym.slice(5,7)-1+d;return new Date(Date.UTC(y,m,1)).toISOString().slice(0,7)};
-function calHTML(ym,M,on,lo,hi){
- const y=+ym.slice(0,4),m=+ym.slice(5,7)-1,first=new Date(Date.UTC(y,m,1)),
-  lead=(first.getUTCDay()+6)%7,                                   // weeks start on Monday
-  len=new Date(Date.UTC(y,m+1,0)).getUTCDate();
- let c="";
- for(let k=0;k<lead;k++)c+='<i></i>';
- for(let d=1;d<=len;d++){
-  const key=`${ym}-${String(d).padStart(2,"0")}`,x=M.get(key);
-  if(x&&x.free)c+=`<label class="dy"><input type="radio" name="date" value="${key}" ${key==on?"checked":""}><span><b>${d}</b><small>${x.free} free</small></span></label>`;
-  else c+=`<i class="dy off" aria-hidden="true"><span><b>${d}</b><small>${x?"Full":""}</small></span></i>`;
- }
- const pv=ymAdd(ym,-1)>=lo.slice(0,7),nx=ymAdd(ym,1)<=hi.slice(0,7);
- return `<div class="cal"><div class="cwk">
-  <button type="button" id="pm" class="alt" ${pv?"":"disabled"} aria-label="Earlier month">\u2039</button>
-  <b aria-live="polite">${MON[m]} ${y}</b>
-  <button type="button" id="nm" class="alt" ${nx?"":"disabled"} aria-label="Later month">\u203a</button></div>
-  <div class="cdw">${["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(d=>`<i>${d}</i>`).join("")}</div>
-  <div class="cgr">${c}</div>
-  <p class="chint">Days you can book are outlined. Grey days are full or the clinic is closed.</p></div>`;
-}
-async function days(all){const l=await api("days?clinician_id="+chosen("clinician_id").value),open=l.filter(x=>x.free),from=want.date&&want.date>=today()?want.date:"",keep=chosen("date")?.value||want.keep;
- const on=(open.find(x=>x.date==keep)||open.find(x=>x.date>=from)||open[0])?.date;
- if(!l.length){$("#ds").innerHTML=none("This clinician has no open days yet.");$("#sl").innerHTML="";return summary()}
- const M=new Map(l.map(x=>[x.date,x])),lo=l[0].date,hi=l[l.length-1].date;
- if(!calM||all)calM=(on||lo).slice(0,7);
- if(calM<lo.slice(0,7))calM=lo.slice(0,7);
- if(calM>hi.slice(0,7))calM=hi.slice(0,7);
- $("#ds").innerHTML=calHTML(calM,M,on,lo,hi);
- const hop=d=>run(()=>{calM=ymAdd(calM,d);$("#ds").innerHTML=calHTML(calM,M,chosen("date")?.value,lo,hi);wire2();$("#ds .cwk b").focus?.();return Promise.resolve()});
- const wire2=()=>{const p=$("#pm"),x=$("#nm");if(p)p.onclick=hop(-1);if(x)x.onclick=hop(1)};
- wire2();
- await slots()}
-function opsPanel(F){
- const H=F.hours,top=Math.max(1,...H.map(x=>x.joined)),W=620,Hh=150,PX=46,PY=14;
- const px=i=>PX+i*((W-PX-14)/Math.max(1,H.length-1)),py=v=>PY+(Hh-PY-26)*(1-v/top);
- const line=H.map((x,i)=>`${i?"L":"M"}${px(i).toFixed(1)} ${py(x.joined).toFixed(1)}`).join("");
- const area=`M${px(0).toFixed(1)} ${Hh-26}${line.slice(1)}L${px(H.length-1).toFixed(1)} ${Hh-26}Z`;
- const busiest=H.reduce((a,x)=>x.joined>a.joined?x:a,H[0]);
- const seats=F.seats,used=Math.min(F.here,seats),pc=Math.round(used/seats*100);
- const ST=[["registration","Registration"],["vitals","Vital signs"],["consult","Consultation"],["pharmacy","Pharmacy"]];
- const mx=Math.max(1,...ST.map(([k])=>F.waiting[k]||0));
- const bar=(label,v,of,cls)=>`<div class="bq"><span>${esc(label)}</span>
-   <i><u class="${cls}" style="width:${Math.round(v/of*100)}%"></u></i>
-   <b>${v}${of===seats?" / "+seats:""}</b></div>`;
- return `<section class="ops"><h2>Right now at ${esc(F.clinic)}</h2>
- <div class="opg">
-  <div class="opc"><h3>People joining the line today</h3>
-   <svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="People joining the line each hour today. Busiest hour ${busiest.hour} with ${busiest.joined}.">
-    ${[0,.5,1].map(f=>`<line x1="${PX}" y1="${(PY+(Hh-PY-26)*(1-f)).toFixed(1)}" x2="${W-14}" y2="${(PY+(Hh-PY-26)*(1-f)).toFixed(1)}" stroke="#dbe5e2" stroke-width="1"/><text x="${PX-8}" y="${(PY+(Hh-PY-26)*(1-f)+4).toFixed(1)}" text-anchor="end" font-size="10" fill="#5d7472">${Math.round(top*f)}</text>`).join("")}
-    <path d="${area}" fill="#0b6b66" opacity=".12"/>
-    <path d="${line}" fill="none" stroke="#0b6b66" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
-    ${H.map((x,i)=>`<circle cx="${px(i).toFixed(1)}" cy="${py(x.joined).toFixed(1)}" r="${x.hour==busiest.hour?4.5:2.6}" fill="${x.hour==busiest.hour?"#b45f00":"#0b6b66"}"><title>${x.hour}: ${x.joined}</title></circle>`).join("")}
-    ${H.map((x,i)=>i%2?"":`<text x="${px(i).toFixed(1)}" y="${Hh-8}" text-anchor="middle" font-size="10" fill="#5d7472">${x.hour.slice(0,2)}</text>`).join("")}
-   </svg>
-   <p class="opn">Busiest hour so far: <b>${busiest.hour}</b>, ${busiest.joined} ${busiest.joined==1?"person":"people"}. Practice data.</p></div>
-  <div class="opc"><h3>Waiting at each stage</h3>
-   ${ST.map(([k,l])=>bar(l,F.waiting[k]||0,mx,"q")).join("")}
-   <h3 style="margin-top:16px">Seats in the waiting room</h3>
-   ${bar("In the clinic now",used,seats,pc>85?"hot":pc>60?"warm":"q")}
-   <p class="opn">${pc}% of seats taken.${pc>85?" Consider turning distancing off or opening another desk.":""}</p></div>
-  <div class="opc"><h3>Rooms: ${F.rooms_open} of ${F.rooms_total} open</h3>
-   <div class="rmg">${F.rooms.map(r=>`<div class="rmc ${r.state=="open"?"ok":r.state=="in use"?"use":"shut"}"><b>${esc(r.name)}</b><small>${r.state=="in use"?"In use":r.state=="open"?"Open":"Closed"}</small></div>`).join("")}</div></div>
- </div></section>`}
-async function slots(){const d=chosen("date")?.value;if(!d){$("#sl").innerHTML="";return summary()}const l=await api(`slots?date=${d}&clinician_id=${chosen("clinician_id").value}`),part=(n,f)=>{const q=l.filter(f);return q.length?`<p class="part">${n}</p><div class="slots">${q.map(x=>`<label><input type="radio" name="slot_id" data-t="${x.time}" value="${x.slot_id}" ${x.taken||x.past?"disabled":""} aria-label="${x.time}${x.taken?", taken":x.past?", passed":""}"><span>${x.time}</span></label>`).join("")}</div>`:""};
- $("#sl").innerHTML=part("Morning",x=>x.time<"13:00")+part("Afternoon",x=>x.time>="13:00")+'<p style="margin-top:10px"><small>Crossed-out times are taken or have passed.</small></p>';if(want.slot){const r=$(`#sl [value="${want.slot}"]`);if(r&&!r.disabled)r.checked=true;want.slot=0}summary()}
-function wire(extra,after){const f=$("#b");f.onchange=run(async e=>{if(e.target.name=="clinic_id"){want={};people();await days()}else if(e.target.name=="clinician_id")await days();else if(e.target.name=="date")await slots();else summary()});f.onsubmit=run(async e=>{const d={...data(f),...extra()};if(!d.slot_id)throw Error("Choose a time.");const done=async r=>{want={};await after(d);say(`MCT-${r.appointment_id} on ${nice(r.starts_at)} is ${r.status=="Pending"?"waiting for reception to confirm":"confirmed"}.`)};
- let r;try{r=await api("appointments",d)}catch(x){await days();
-  if(x.data?.suggest){offer(x.message,x.data.suggest,async sid=>done(await api("appointments",{...d,slot_id:sid})));return}
-  throw x}
- await done(r)});people();return days()}
-const when=m=>m==null?"No clinician is in":m?"About "+(m<60?m+" min":Math.floor(m/60)+" h "+(m%60||"")+(m%60?" min":"")):"You are next",regs=l=>l.map(p=>`<b>${esc(p.full_name)}</b> ${p.state=="in"?"is in":p.state=="away"?"is away, back at "+p.back_at:"is out today"}`).join(". ")+".";
-let timer=0;const again=f=>{clearTimeout(timer);timer=setTimeout(async()=>{if(me&&!document.hidden&&f()&&!document.querySelector("#v :focus-visible"))await views[me.role]().catch(()=>{});else if(me&&f())again(f)},15000)};
-const toGo={registration:"reception",vitals:"the treatment room",consult:"the consulting room",pharmacy:"the pharmacy"};
-const track=q=>{const hm=q.place=="home",c=q.status=="called",rd=q.medicines.length&&q.medicines.every(m=>m.status=="ready"),m=q.minutes;
- const say=c?`It is your turn. Go to ${q.served_by?.room&&q.stage=="consult"?esc(q.served_by.room.toLowerCase())+". "+esc(q.served_by.full_name)+" is ready for you":toGo[q.stage]}.`:rd?"Your medicine is ready. Go to the pharmacy window.":m==null?"No one is serving this queue yet. "+(hm?"Stay at home for now.":"Please wait."):hm?(m<=20?"Leave home now. Your turn is close.":`Stay at home for now. Leave in about ${m-15} minutes.`):q.ahead?`${q.ahead} ${q.ahead==1?"person is":"people are"} ahead of you for ${q.stage_name.toLowerCase()}.`:`You are next for ${q.stage_name.toLowerCase()}.`;
- return`<section class="tok"><div><p>${esc(q.clinic)}</p><div class="n">${q.token}</div></div><p style="font-size:22px;line-height:1.3" aria-live="polite">${say}</p><ol class="way">${q.steps.map(x=>`<li class="${x.state}"><b>${x.name}</b>${x.state=="skipped"?"Not needed":x.state=="done"?"Done"+(x.at?" at "+x.at:""):x.state=="now"?c?"You are here now":(q.ahead?q.ahead+" ahead, your":"You are next, your")+" turn about "+(x.at||"later"):x.at?"About "+x.at:"Time not known"}</li>`).join("")}</ol><dl><div><dt>Being served</dt><dd>${q.serving.join(", ")||"No one yet"}</dd></div><div><dt>Wait for this step</dt><dd>${c?"None":m==null?"Not known":m?m+" min":"None"}</dd></div><div><dt>Finished by about</dt><dd>${q.leave||"Not known"}</dd></div><div><dt>Seat</dt><dd>${q.seat||"None free"}</dd></div></dl>${sosBlock(q.clinic_id)}</section>
- <div class="row">${hm&&!c?btn("I am at the clinic","here",1):""}${btn("Show me inside the clinic","inside",q.clinic_id,hm&&!c?"alt":"")}${q.status=="waiting"&&!q.medicines.length?btn("Give up my place","quit",1,"alt"):""}</div>
- ${q.medicines.length?`<section><h2>Your prescription</h2>${q.medicines.map(x=>`<div class="rx"><b>${esc(x.name)}</b>${st(x.status=="ready"?"Ready":"Being prepared")}<br>${esc(x.directions)}${x.level=="out"?`<br><b>Out of stock here.</b> ${x.elsewhere.length?"In stock at "+esc(x.elsewhere.join(", "))+". Ask the pharmacist before you go.":"Ask the pharmacist what to do."}`:""}</div>`).join("")}</section>`:""}
- <section><p>${q.doctor?`<b>${esc(q.doctor.full_name)}</b> ${q.doctor.state=="in"?"is seeing patients now"+(q.doctor.room?" in "+esc(q.doctor.room.toLowerCase()):""):"is away, back at "+q.doctor.back_at}.`:"No doctor has signed in yet today."}</p>${q.priority=="check"?"<p>You asked for urgent help. Staff will check your request.</p>":q.priority=="urgent"?"<p>Staff have marked you as urgent, so you go first at every step.</p>":""}${q.distancing?"<p>Distancing is on. Every second seat stays empty, so wait at home or outside until your turn is close.</p>":""}<p><small>This page updates itself. Times are estimates, and urgent patients go first.</small></p></section>${practice}`};
-async function lineTab(){const q=await api("line");if(q.ticket)return track(q);const f=await api("quick"+(want.need?"?need="+encodeURIComponent(want.need):"")),b=f.today[0];
- return`<section><h2 style="font-size:26px">Get seen today</h2><p>Take a token and wait at home. You are already registered, so you skip the first queue.</p><div class="f2" style="margin:14px 0;align-items:end"><div><label for="nd">What do you need help with?</label><select id="nd"><option value="">Anything</option>${f.needs.map(x=>`<option ${x==want.need?"selected":""}>${esc(x)}</option>`).join("")}</select></div><label class="ck" style="min-height:46px"><input type="checkbox" id="ur"> I may need urgent help. Staff will check.</label></div>
- <h3 style="margin:0 0 8px">Fastest clinics right now</h3><div class="pickr">${f.today.map(x=>`<div><div><h3>${esc(x.clinic)}</h3><p>${x.waiting} waiting</p></div><div><span class="t">${x.total} min</span> in all, done by ${x.leave}</div>${btn("Take a token","token",x.clinic_id)}</div>`).join("")||none("No clinic is moving right now. Book a time instead.")}</div>${sosBlock(b?b.clinic_id:1)}</section>
- ${q.repeats.length?`<section class="save"><h2>Only collecting repeat medicine?</h2><p>${q.repeats.map(r=>esc(r.name)+", "+r.repeats_left+" left").join(". ")}. Skip the doctor and go straight to the pharmacy.</p><div class="row" style="margin-top:10px"><div style="flex:1 1 260px;max-width:420px">${clinicPick("rp","Collect from",1)}</div>${btn("Send it to the pharmacy","repeat",1)}</div></section>`:""}
- <section><h2>Or book the soonest time with a doctor</h2><div class="pickr">${f.soonest.map(x=>`<div><div><h3>${esc(x.clinic)}</h3><p>${esc(x.clinician)}</p></div><div class="t" style="font-size:22px">${nice(x.starts_at)}</div>${btn("Book this time","grab",x.slot_id)}</div>`).join("")}</div></section>
- <details ${want.line?"open":""}><summary>Choose a different clinic</summary><form id="jl" style="max-width:520px;margin-top:12px">${clinicPick("jc","Clinic",want.line||1)}<div id="jn"></div><div class="row"><button>Take a token here</button></div></form></details>${practice}`}
-const peek=run(async()=>{const r=await(await fetch("/api/public/clinics/"+$("#jc").value)).json(),l=r.line;$("#jn").innerHTML=`<p><b>${l.waiting} waiting.</b> ${l.total==null?"The line is not moving, because no one is serving it yet.":`About ${l.total} minutes in all, done by ${l.leave}.`} ${r.quicker&&r.quicker.total!=null&&(l.total==null||r.quicker.total+10<l.total)?`<b>${esc(r.quicker.clinic)} would take about ${r.quicker.total} minutes.</b>`:""}</p>`});
-const HELP={registration:"Open another desk, or ask patients to register at home.",vitals:"Ask a clinician to switch to vital signs for a while.",consult:"Ask a second clinician to switch to consultations.",pharmacy:"Open another window."};
-const sumline=l=>{const w=l.stages.find(x=>x.stage==l.slowest);return`<div class="kp">${[["In the clinic\u2019s line",l.waiting],["Urgent",l.urgent],["Whole visit from now",l.total==null?"Stopped":l.total+" min"],["Seats free",l.seats_free]].map(x=>`<div><b>${x[1]}</b>${x[0]}</div>`).join("")}</div>${w?`<p class="save" style="margin-top:14px"><b>Longest wait: ${w.name.toLowerCase()}.</b> ${HELP[w.stage]}</p>`:""}`},flag=q=>(q.place=="home"?btn("Arrived","q",q.queue_id+" arrive","alt"):"")+(q.priority=="urgent"?btn("Make routine","q",q.queue_id+" routine","alt"):btn("Make urgent","q",q.queue_id+" urgent","alt"))+btn("Left","q",q.queue_id+" left","alt");
-const tabs=l=>`<div class="tabs" role="group" aria-label="Sections">${l.map(([t,n],i)=>btn(t+(n?` <b>${n}</b>`:""),"tab",i).replace("<button",`<button aria-pressed="${i==tab}"`)).join("")}</div>`;
+// the booking form is shared by patients and reception
+const bookForm=t=>`<section><h2>${t}</h2><form id="b"><div class="f2">${sel("type_id","Visit type",opt.types.map(x=>[x.type_id,x.name+(x.needs_approval&&me.role=="patient"?" (reception must approve)":"")]))}${sel("clinician_id","Clinician",opt.clinicians.map(c=>[c.clinician_id,`${c.full_name}, ${c.profession.toLowerCase()}`]))}${inp("date","Day",`type="date" min="${today()}" value="${day<today()?today():day}" required`)}</div><fieldset><legend>Time</legend><div class="slots" id="sl"></div></fieldset><div class="row"><button>Book appointment</button></div></form></section>`;
+async function slots(){const d=$("#date").value,c=$("#clinician_id").value;if(!d)return;const s=await api(`slots?date=${d}&clinician_id=${c}`),free=s.filter(x=>!x.taken&&!x.past).length;
+ $("#sl").innerHTML=s.length?s.map(x=>`<label><input type="radio" name="slot_id" value="${x.slot_id}" ${x.taken||x.past?"disabled":""} aria-label="${x.time}${x.taken?", taken":x.past?", passed":""}"><span>${x.time}</span></label>`).join(""):"<p style='grid-column:1/-1'>This clinician is not working that day. Try another day.</p>";if(s.length&&!free)$("#sl").insertAdjacentHTML("beforeend","<p style='grid-column:1/-1'>No free times left. Try another day.</p>")}
+function wire(extra,after){const f=$("#b");$("#date").onchange=$("#clinician_id").onchange=run(slots);f.onsubmit=run(async e=>{const d={...data(f),...extra()};if(!d.slot_id)throw Error("Choose a time.");let r;try{r=await api("appointments",d)}catch(x){await slots();throw x}await after();say(`MCT-${r.appointment_id} on ${nice(r.starts_at)} is ${r.status=="Pending"?"waiting for reception to confirm":"confirmed"}.`)});return slots()}
 
 const views={
-async patient(){const tok=tab==0?await lineTab():"",W=await api("watch"),d=await api("my"),up=d.appointments.filter(a=>a.upcoming),old=d.appointments.filter(a=>!a.upcoming).reverse();
- const line=a=>item(`<b>${nice(a.starts_at)}</b>${st(a.status)}`,`MCT-${a.appointment_id}, ${esc(a.type)}, ${esc(a.clinician)}, ${esc(a.clinic)}`,a.can_cancel?btn("Cancel","cancel",a.appointment_id,"alt"):["Pending","Confirmed"].includes(a.status)?"<small>To cancel, call reception</small>":"");
- const fu=d.follow_ups.length?`<section><h2>Follow-ups to book</h2>${d.follow_ups.map(f=>item(`<b>Due by ${nice(f.due_date)}</b>${f.overdue?st("Overdue"):""}`,esc(f.instruction),btn("Find a time","fu",f.due_date))).join("")}</section>`:"";
- $("#v").innerHTML=`<h1>Hello, ${esc(me.name)}</h1>${tabs([["Get seen"],["Book a time"],["My visits",up.length+d.follow_ups.length],["Messages"],["Alerts",W.watching.filter(x=>x.available&&x.notified_at).length]])}${tab==0?tok:tab==1?practice+bookForm("Book a time"):tab==2?`${fu}<section><h2>Coming up</h2>${up.map(line).join("")||none("You have no visits booked.")+btn("Book a time","tab",1)}</section>${old.length?`<details><summary>Past and cancelled (${old.length})</summary>${old.map(line).join("")}</details>`:""}`:tab==3?`<section><h2>Messages</h2>${d.messages.map(m=>item(esc(m.message),nice(m.created_at))).join("")||none("No messages yet.")}</section>`:alertsTab(W)}`;
- if(tab==4)wsFill(W);
- if(tab==0){const f=$("#jl");if(f){f.onsubmit=run(async e=>{await take(data(e.target).clinic_id)});$("#jc").onchange=peek;$("#nd").onchange=run(async e=>{want.need=e.target.value;await views.patient();$("#nd").focus()});await peek({})}again(()=>tab==0&&me?.role=="patient"&&!!$(".tok"))}
- if(tab==1)await wire(()=>({}),()=>{tab=2;return views.patient()})},
-async reception(){const d=await api(`day?date=${day}&clinic_id=${place}`),n=today(),Q=tab==3?await api("desk/line?clinic_id="+place):null,rooms=tab==4?await api("rooms?clinic_id="+place):[],amb=tab==5?await api("ambulances?clinic_id="+place):[];
+async patient(){const d=await api("my"),up=d.appointments.filter(a=>a.upcoming),old=d.appointments.filter(a=>!a.upcoming).reverse();
+ const line=a=>item(`<b>${nice(a.starts_at)}</b>${st(a.status)}`,`MCT-${a.appointment_id}, ${esc(a.type)}, ${esc(a.clinician)}`,a.can_cancel?btn("Cancel","cancel",a.appointment_id,"alt"):["Pending","Confirmed"].includes(a.status)?"<small>To cancel, call reception</small>":"");
+ $("#v").innerHTML=`<h1>Your appointments</h1><section><h2>Coming up</h2>${up.map(line).join("")||none("You have no appointments booked.")}</section>${d.follow_ups.length?`<section><h2>Follow-ups to book</h2>${d.follow_ups.map(f=>item(`<b>Due by ${nice(f.due_date)}</b>${f.overdue?st("Overdue"):""}`,esc(f.instruction),btn("Find a time","fu",f.due_date))).join("")}</section>`:""}${bookForm("Book a visit")}<section><h2>Messages</h2>${d.messages.map(m=>item(esc(m.message),nice(m.created_at))).join("")||none("No messages yet.")}</section>${old.length?`<details><summary>Past and cancelled (${old.length})</summary>${old.map(line).join("")}</details>`:""}`;
+ await wire(()=>({}),views.patient)},
+async reception(){const d=await api("day?date="+day),n=today();
  const B=(a,s,t,c)=>btn(t,"set",a.appointment_id+" "+s,c);
  const line=a=>{const past=a.starts_at<=me.now,td=a.starts_at.slice(0,10)==n;return item(`<b>${a.starts_at.slice(11)}</b> ${esc(a.patient)}${st(a.status)}`,`MCT-${a.appointment_id}, ${esc(a.type)}, ${esc(a.clinician)}. Born ${nice(a.date_of_birth)}. Phone ${esc(a.phone)}`,a.status=="Pending"?B(a,"Confirmed","Confirm")+B(a,"Cancelled","Cancel","alt"):a.status=="Confirmed"?(td?B(a,"Arrived","Check in"):"")+(past?B(a,"Missed","Mark missed","alt"):"")+B(a,"Cancelled","Cancel","alt"):"")};
- const todo=d.unresolved.length+d.follow_ups.length;
- $("#v").innerHTML=`<h1>Reception</h1>${tabs([["Day list"],["Book for a patient"],["To resolve",todo],["The line"],["Rooms"],["Ambulances"]])}${tab==1?"":`<div style="max-width:460px">${clinicPick("pl","Clinic",place)}</div>`}${tab==3?`<section>${sumline(Q.now)}<div class="row" style="margin:14px 0">${btn("Add a walk-in","walkin",1)}${btn(Q.now.distancing?"Turn distancing off":"Turn distancing on","dist",Q.now.distancing?0:1,"alt")}</div>${Q.now.stages.map(x=>`<h2 style="margin-top:22px">${x.name}: ${x.waiting} waiting${x.wait==null?", not moving":", "+x.wait+" min"}</h2>${["registration","pharmacy"].includes(x.stage)?`<div class="row">${x.points} ${x.stage=="pharmacy"?"window":"desk"}${x.points==1?"":"s"} open ${x.points<3?btn("Open one more","pts",x.stage+" "+(x.points+1),"alt"):""}${x.points>1?btn("Close one","pts",x.stage+" "+(x.points-1),"alt"):""}</div>`:""}${Q.stages[x.stage].map(q=>item(`<b>${q.token}</b> ${esc(q.patient)}${st(q.status=="called"?"Being served":q.priority=="urgent"?"Urgent":q.priority=="check"?"Asks for urgent help":"Routine")}`,`${q.place=="home"?"Waiting at home":"Here"}. ${q.seat?"Seat "+q.seat:"No seat free"}${q.note?`<span class="qnote">Note: ${esc(q.note)}</span>`:""}`,(x.stage=="registration"?q.status=="called"?btn("Registered","q",q.queue_id+" registered"):btn("Call","call",q.queue_id)+flag(q):q.status=="called"?"":flag(q))+btn(q.note?"Change note":"Add a note","qn",q.queue_id+"|"+(q.note||""),"alt"))).join("")||none("No one.")}`).join("")}</section>`:tab==4?`<section><h2>Room status</h2><p>Patients see this in the walk-through.</p>${rooms.map(r=>item(`<b>${esc(r.name)}</b>${st(r.state=="in use"?"In use":r.state=="open"?"Open":"Closed")}`,"",["open","in use","closed"].filter(x=>x!=r.state).map(x=>btn(x=="in use"?"In use":x=="open"?"Open":"Close","room",r.room_id+"|"+x,"alt")).join(""))).join("")}</section>`:tab==5?`<section><h2>Who can reach this clinic soonest</h2><p>Practice data. In a real emergency, call 997.</p>${amb.map(a=>item(`<b>${a.callsign}</b>${st(a.state=="available"?"Free":a.state=="on a call"?"On a call":"Off duty")}`,a.state=="available"?`From ${esc(a.base)}, ${a.km} km, about ${a.minutes} minutes. Traffic near this clinic: ${a.traffic}`:a.going?`Going to ${esc(a.going)}`:`Based at ${esc(a.base)}`,a.state=="available"?btn("Send here","amb",a.ambulance_id+" send"):a.state=="on a call"?btn("Mark free","amb",a.ambulance_id+" free","alt"):"")).join("")}</section>`:tab==0?`<section><div class="row" style="margin-bottom:14px">${btn("Earlier day","day",add(day,-1),"alt")}<div><label for="dd">Day</label><input id="dd" type="date" value="${day}"></div>${btn("Later day","day",add(day,1),"alt")}</div><h2>${nice(day)}</h2>${d.appointments.map(line).join("")||none("No appointments on this day.")}</section>`:tab==2?`<section><h2>Not checked in on an earlier day</h2>${d.unresolved.map(a=>item(`<b>${nice(a.starts_at)}</b> ${esc(a.patient)}`,`MCT-${a.appointment_id}. Phone ${esc(a.phone)}`,B(a,"Missed","Mark missed"))).join("")||none("Nothing to resolve.")}</section><section><h2>Overdue follow-ups to call</h2>${d.follow_ups.map(f=>item(`<b>${esc(f.patient)}</b>${st(f.contacted_at?"Contacted":"Overdue")}`,`Due ${nice(f.due_date)}, ${esc(f.clinician)}. Phone ${esc(f.phone)}${f.contacted_at?`<br>Last contacted ${nice(f.contacted_at)}`:""}`,btn(f.contacted_at?"Contacted again":"I have called them","fc",f.follow_up_id,"alt"))).join("")||none("No overdue follow-ups.")}</section>`:picked?`${bookForm("Book for "+esc(picked.full_name))}<div class="row">${btn("Choose another patient","unpick",1,"alt")}</div>`:`<section><h2>Find the patient</h2><form id="s"><div class="row"><div style="flex:1 1 240px">${inp("q","Name or phone",'required minlength="3" autocomplete="off"')}</div><button>Search</button></div></form><div id="res"></div></section><section><h2>Or add a new patient</h2><form id="np"><div class="f2">${inp("full_name","Full name",'required autocomplete="off"')}${inp("date_of_birth","Date of birth",`type="date" max="${n}" required`)}${inp("phone","Phone",'inputmode="tel" required autocomplete="off"')}</div><div id="warn"></div><div class="row"><button>Add patient</button></div></form></section>`}`;
- if(tab==3)again(()=>tab==3&&me?.role=="reception");if(tab!=1)$("#pl").onchange=run(async e=>{place=+e.target.value;await views.reception()});if(tab==0)$("#dd").onchange=run(async e=>{if(e.target.value){day=e.target.value;await views.reception()}});
- if(tab==1&&!picked){$("#s").onsubmit=run(async()=>{const r=await api("patients?q="+encodeURIComponent($("#q").value));$("#res").innerHTML=r.map(p=>item(`<b>${esc(p.full_name)}</b>`,`Born ${nice(p.date_of_birth)}. Phone ${esc(p.phone)}`,btn("Book for this patient","pick",JSON.stringify(p)))).join("")||none("No match. Check the spelling, or add a new patient.")});
- $("#np").onsubmit=run(async e=>{const b=data(e.target),r=await api("patients",{...b,confirm_shared_phone:!!b.ok});if(r.warning){$("#warn").innerHTML=`<label class="ck"><input type="checkbox" name="ok"> Yes, this is a different person who shares the phone</label>`;throw Error(r.warning)}picked={patient_id:r.patient_id,full_name:b.full_name};await views.reception();say(`${b.full_name} is registered. Now choose a time.`)})}
- if(tab==1&&picked)await wire(()=>({patient_id:picked.patient_id}),async d=>{day=d.date;place=+d.clinic_id;picked=null;tab=0;await views.reception()})},
+ $("#v").innerHTML=`<h1>Reception</h1><section><div class="row" style="margin-bottom:14px">${btn("Earlier day","day",add(day,-1),"alt")}<div><label for="dd">Day</label><input id="dd" type="date" value="${day}"></div>${btn("Later day","day",add(day,1),"alt")}</div><h2>${nice(day)}</h2>${d.appointments.map(line).join("")||none("No appointments on this day.")}</section>
+ ${d.unresolved.length?`<section><h2>Not checked in on an earlier day</h2>${d.unresolved.map(a=>item(`<b>${nice(a.starts_at)}</b> ${esc(a.patient)}`,`MCT-${a.appointment_id}. Phone ${esc(a.phone)}`,B(a,"Missed","Mark missed"))).join("")}</section>`:""}
+ ${d.follow_ups.length?`<section><h2>Overdue follow-ups to call</h2>${d.follow_ups.map(f=>item(`<b>${esc(f.patient)}</b>${st("Overdue")}`,`Due ${nice(f.due_date)}, ${esc(f.clinician)}. Phone ${esc(f.phone)}`)).join("")}</section>`:""}
+ <section><h2>Find or add a patient</h2><form id="s"><div class="row"><div style="flex:1 1 240px">${inp("q","Name or phone",'required minlength="3" autocomplete="off"')}</div><button>Search</button></div></form><div id="res"></div><details><summary>Add a new patient</summary><form id="np" style="margin-top:12px"><div class="f2">${inp("full_name","Full name",'required autocomplete="off"')}${inp("date_of_birth","Date of birth",`type="date" max="${n}" required`)}${inp("phone","Phone",'inputmode="tel" required autocomplete="off"')}</div><div id="warn"></div><div class="row"><button>Add patient</button></div></form></details></section>
+ ${picked?bookForm("Book for "+esc(picked.full_name)):""}`;
+ $("#dd").onchange=run(async e=>{if(e.target.value){day=e.target.value;await views.reception()}});
+ $("#s").onsubmit=run(async()=>{const r=await api("patients?q="+encodeURIComponent($("#q").value));$("#res").innerHTML=r.map(p=>item(`<b>${esc(p.full_name)}</b>`,`Born ${nice(p.date_of_birth)}. Phone ${esc(p.phone)}`,btn("Book for this patient","pick",JSON.stringify(p)))).join("")||none("No match. Check the spelling, or add a new patient.")});
+ $("#np").onsubmit=run(async e=>{const b=data(e.target),r=await api("patients",{...b,confirm_shared_phone:!!b.ok});if(r.warning){$("#warn").innerHTML=`<label class="ck"><input type="checkbox" name="ok"> Yes, this is a different person who shares the phone</label>`;throw Error(r.warning)}picked={patient_id:r.patient_id,full_name:b.full_name};await views.reception();say(`${b.full_name} is registered. Choose a time below.`);$("#b").scrollIntoView()});
+ if(picked)await wire(()=>({patient_id:picked.patient_id}),async()=>{day=$("#date").value;picked=null;await views.reception()})},
 async clinician(){const d=await api("clinic");
- const g=d.register,open=d.queues.vitals.concat(d.queues.consult).some(q=>q.status=="called"),vit=q=>q.vitals?`Temperature ${q.vitals.temperature} \u00b0C, blood pressure ${q.vitals.systolic}/${q.vitals.diastolic}, pulse ${q.vitals.pulse}`:"No vital signs recorded";
- const row=(q,k)=>item(`<b>${q.token}</b> ${esc(q.patient)}${st(q.status=="called"?"With you now":q.priority=="urgent"?"Urgent":q.priority=="check"?"Asks for urgent help":"Routine")}`,(k=="consult"?vit(q)+". ":"")+(q.place=="home"?"Still at home":"Here")+(q.note?`<span class="qnote">From reception: ${esc(q.note)}</span>`:""),q.status=="called"?"":btn("Call","call",q.queue_id))+(q.status!="called"?"":k=="vitals"?`<form class="desk" data-f="vitals" data-q="${q.queue_id}"><div class="mini">${[["temperature","Temperature, \u00b0C"],["systolic","Upper pressure"],["diastolic","Lower pressure"],["pulse","Pulse a minute"]].map(([n,l])=>`<div><label for="${n+q.queue_id}">${l}</label><input id="${n+q.queue_id}" name="${n}" inputmode="decimal" required></div>`).join("")}</div><div class="row"><button>Save and send to the doctor</button></div></form>`:`<form class="desk" data-f="consult" data-q="${q.queue_id}"><p><b>Prescription</b>. It reaches the pharmacy as soon as you finish. Leave all boxes clear if none is needed.</p>${d.stock.map(m=>`<div class="rxr"><label class="ck"><input type="checkbox" name="m" value="${m.medicine_id}"> ${esc(m.name)} ${m.level=="in stock"?"":st(m.level=="out"?"Out of stock here":"Low")}</label><div class="f2" hidden><div><label for="d${q.queue_id}-${m.medicine_id}">Directions</label><input id="d${q.queue_id}-${m.medicine_id}" data-d="${m.medicine_id}" maxlength="200"></div><div><label for="r${q.queue_id}-${m.medicine_id}">Repeats, 0 to 5</label><input id="r${q.queue_id}-${m.medicine_id}" data-r="${m.medicine_id}" type="number" min="0" max="5" value="0"></div></div></div>`).join("")}${q.booked?`<fieldset class="fu"><legend>Follow-up, if needed</legend><div class="mini"><div><label for="fd${q.queue_id}">Due by</label><input id="fd${q.queue_id}" name="due_date" type="date" min="${today()}"></div><div><label for="fi${q.queue_id}">What it is for</label><input id="fi${q.queue_id}" name="instruction" maxlength="200"></div></div></fieldset>`:`<p class="hint">Walk-in: to plan a follow-up, ask reception to book the next visit.</p>`}<div class="row"><button>Finish consultation</button></div></form>`);
- const qs=k=>`<section><h2>${k=="vitals"?"Vital signs":"Consultations"}: ${d.queues[k].filter(q=>q.status!="called").length} waiting</h2>${d.queues[k].map(q=>row(q,k)).join("")||none("No one is waiting.")}</section>`;
- $("#v").innerHTML=`<h1>Your clinic today</h1>${(g.duty=="vitals"?["vitals","consult"]:["consult","vitals"]).map(qs).join("")}<section class="sum" style="position:static"><h2 style="margin:0">Register: ${g.state=="in"?"you are in":g.state=="away"?"away until "+g.back_at:"you are out"}</h2><p>Patients see this before they travel. You are serving <b>${g.duty=="vitals"?"vital signs":"consultations"}</b>.</p><div class="row">${g.state=="in"?btn(g.duty=="vitals"?"Switch to consultations":"Switch to vital signs","duty",g.duty=="vitals"?"consult":"vitals"):""}${g.state!="in"?btn("Sign in","reg","in"):""}<div><label for="back">Back at</label><input id="back" type="time" value="${g.back_at||"10:00"}"></div>${btn("Step away","reg","away","alt")}${g.state!="out"?btn("Sign out for today","reg","out","alt"):""}</div></section><section><h2>${nice(today())}</h2>${d.today.map(a=>item(`<b>${a.starts_at.slice(11)}</b> ${esc(a.patient)}${st(a.status=="Confirmed"?"Not here yet":a.status)}`,`MCT-${a.appointment_id}, ${esc(a.type)}. Born ${nice(a.date_of_birth)}`,a.status=="Arrived"?btn("Finish visit","fin",a.appointment_id+" "+a.patient):"")).join("")||none("No patients booked today.")}</section><section id="fin"></section><section><h2>Open follow-ups</h2>${d.follow_ups.map(f=>item(`<b>${esc(f.patient)}</b>${f.overdue?st("Overdue"):""}`,`${esc(f.instruction)}. Due ${nice(f.due_date)}`,btn("Mark done","done",f.follow_up_id,"alt"))).join("")||none("No open follow-ups.")}</section>`;document.querySelectorAll("form[data-f]").forEach(f=>{f.onchange=e=>{if(e.target.name=="m"){const b=e.target.closest(".rxr").querySelector(".f2");b.hidden=!e.target.checked;if(e.target.checked)b.querySelector("input").focus()}};f.onsubmit=run(async()=>{const q=f.dataset.q;if(f.dataset.f=="vitals"){await api(`queue/${q}/vitals`,data(f));await views.clinician();return say("Vital signs saved. The patient is in the consultation queue.")}const m=[...f.querySelectorAll("[name=m]:checked")].map(x=>({medicine_id:+x.value,directions:f.querySelector(`[data-d="${x.value}"]`).value,repeats:f.querySelector(`[data-r="${x.value}"]`).value}));const fd=f.querySelector("[name=due_date]")?.value,fi=f.querySelector("[name=instruction]")?.value.trim();if(fd&&!fi)return say("Say what the follow-up is for.",1);await api(`queue/${q}/consult`,fd?{medicines:m,due_date:fd,instruction:fi}:{medicines:m});await views.clinician();say((m.length?"Finished. The pharmacy has the prescription.":"Finished. No medicine was needed, so the visit is over.")+(fd?" The follow-up is set and the patient has been told.":""))})});if(!open)again(()=>me?.role=="clinician"&&!$("#ff"))},
-async pharmacy(){const d=await api("pharmacy?clinic_id="+place),p=d.now.stages.find(x=>x.stage=="pharmacy");
- $("#v").innerHTML=`<h1>Pharmacy</h1><div style="max-width:460px">${clinicPick("pl","Clinic",place)}</div><section><h2>Prescriptions: ${p.waiting} waiting${p.wait?", "+p.wait+" min":""}</h2><p>Prescriptions arrive when the consultation ends, so you can start before the patient gets here.</p>${d.waiting.map(q=>item(`<b>${q.token}</b> ${esc(q.patient)}${st(q.medicines.every(m=>m.status=="ready")?"Ready":q.priority=="urgent"?"Urgent":"To prepare")}`,q.medicines.map(m=>`${esc(m.name)}: ${esc(m.directions)}${m.level=="out"?" <b>(out of stock)</b>":""}`).join("<br>"),(q.medicines.every(m=>m.status=="ready")?"":btn("Mark ready","rx",q.queue_id+" ready"))+(q.status=="called"?"":btn("Call","call",q.queue_id,"alt"))+btn("Collected","rx",q.queue_id+" collected","alt"))).join("")||none("No prescriptions are waiting.")}</section>
- <section><h2>Medicine on the shelf</h2><p>Patients and clinicians see shortages at once.</p>${d.stock.map(m=>item(`<b>${esc(m.name)}</b>${st(m.level=="out"?"Out":m.level=="low"?"Low":"In stock")}`,"",["in stock","low","out"].filter(x=>x!=m.level).map(x=>btn(x=="out"?"Out":x=="low"?"Low":"In stock","stock",m.medicine_id+"|"+x,"alt")).join(""))).join("")}</section>`;
- $("#pl").onchange=run(async e=>{place=+e.target.value;await views.pharmacy()});again(()=>me?.role=="pharmacy")},
-async manager(){if(!views.r)views.r=[add(today(),-28),add(today(),28)];const[a,b]=views.r,d=await api(`report?from=${a}&to=${b}&clinic_id=${place}`),F=await api("flow?clinic_id="+place),SV=await api(`clinics/${place}/services`),c=d.counts,s=k=>c[k]||0;
- $("#v").innerHTML=`<h1>Clinic overview</h1><form id="rg"><div class="row"><div style="flex:1 1 260px">${clinicPick("pl","Clinic",place)}</div><div>${inp("from","From",`type="date" value="${a}"`)}</div><div>${inp("to","To",`type="date" value="${b}"`)}</div><button>Update</button></div></form>
- <div class="kp">${[["Seen",s("Seen")],["Missed",s("Missed")],["Missed rate",d.missed_rate==null?"None yet":d.missed_rate+"%"],["Still to come",s("Pending")+s("Confirmed")+s("Arrived")],["Cancelled",s("Cancelled")],["Overdue follow-ups",d.overdue]].map(x=>`<div><b>${x[1]}</b>${x[0]}</div>`).join("")}</div><p>The missed rate is missed visits divided by seen and missed visits. Patient names are not shown to managers.</p>${opsPanel(F)}
- <section><h2>Where the time goes</h2>${sumline(d.line)}<div class="tw" tabindex="0" role="region" aria-label="Time at each stage" style="margin-top:14px"><table><thead><tr><th scope="col">Stage</th><th scope="col">Average time</th><th scope="col">Visits measured</th><th scope="col">Waiting now</th><th scope="col">Wait now</th></tr></thead><tbody>${d.line.stages.map(x=>{const t=d.times.find(y=>y.stage==x.stage);return`<tr><th scope="row">${x.name}</th><td>${t?t.minutes+" min":"No data yet"}</td><td>${t?t.n:0}</td><td>${x.waiting}</td><td>${x.wait==null?"Not moving":x.wait+" min"}</td></tr>`}).join("")}</tbody></table></div></section>
+ $("#v").innerHTML=`<h1>Your clinic today</h1><section><h2>${nice(today())}</h2>${d.today.map(a=>item(`<b>${a.starts_at.slice(11)}</b> ${esc(a.patient)}${st(a.status=="Confirmed"?"Not here yet":a.status)}`,`MCT-${a.appointment_id}, ${esc(a.type)}. Born ${nice(a.date_of_birth)}`,a.status=="Arrived"?btn("Finish visit","fin",a.appointment_id+" "+a.patient):"")).join("")||none("No patients booked today.")}</section><section id="fin"></section><section><h2>Open follow-ups</h2>${d.follow_ups.map(f=>item(`<b>${esc(f.patient)}</b>${f.overdue?st("Overdue"):""}`,`${esc(f.instruction)}. Due ${nice(f.due_date)}`,btn("Mark done","done",f.follow_up_id,"alt"))).join("")||none("No open follow-ups.")}</section>`},
+async manager(){if(!views.r)views.r=[add(today(),-28),add(today(),28)];const[a,b]=views.r,d=await api(`report?from=${a}&to=${b}`),c=d.counts,s=k=>c[k]||0;
+ $("#v").innerHTML=`<h1>Clinic overview</h1><form id="rg"><div class="row"><div>${inp("from","From",`type="date" value="${a}"`)}</div><div>${inp("to","To",`type="date" value="${b}"`)}</div><button>Update</button></div></form>
+ <div class="kp">${[["Seen",s("Seen")],["Missed",s("Missed")],["Missed rate",d.missed_rate==null?"None yet":d.missed_rate+"%"],["Still to come",s("Pending")+s("Confirmed")+s("Arrived")],["Cancelled",s("Cancelled")],["Overdue follow-ups",d.overdue]].map(x=>`<div><b>${x[1]}</b>${x[0]}</div>`).join("")}</div><p>The missed rate is missed visits divided by seen and missed visits. Patient names are not shown to managers.</p>
  <section><h2>By clinician</h2><div class="tw" tabindex="0" role="region" aria-label="Totals by clinician"><table><thead><tr><th scope="col">Clinician</th><th scope="col">Times open</th><th scope="col">Booked</th><th scope="col">Missed</th></tr></thead><tbody>${d.clinicians.map(x=>`<tr><th scope="row">${esc(x.full_name)}</th><td>${x.slots}</td><td>${x.booked}</td><td>${x.missed}</td></tr>`).join("")}</tbody></table></div></section>
- <section><h2>Services at this clinic</h2>
- <p>When a service stops, patients can ask to be told the day it is back. Mark it here when it is, and everyone waiting is told at once.</p>
- ${SV.services.filter(x=>!x.offered).map(x=>item(`<b>${esc(x.name)}</b>${st("Not offered")}`,
-   x.waiting?`${x.waiting} ${x.waiting==1?"patient is":"patients are"} waiting to hear`:"Nobody is waiting to hear",
-   btn("We can help again","svc",x.service_id))).join("")||none("This clinic offers every service.")}
- <p class="chint">Offered now: ${SV.services.filter(x=>x.offered).map(x=>esc(x.name)).join(", ")||"none"}.</p></section>
- <section><h2>Clinic schedule</h2><form id="sc"><div class="f2">${sel("clinician_id","Clinician",opt.clinicians.filter(c=>c.clinic_id==place).map(c=>[c.clinician_id,c.full_name]))}${inp("date","Day",`type="date" min="${today()}" value="${add(today(),1)}" required`)}${sel("action","Change",[["open","Open the day, 08:00 to 16:30"],["close","Close the free times"]])}</div><div class="row"><button>Save schedule</button></div></form></section>`;
- $("#rg").onsubmit=run(async e=>{const x=data(e.target);views.r=[x.from,x.to];place=+x.clinic_id;await views.manager()});$("#sc").onsubmit=run(async e=>{const r=await api("schedule",data(e.target));await views.manager();say(r.message)})},
-async admin(){const A=await api(auditQuery());const d=await api("admin");
- $("#v").innerHTML=`<h1>System administration</h1><p><a href="/sprints">Open the group’s sprint board</a></p><section><h2>Staff accounts</h2>${d.users.map(u=>item(`<b>${esc(u.username)}</b>${u.active?"":st("Deactivated")}${u.locked?st("Locked"):""}`,u.role,u.username==me.username?"<small>You</small>":(["reception","pharmacy","manager"].includes(u.role)?`<label class="tie"><span class="sr">Where ${esc(u.username)} works</span><select data-tie="${u.user_id}"><option value="">Whole network</option>${d.clinics.map(k=>`<option value="${k.clinic_id}" ${k.clinic_id==u.clinic_id?"selected":""}>${esc(k.name)}</option>`).join("")}</select></label>`:"")+(u.locked?btn("Unlock","user",u.user_id+" unlock"):"")+(u.active?btn("Deactivate","user",u.user_id+" deactivate","alt"):btn("Activate","user",u.user_id+" activate")))).join("")}${d.locked_patients.map(u=>item(`<b>${esc(u.username)}</b>${st("Locked")}`,"patient",btn("Unlock","user",u.user_id+" unlock"))).join("")}
- <details><summary>Add a staff account</summary><form id="ns" style="margin-top:12px"><div class="f2">${sel("role","Role",["reception","clinician","pharmacy","manager","admin"].map(x=>[x,ROLES[x][0]]))}${inp("username","Username",'required autocomplete="off"')}${inp("password","First password, 10 characters or more",'type="password" minlength="10" required autocomplete="new-password"')}${inp("full_name","Name, for clinicians",'autocomplete="off"')}${inp("profession","Profession, for clinicians",'autocomplete="off"')}${clinicPick("ac","Clinic, for clinicians",1)}</div><div class="row"><button>Add account</button></div></form></details></section>
- <section><h2>Clinic WhatsApp numbers</h2>
- <p>A patient's emergency button opens WhatsApp to this number with their location written in. They still press send themselves, and 997 comes first. Use the country code with no plus sign, for example 26771234567.</p>
- <form id="wa" class="waf">${d.clinics.map(k=>`<div><label for="wa${k.clinic_id}">${esc(k.name)}</label><input id="wa${k.clinic_id}" data-k="${k.clinic_id}" inputmode="numeric" value="${esc(k.whatsapp||"")}" placeholder="Not given"></div>`).join("")}
- <div class="row"><button>Save numbers</button></div></form></section>
+ <section><h2>Clinic schedule</h2><form id="sc"><div class="f2">${sel("clinician_id","Clinician",opt.clinicians.map(c=>[c.clinician_id,c.full_name]))}${inp("date","Day",`type="date" min="${today()}" value="${add(today(),1)}" required`)}${sel("action","Change",[["open","Open the day, 08:00 to 16:30"],["close","Close the free times"]])}</div><div class="row"><button>Save schedule</button></div></form></section>`;
+ $("#rg").onsubmit=run(async e=>{const x=data(e.target);views.r=[x.from,x.to];await views.manager()});$("#sc").onsubmit=run(async e=>{const r=await api("schedule",data(e.target));await views.manager();say(r.message)})},
+async admin(){const d=await api("admin");
+ $("#v").innerHTML=`<h1>System administration</h1><section><h2>Staff accounts</h2>${d.users.map(u=>item(`<b>${esc(u.username)}</b>${u.active?"":st("Deactivated")}${u.locked?st("Locked"):""}`,u.role,u.username==me.username?"<small>You</small>":(u.locked?btn("Unlock","user",u.user_id+" unlock"):"")+(u.active?btn("Deactivate","user",u.user_id+" deactivate","alt"):btn("Activate","user",u.user_id+" activate")))).join("")}${d.locked_patients.map(u=>item(`<b>${esc(u.username)}</b>${st("Locked")}`,"patient",btn("Unlock","user",u.user_id+" unlock"))).join("")}
+ <details><summary>Add a staff account</summary><form id="ns" style="margin-top:12px"><div class="f2">${sel("role","Role",["reception","clinician","manager","admin"].map(x=>[x,x]))}${inp("username","Username",'required autocomplete="off"')}${inp("password","First password, 10 characters or more",'type="password" minlength="10" required autocomplete="new-password"')}${inp("full_name","Name, for clinicians",'autocomplete="off"')}${inp("profession","Profession, for clinicians",'autocomplete="off"')}</div><div class="row"><button>Add account</button></div></form></details></section>
  <section><h2>Visit types that need approval</h2>${d.types.map(t=>item(`<b>${esc(t.name)}</b>`,t.needs_approval?"Reception must approve online bookings":"Confirmed at once",btn(t.needs_approval?"Stop needing approval":"Require approval","type",t.type_id,"alt"))).join("")}</section>
- ${auditSection(A)}`;
- document.querySelectorAll("[data-tie]").forEach(x=>x.onchange=run(async()=>{const r=await api(`users/${x.dataset.tie}/clinic`,{clinic_id:x.value?+x.value:null});
-   say(r.clinic_id?`${r.username} now works at one clinic only.`:`${r.username} now covers the whole network.`)}));
- if($("#wa"))$("#wa").onsubmit=run(async e=>{e.preventDefault();let n=0;
-   for(const i of document.querySelectorAll("#wa input")){const k=d.clinics.find(c=>c.clinic_id==i.dataset.k);
-    if((k.whatsapp||"")!==i.value.replace(/\D/g,"")){await api(`clinics/${i.dataset.k}/whatsapp`,{whatsapp:i.value});n++}}
-   await views.admin();say(n?`Saved ${n} number${n>1?"s":""}.`:"Nothing changed.")});
- if($("#af"))$("#af").onsubmit=run(async e=>{e.preventDefault();
-  AQ={who:$("#aw").value,from:$("#a1").value,to:$("#a2").value,text:$("#at").value.trim(),page:1};
-  await views.admin();say(auditFiltered()?"Filtered.":"Showing everything again.")});
- if($("#acsv"))$("#acsv").onclick=run(async()=>{
-  const q=new URLSearchParams(Object.fromEntries(Object.entries({who:AQ.who,from:AQ.from,to:AQ.to,text:AQ.text}).filter(([,v])=>v)));
-  let txt;
-  try{const r=await fetch("/api/audit.csv?"+q,{headers:{"X-Requested-With":"MediClinicTrack"}});
-   if(!r.ok)throw 0;txt=await r.text()}
-  catch{const all=await api(`audit?page=1&size=5000${AQ.who?`&who=${encodeURIComponent(AQ.who)}`:""}${AQ.from?`&from=${AQ.from}`:""}${AQ.to?`&to=${AQ.to}`:""}${AQ.text?`&text=${encodeURIComponent(AQ.text)}`:""}`);
-   const q2=v=>`"${String(v).replace(/"/g,'""')}"`;
-   txt="when,who,what\n"+all.entries.map(e=>[e.created_at,e.username,e.action].map(q2).join(",")).join("\n")}
-  const u=URL.createObjectURL(new Blob([txt],{type:"text/csv"})),a=document.createElement("a");
-  a.href=u;a.download="activity-record.csv";a.click();URL.revokeObjectURL(u);
-  say("Downloaded.")});
- if($("#ax"))$("#ax").onclick=run(async()=>{AQ={who:"",from:"",to:"",text:"",page:1};await views.admin();say("Filter cleared.")});
+ <section><h2>Activity record</h2><div class="tw" tabindex="0" role="region" aria-label="Activity record"><table><thead><tr><th scope="col">Time</th><th scope="col">Account</th><th scope="col">Action</th></tr></thead><tbody>${d.audit.map(x=>`<tr><td>${x.created_at}</td><td>${esc(x.username)}</td><td>${esc(x.action)}</td></tr>`).join("")}</tbody></table></div></section>`;
  $("#ns").onsubmit=run(async e=>{await api("admin/staff",data(e.target));await views.admin();say("Account added.")})}};
-function shell(){const v=$("#v");if(!v||v.querySelector("#gate")||v.querySelector(".shell")||v.querySelector(".login"))return;
- const tb=v.querySelector(".tabs");let nav;
- if(tb){nav=tb;nav.className="sidenav"}
- else{const hs=[...v.querySelectorAll(":scope > section > h2")].filter(h=>h.textContent.trim());if(hs.length<2)return;
-  nav=document.createElement("nav");nav.className="sidenav";nav.setAttribute("aria-label","Sections");
-  hs.forEach((h,i)=>{const s=h.parentElement;if(!s.id)s.id="sec"+i;
-   const b=document.createElement("button");b.type="button";b.className="jump";b.dataset.go=s.id;
-   let t=h.textContent.trim().split(":")[0].trim();if(t.length>26)t=t.slice(0,25)+"\u2026";
-   b.textContent=t;if(!i)b.setAttribute("aria-current","true");
-   b.onclick=()=>{const el=document.getElementById(b.dataset.go);el.scrollIntoView({behavior:"smooth",block:"start"});const f=el.querySelector("h2");if(f){f.tabIndex=-1;f.focus({preventScroll:true})}};
-   nav.append(b)})}
- const pane=document.createElement("div");pane.className="pane";while(v.firstChild)pane.append(v.firstChild);
- const lab=document.createElement("p");lab.className="navlab";lab.textContent="Menu";nav.prepend(lab);
- const sh=document.createElement("div");sh.className="shell";sh.append(nav,pane);v.append(sh)}
-addEventListener("scroll",()=>{const bs=[...document.querySelectorAll(".sidenav .jump")];if(!bs.length)return;let cur=bs[0];
- for(const b of bs){const el=document.getElementById(b.dataset.go);if(el&&el.getBoundingClientRect().top<=150)cur=b}
- bs.forEach(b=>b==cur?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current"))},{passive:true});
-for(const k of Object.keys(views)){const f=views[k];if(typeof f!="function")continue;
- views[k]=async function(){const r=await f.apply(this,arguments);try{shell()}catch(e){}return r}}
-function alertsTab(W){const on=W.watching.filter(x=>x.available),off=W.watching.filter(x=>!x.available);
- return`<section><h2>Tell me when a service is back</h2>
- <p>Some clinics run out of a service for a while. Ask us once, and you are told the day it is back. You are not told anything else.</p>
- <form id="wf"><div class="f2" style="align-items:end">
- ${clinicPick("wc","Which clinic","")}
- <div><label for="ws">What do you need?</label><select id="ws" required></select></div>
- </div><p id="wnote" class="chint"></p><div class="row" style="margin-top:12px"><button>Tell me when it is back</button></div></form></section>
- ${on.length?`<section><h2>Back now</h2>${on.map(x=>item(`<b>${esc(x.service)}</b> at ${esc(x.clinic)}${st("Available")}`,x.notified_at?"We told you on "+nice(x.notified_at):"Available now",btn("Stop telling me","wstop",x.watch_id,"alt"))).join("")}</section>`:""}
- ${off.length?`<section><h2>Still waiting</h2>${off.map(x=>item(`<b>${esc(x.service)}</b> at ${esc(x.clinic)}${st("Not yet")}`,"You asked on "+nice(x.created_at),btn("Stop telling me","wstop",x.watch_id,"alt"))).join("")}</section>`:""}
- ${W.watching.length?"":none("You have not asked about any service yet.")}`}
-function wsFill(W){const c=$("#wc"),t=$("#ws");if(!c||!t)return;
- const has=W.have[c.value]||[],left=W.services.filter(x=>!has.includes(x.service_id));
- t.innerHTML=left.length?`<option value="">Choose one</option>`+left.map(x=>`<option value="${x.service_id}">${esc(x.name)}</option>`).join(""):`<option value="">This clinic already does all of them</option>`;
- t.disabled=!left.length;const b=$("#wf button");if(b)b.disabled=!left.length;
- const note=$("#wnote");if(note)note.textContent=has.length?"Already available here: "+W.services.filter(x=>has.includes(x.service_id)).map(x=>x.name).join(", ")+".":"Nothing is listed at this clinic yet.";
- c.onchange=()=>wsFill(W)}
-const sosBlock=c=>`<div class="sos"><p><b>If life is in danger, do not wait. Call 997.</b></p><div class="row"><a class="btn pr" href="tel:997">Call 997</a>${btn("Send my location on WhatsApp","sos",c,"alt")}</div><p class="pr2">The link opens WhatsApp to the nearest clinic, with your location already written in. You still press send yourself. It does not call anyone.</p></div>`;
-const sosLink=async c=>{
- // the patient's own position picks the clinic: the nearest one that has given a WhatsApp number
- const send=(e,where)=>{const t=`Emergency. I need help. My location: ${where}`;
-  window.open("https://wa.me/"+e.whatsapp+"?text="+encodeURIComponent(t),"_blank","noopener");
-  say(`WhatsApp is open to ${e.clinic}, about ${e.km} km away, with your location written in. Press send.`)};
- const fallback=async()=>{const e=await api("emergency/"+c);
-  if(!e.whatsapp){say("We could not find your position, and this clinic has not given a WhatsApp number. Call 997.",1);return}
-  send({clinic:e.clinic,whatsapp:e.whatsapp,km:"?"},"I could not share my location.")};
- if(!navigator.geolocation){await fallback();return}
- say("Finding your location\u2026");
- navigator.geolocation.getCurrentPosition(async p=>{
-   const la=p.coords.latitude.toFixed(5),lo=p.coords.longitude.toFixed(5);
-   const r=await api(`emergency/nearest?lat=${la}&lon=${lo}`);
-   if(!r.whatsapp){say(`No clinic near you has given a WhatsApp number yet. Call 997. Your nearest clinic is ${r.nearest.clinic}.`,1);return}
-   send(r.whatsapp,`https://www.google.com/maps?q=${la},${lo}`)},
-  ()=>fallback(),{enableHighAccuracy:true,timeout:8000})};
-let AQ={who:"",from:"",to:"",text:"",page:1};
-const auditQuery=()=>`audit?page=${AQ.page}&size=25`
-  +(AQ.who?`&who=${encodeURIComponent(AQ.who)}`:"")
-  +(AQ.from?`&from=${AQ.from}`:"")+(AQ.to?`&to=${AQ.to}`:"")
-  +(AQ.text?`&text=${encodeURIComponent(AQ.text)}`:"");
-const auditFiltered=()=>!!(AQ.who||AQ.from||AQ.to||AQ.text);
-function auditSection(A){
- const from=(A.page-1)*A.size+1,to=Math.min(A.total,A.page*A.size);
- return`<section><h2>Activity record</h2>
- <p>Who did what, and when. It holds codes and record numbers, never a patient's name.
- Nothing here can be changed or deleted: the database refuses it, for everybody including an administrator.</p>
- <form id="af" class="afilt">
-  <div><label for="aw">Account</label><select id="aw"><option value="">Everybody</option>
-   ${A.people.map(p=>`<option ${p==AQ.who?"selected":""}>${esc(p)}</option>`).join("")}</select></div>
-  <div><label for="a1">From</label><input id="a1" type="date" value="${AQ.from}"></div>
-  <div><label for="a2">To</label><input id="a2" type="date" value="${AQ.to}"></div>
-  <div><label for="at">Containing</label><input id="at" type="search" value="${esc(AQ.text)}" placeholder="clinic 2"></div>
-  <div class="row"><button>Search</button>${auditFiltered()?`<button type="button" class="alt" id="ax">Clear</button>`:""}</div>
- </form>
- <div class="row aback"><p>${A.total?`Showing ${from} to ${to} of ${A.total}`:"Nothing matches that search."}
-  ${A.kept_since?` \u00b7 kept since ${nice(A.kept_since)}`:""}</p>
-  <button type="button" class="alt" id="acsv">Download as CSV</button></div>
- <div class="tw" tabindex="0" role="region" aria-label="Activity record">
- <table><thead><tr><th scope="col">When</th><th scope="col">Who</th><th scope="col">What</th></tr></thead>
- <tbody>${A.entries.map(x=>`<tr><td>${x.created_at}</td><td>${esc(x.username)}</td><td>${esc(x.action)}</td></tr>`).join("")
-  ||`<tr><td colspan="3">Nothing to show.</td></tr>`}</tbody></table></div>
- ${A.pages>1?`<div class="row apg">
-  <button type="button" class="alt" data-a="apage" data-v="${A.page-1}" ${A.page<=1?"disabled":""}>Earlier</button>
-  <span>Page ${A.page} of ${A.pages}</span>
-  <button type="button" class="alt" data-a="apage" data-v="${A.page+1}" ${A.page>=A.pages?"disabled":""}>Later</button></div>`:""}
- </section>`}
-const take=async c=>{await api("line",{clinic_id:c,urgent:!!$("#ur")?.checked});want={};await views.patient();say("You have a token. You can wait at home.")};
-const sure=(b,t="Yes, cancel it")=>{if(b.dataset.sure)return 0;b.dataset.sure=1;b.textContent=t;return 1};
 Object.assign(acts,{
- svc:async id=>{const r=await api(`clinics/${place}/services`,{service_id:+id});await views.manager();
-  say(r.told?`Marked. ${r.told} ${r.told==1?"patient has":"patients have"} been told.`:"Marked. Nobody was waiting to hear.")},
- qn:async(v,b)=>{const i=v.indexOf("|"),id=v.slice(0,i),old=v.slice(i+1);
-  document.querySelectorAll(".nform").forEach(f=>f.remove());
-  const host=b.closest(".ap"),f=document.createElement("form");f.className="nform";
-  f.innerHTML=`<label for="nt${id}">Note for whoever calls this token next</label>
-   <input id="nt${id}" maxlength="120" value="${esc(old)}" placeholder="Needs a Setswana interpreter">
-   <small>Practical only: an interpreter, a wheelchair, a sleeping child. Nothing clinical. Leave it empty to remove it.</small>
-   <div class="row"><button>Save note</button><button type="button" class="alt">Cancel</button></div>`;
-  host.after(f);const inp=f.querySelector("input");inp.focus();inp.select();
-  f.querySelector(".alt").onclick=()=>{f.remove();b.focus()};
-  f.onsubmit=run(async e=>{e.preventDefault();const t=inp.value.trim();
-   await api(`desk/line/${id}/note`,{note:t});await views.reception();say(t?"Note saved.":"Note removed.")})},
- fc:async id=>{await api(`follow-ups/${id}/contacted`,{});await views.reception();say("Recorded that you called them. The clinician closes it once they are seen.")},
- apage:async p=>{AQ.page=+p;await views.admin();$("#v").querySelector(".apg")?.scrollIntoView({block:"center"})},
- sos:c=>sosLink(c),
- wstop:async w=>{await api("watch/"+w+"/stop",{});await views.patient();say("We will not tell you about that one.")},
- async cancel(v,b){if(sure(b))return;await api(`appointments/${v}/status`,{status:"Cancelled"});await views.patient();say(`MCT-${v} is cancelled.`)},
- async fu(v){{const l=opt.clinicians[0];want={clinic:l.clinic_id,date:v,type:(opt.types.find(t=>/follow/i.test(t.name))||opt.types[0]).type_id}}tab=1;await views.patient()},
- async tab(v){tab=+v;say("");await views[me.role]()},
- async quit(v,b){if(sure(b,"Yes, give up my place"))return;await api("line/leave",{x:1});await views.patient();say("You have given up your place.")},
- async q(v){const[i,a]=v.split(" ");await api("desk/line/"+i,{action:a});await views.reception();say({registered:"Registered. The patient is in the vital signs queue.",arrive:"Marked as arrived.",urgent:"Moved forward as urgent.",routine:"Back to routine.",left:"The token is closed."}[a])},
- async call(v){await api(`queue/${v}/call`,{x:1});await views[me.role]();say("The patient has been called.")},
- async pts(v){const[g,n]=v.split(" ");await api("desk/points",{clinic_id:place,stage:g,points:+n});await views.reception();say("Waiting times are updated.")},
- async rx(v){const[i,a]=v.split(" ");await api(`queue/${i}/${a}`,{x:1});await views.pharmacy();say(a=="ready"?"Ready. The patient has been told.":"Collected. The visit is finished.")},
- async duty(v){await api("my-register",{state:"in",duty:v});await views.clinician();say("Waiting times are updated.")},
- async token(v){await take(+v)},async here(){await api("line/here",{x:1});await views.patient();say("The clinic knows you are here.")},
- async repeat(){await api("line",{clinic_id:+$("#rp").value,repeat:true});await views.patient();say("The pharmacy has your repeat prescription.")},
- async grab(v){const go=async sid=>{const r=await api("appointments",{type_id:1,slot_id:sid});tab=2;await views.patient();say(`MCT-${r.appointment_id} on ${nice(r.starts_at)} is confirmed.`)};
-  try{await go(+v)}catch(x){if(x.data?.suggest){await views.patient();offer(x.message,x.data.suggest,go);return}throw x}},
- async inside(v){try{sessionStorage.setItem("mct-open",v)}catch{}location.href="/"},
- async walkin(){await api("desk/walk-in",{clinic_id:place});await views.reception();say("A token was given to the walk-in patient.")},
- async dist(v){await api("desk/distancing",{clinic_id:place,on:v=="1"});await views.reception();say("Distancing is "+(v=="1"?"on.":"off."))},
- async stock(v){const[i,x]=v.split("|");await api("pharmacy/stock/"+i,{clinic_id:place,level:x});await views.pharmacy();say("Medicine level updated.")},
- async reg(v){await api("my-register",{state:v,back_at:$("#back")?.value});await views.clinician();say({in:"You are signed in.",away:"Patients can see when you will be back.",out:"You are signed out for the day."}[v])},
- async room(v){const[i,x]=v.split("|");await api("rooms/"+i,{state:x});await views.reception();say("Room status updated.")},
- async amb(v){const[i,x]=v.split(" ");await api("ambulances/"+i,{action:x,clinic_id:place});await views.reception();say(x=="send"?"The ambulance is on its way.":"The ambulance is free again.")},
- async unpick(){picked=null;await views.reception()},
+ async cancel(v){if(!confirm(`Cancel appointment MCT-${v}? Someone else will be able to book this time.`))return;await api(`appointments/${v}/status`,{status:"Cancelled"});await views.patient();say(`MCT-${v} is cancelled.`)},
+ async fu(v){$("#type_id").value=(opt.types.find(t=>/follow/i.test(t.name))||opt.types[0]).type_id;$("#date").value=v<today()?today():v;await slots();$("#b").scrollIntoView();$("#type_id").focus()},
  async day(v){day=v;await views.reception()},
- async set(v,b){const[i,s]=v.split(" ");if(s=="Cancelled"&&sure(b))return;me.now=(await api("me")).now;await api(`appointments/${i}/status`,{status:s});await views.reception();say(`MCT-${i} is now ${s.toLowerCase()}.`)},
- async pick(v){picked=JSON.parse(v);await views.reception()},
+ async set(v){const[i,s]=v.split(" ");if(s=="Cancelled"&&!confirm(`Cancel appointment MCT-${i}?`))return;me.now=(await api("me")).now;await api(`appointments/${i}/status`,{status:s});await views.reception();say(`MCT-${i} is now ${s.toLowerCase()}.`)},
+ async pick(v){picked=JSON.parse(v);await views.reception();$("#b").scrollIntoView();$("#type_id").focus()},
  async fin(v){const i=v.split(" ")[0],n=v.slice(i.length+1);$("#fin").innerHTML=`<h2>Finish visit for ${esc(n)}</h2><form id="ff"><label class="ck"><input type="checkbox" id="need" checked> This patient needs a follow-up</label><div class="f2" id="fx">${inp("due_date","Follow-up due by",`type="date" min="${add(today(),1)}" value="${add(today(),7)}"`)}${inp("instruction","What it is for",'maxlength="200" autocomplete="off"')}</div><div class="row"><button>Save and finish</button></div></form>`;$("#need").onchange=e=>$("#fx").hidden=!e.target.checked;$("#fx").style.display="";
   $("#ff").onsubmit=run(async e=>{const need=$("#need").checked;await api(`appointments/${i}/finish`,need?data(e.target):{none:1});await views.clinician();say(need?`Follow-up saved for ${n}.`:`Visit finished for ${n}.`)});$("#fin").scrollIntoView({block:"center"});$("#need").focus()},
  async done(v){await api(`follow-ups/${v}/done`,{x:1});await views.clinician();say("Follow-up marked as done.")},
@@ -482,4 +102,4 @@ Object.assign(acts,{
  async type(v){await api("admin/types/"+v,{x:1});await views.admin();say("Approval rule updated.")}});
 (async()=>{try{me=await api("me");await start()}catch{me=null;signIn()}})();
 </script>
-<style>[hidden]{display:none!important}</style><script src="/guide.js"></script></body></html>
+<style>[hidden]{display:none!important}</style></body></html>
