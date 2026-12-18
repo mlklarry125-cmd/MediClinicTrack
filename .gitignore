@@ -1,8 +1,8 @@
+!.env.example
+*.log
+.DS_Store
 .env
 .env.*
-!.env.example
-node_modules/
-dist/
 build/
-.DS_Store
-*.log
+dist/
+node_modules/
