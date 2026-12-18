@@ -1,0 +1,95 @@
+Copied from the Render page by the group. Times are in UTC, so 15:02 is 17:02 in Botswana.
+
+2026-12-18T15:02:14.476714293Z ==> Downloading cache...
+2026-12-18T15:02:14.482101829Z ==> Cloning from https://github.com/mlklarry125-cmd/MediClinicTrack
+2026-12-18T15:02:14.75393109Z ==> Downloaded and extracted 8.5 MiB cache in 0s.
+2026-12-18T15:02:15.772275025Z ==> Checking out commit d5ac648eccf38b492dc23dc881eb676dd07d73c2 in branch main
+2026-12-18T15:02:16.893495086Z ==> Using Python version 3.14.10 (default)
+2026-12-18T15:02:16.893504484Z ==> Docs on specifying a Python version: https://render.com/docs/python-version
+2026-12-18T15:02:16.893826509Z ==> Installing Python version 3.14.10...
+2026-12-18T15:02:23.959071285Z ==> Using Poetry version 2.1.3 (default)
+2026-12-18T15:02:23.998601755Z ==> Docs on specifying a Poetry version: https://render.com/docs/poetry-version
+2026-12-18T15:02:24.033556687Z ==> Running build command 'pip install -r requirements.txt'...
+2026-12-18T15:02:24.468781235Z Collecting flask (from -r requirements.txt (line 1))
+2026-12-18T15:02:24.470282586Z   Using cached flask-3.1.3-py3-none-any.whl.metadata (3.2 kB)
+2026-12-18T15:02:24.498771712Z Collecting google-auth (from -r requirements.txt (line 2))
+2026-12-18T15:02:24.500249234Z   Using cached google_auth-2.63.7-py3-none-any.whl.metadata (6.3 kB)
+2026-12-18T15:02:24.533637711Z Collecting requests (from -r requirements.txt (line 3))
+2026-12-18T15:02:24.535255404Z   Using cached requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+2026-12-18T15:02:24.560181062Z Collecting gunicorn (from -r requirements.txt (line 4))
+2026-12-18T15:02:24.561706139Z   Using cached gunicorn-27.0.1-py3-none-any.whl.metadata (5.6 kB)
+2026-12-18T15:02:24.574060525Z Collecting blinker>=1.9.0 (from flask->-r requirements.txt (line 1))
+2026-12-18T15:02:24.57628311Z   Using cached blinker-1.9.0-py3-none-any.whl.metadata (1.6 kB)
+2026-12-18T15:02:24.593286192Z Collecting click>=8.1.3 (from flask->-r requirements.txt (line 1))
+2026-12-18T15:02:24.595246052Z   Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+2026-12-18T15:02:24.617840286Z Collecting itsdangerous>=2.2.0 (from flask->-r requirements.txt (line 1))
+2026-12-18T15:02:24.619459964Z   Using cached itsdangerous-2.2.0-py3-none-any.whl.metadata (1.9 kB)
+2026-12-18T15:02:24.63623222Z Collecting jinja2>=3.1.2 (from flask->-r requirements.txt (line 1))
+2026-12-18T15:02:24.637767765Z   Using cached jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-12-18T15:02:24.683187471Z Collecting markupsafe>=2.1.1 (from flask->-r requirements.txt (line 1))
+2026-12-18T15:02:24.684746739Z   Using cached markupsafe-3.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-12-18T15:02:24.720476272Z Collecting werkzeug>=3.1.0 (from flask->-r requirements.txt (line 1))
+2026-12-18T15:02:24.722154893Z   Using cached werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+2026-12-18T15:02:24.740207787Z Collecting pyasn1-modules>=0.2.1 (from google-auth->-r requirements.txt (line 2))
+2026-12-18T15:02:24.741577366Z   Using cached pyasn1_modules-0.4.2-py3-none-any.whl.metadata (3.5 kB)
+2026-12-18T15:02:24.881941447Z Collecting cryptography>=41.0.5 (from google-auth->-r requirements.txt (line 2))
+2026-12-18T15:02:24.883453473Z   Using cached cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl.metadata (4.5 kB)
+2026-12-18T15:02:24.999606552Z Collecting charset_normalizer<4,>=2 (from requests->-r requirements.txt (line 3))
+2026-12-18T15:02:25.001111436Z   Using cached charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+2026-12-18T15:02:25.020769282Z Collecting idna<4,>=2.5 (from requests->-r requirements.txt (line 3))
+2026-12-18T15:02:25.022871196Z   Using cached idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+2026-12-18T15:02:25.041631056Z Collecting urllib3<3,>=1.26 (from requests->-r requirements.txt (line 3))
+2026-12-18T15:02:25.04294489Z   Using cached urllib3-2.8.1-py3-none-any.whl.metadata (6.9 kB)
+2026-12-18T15:02:25.057501276Z Collecting certifi>=2023.5.7 (from requests->-r requirements.txt (line 3))
+2026-12-18T15:02:25.05878005Z   Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+2026-12-18T15:02:25.145341076Z Collecting cffi>=2.0.0 (from cryptography>=41.0.5->google-auth->-r requirements.txt (line 2))
+2026-12-18T15:02:25.146845066Z   Using cached cffi-2.1.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.5 kB)
+2026-12-18T15:02:25.156994384Z Collecting pycparser (from cffi>=2.0.0->cryptography>=41.0.5->google-auth->-r requirements.txt (line 2))
+2026-12-18T15:02:25.158267948Z   Using cached pycparser-3.12-py3-none-any.whl.metadata (9.7 kB)
+2026-12-18T15:02:25.175255341Z Collecting pyasn1<0.7.0,>=0.6.1 (from pyasn1-modules>=0.2.1->google-auth->-r requirements.txt (line 2))
+2026-12-18T15:02:25.176576423Z   Using cached pyasn1-0.6.5-py3-none-any.whl.metadata (8.4 kB)
+2026-12-18T15:02:25.180485106Z Using cached flask-3.1.3-py3-none-any.whl (103 kB)
+2026-12-18T15:02:25.181932024Z Using cached google_auth-2.63.7-py3-none-any.whl (283 kB)
+2026-12-18T15:02:25.18383481Z Using cached requests-2.34.2-py3-none-any.whl (73 kB)
+2026-12-18T15:02:25.185431523Z Using cached charset_normalizer-3.5.3-cp314-cp314-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (257 kB)
+2026-12-18T15:02:25.186970717Z Using cached idna-3.22-py3-none-any.whl (70 kB)
+2026-12-18T15:02:25.188474194Z Using cached urllib3-2.8.1-py3-none-any.whl (137 kB)
+2026-12-18T15:02:25.189990844Z Using cached gunicorn-27.0.1-py3-none-any.whl (263 kB)
+2026-12-18T15:02:25.191756404Z Using cached blinker-1.9.0-py3-none-any.whl (8.5 kB)
+2026-12-18T15:02:25.193200585Z Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+2026-12-18T15:02:25.194617947Z Using cached click-8.5.1-py3-none-any.whl (126 kB)
+2026-12-18T15:02:25.196010453Z Using cached cryptography-51.0.1-cp311-abi3-manylinux_2_34_x86_64.whl (4.9 MB)
+2026-12-18T15:02:25.200636922Z Using cached cffi-2.1.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (221 kB)
+2026-12-18T15:02:25.202210356Z Using cached itsdangerous-2.2.0-py3-none-any.whl (16 kB)
+2026-12-18T15:02:25.203554137Z Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-12-18T15:02:25.205085642Z Using cached markupsafe-3.0.4-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (23 kB)
+2026-12-18T15:02:25.207054139Z Using cached pyasn1_modules-0.4.2-py3-none-any.whl (181 kB)
+2026-12-18T15:02:25.20938549Z Using cached pyasn1-0.6.5-py3-none-any.whl (84 kB)
+2026-12-18T15:02:25.21143955Z Using cached werkzeug-3.1.9-py3-none-any.whl (228 kB)
+2026-12-18T15:02:25.213823753Z Using cached pycparser-3.12-py3-none-any.whl (62 kB)
+2026-12-18T15:02:25.285476664Z Installing collected packages: urllib3, pycparser, pyasn1, markupsafe, itsdangerous, idna, gunicorn, click, charset_normalizer, certifi, blinker, werkzeug, requests, pyasn1-modules, jinja2, cffi, flask, cryptography, google-auth
+2026-12-18T15:02:26.662665768Z 
+2026-12-18T15:02:26.664319968Z Successfully installed blinker-1.9.0 certifi-2026.11.20 cffi-2.1.1 charset_normalizer-3.5.3 click-8.5.1 cryptography-51.0.1 flask-3.1.3 google-auth-2.63.7 gunicorn-27.0.1 idna-3.22 itsdangerous-2.2.0 jinja2-3.1.6 markupsafe-3.0.4 pyasn1-0.6.5 pyasn1-modules-0.4.2 pycparser-3.12 requests-2.34.2 urllib3-2.8.1 werkzeug-3.1.9
+2026-12-18T15:02:26.665111104Z 
+2026-12-18T15:02:26.665122348Z [notice] A new release of pip is available: 26.2.2 -> 26.3.1
+2026-12-18T15:02:26.665124275Z [notice] To update, run: pip install --upgrade pip
+2026-12-18T15:02:27.865271343Z ==> Uploading build...
+2026-12-18T15:02:35.013356454Z ==> Compressed and uploaded 34 MiB build in 7s.
+2026-12-18T15:02:35.021732831Z ==> Build successful 🎉
+2026-12-18T15:02:37.355454418Z ==> Deploying...
+2026-12-18T15:02:37.544843171Z ==> Setting WEB_CONCURRENCY=1 by default, based on available CPUs in the instance
+2026-12-18T15:02:41.720849174Z ==> Running 'gunicorn --workers 1 --threads 8 --timeout 120 app:app'
+2026-12-18T15:02:51.155630449Z [2026-12-18 15:02:51 +0000] [51] [INFO] Starting gunicorn 27.0.1
+2026-12-18T15:02:51.155965423Z [2026-12-18 15:02:51 +0000] [51] [INFO] Listening at: http://0.0.0.0:10000 (51)
+2026-12-18T15:02:51.155986204Z [2026-12-18 15:02:51 +0000] [51] [INFO] Using worker: gthread
+2026-12-18T15:02:51.224356672Z [2026-12-18 15:02:51 +0000] [70] [INFO] Booting worker with pid: 70
+2026-12-18T15:02:51.52264209Z 127.0.0.1 - - [18/Dec/2026:15:02:51 +0000] "HEAD / HTTP/1.1" 403 0 "-" "Go-http-client/1.1"
+2026-12-18T15:02:52.136063677Z [2026-12-18 15:02:52 +0000] [51] [INFO] Control socket listening at /opt/render/.gunicorn/gunicorn.ctl
+2026-12-18T15:02:53.150080322Z ==> Your service is live 🎉
+2026-12-18T15:02:53.226913127Z 10.30.34.27 - - [18/Dec/2026:15:02:53 +0000] "GET / HTTP/1.1" 200 48434 "-" "Go-http-client/2.0"
+2026-12-18T15:02:53.357442966Z ==> 
+2026-12-18T15:02:53.361116483Z ==> ///////////////////////////////////////////////////////////
+2026-12-18T15:02:53.363814616Z ==> 
+2026-12-18T15:02:53.367592581Z ==> Available at your primary URL https://mediclinictrack.onrender.com
+2026-12-18T15:02:53.377288035Z ==> 
+2026-12-18T15:02:53.381920707Z ==> ///////////////////////////////////////////////////////////

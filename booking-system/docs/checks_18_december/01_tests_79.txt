@@ -55,7 +55,7 @@ Locking the last administrator would leave nobody able to unlock anyone. ... ok
 test_T51_a_patient_may_follow_only_so_many_services (__main__.Tests.test_T51_a_patient_may_follow_only_so_many_services)
 Following a service is cheap to ask for, so it is capped. ... ok
 test_T52_the_activity_record_can_be_searched_and_paged (__main__.Tests.test_T52_the_activity_record_can_be_searched_and_paged)
-Forty rows and no filter is not an audit trail. An administrator must be able ... /usr/local/lib/python3.13/site-packages/flask/app.py:1354: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fc98bf79d50>
+Forty rows and no filter is not an audit trail. An administrator must be able ... /usr/local/lib/python3.13/site-packages/flask/app.py:1354: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4dcc2918a0>
   if name in self.teardown_request_funcs:
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
@@ -89,10 +89,10 @@ FR12. Before 18 December a manager could open Christmas Day and a patient could 
 test_T67_a_copied_cookie_stops_working_after_sign_out (__main__.Tests.test_T67_a_copied_cookie_stops_working_after_sign_out)
 Before 18 December a cookie copied before sign-out still opened the clinician's list. ... ok
 test_T68_sign_in_never_shows_which_names_exist (__main__.Tests.test_T68_sign_in_never_shows_which_names_exist)
-Before 18 December only a real name was ever locked, and a made-up name was refused 100 times faster. ... /home/claude/gh/fix/booking-system/app.py:1413: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fc98bf79f30>
+Before 18 December only a real name was ever locked, and a made-up name was refused 100 times faster. ... /home/claude/m3d/chk/app/app.py:1413: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4dcc291a80>
   con.execute("INSERT INTO visit_step(queue_id,stage,entered_at,finished_at) VALUES(?,?,?,?)", (q, st, stamp(now() - timedelta(minutes=8 * (STAGES.index(stage) - STAGES.index(st)))), stamp(now() - timedelta(minutes=8 * (STAGES.index(stage) - STAGES.index(st) - 1))) if st != stage else None))
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
-/home/claude/gh/fix/booking-system/app.py:1413: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7fc98b4105e0>
+/home/claude/m3d/chk/app/app.py:1413: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f4dcb6cc130>
   con.execute("INSERT INTO visit_step(queue_id,stage,entered_at,finished_at) VALUES(?,?,?,?)", (q, st, stamp(now() - timedelta(minutes=8 * (STAGES.index(stage) - STAGES.index(st)))), stamp(now() - timedelta(minutes=8 * (STAGES.index(stage) - STAGES.index(st) - 1))) if st != stage else None))
 ResourceWarning: Enable tracemalloc to get the object allocation traceback
 ok
@@ -118,6 +118,6 @@ test_T78_a_password_code_cannot_be_guessed_or_kept (__main__.Tests.test_T78_a_pa
 test_T79_each_role_gives_codes_only_to_its_own_people (__main__.Tests.test_T79_each_role_gives_codes_only_to_its_own_people) ... ok
 
 ----------------------------------------------------------------------
-Ran 79 tests in 42.413s
+Ran 79 tests in 39.908s
 
 OK

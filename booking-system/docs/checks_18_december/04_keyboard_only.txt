@@ -1,6 +1,6 @@
 Run by Claude, 18 December 2026, on the version in this folder.
 Keyboard-only run: no mouse used
-Fri 18 Dec 2026 15:50:53
+Fri 18 Dec 2026 17:31:35
 Address: http://127.0.0.1:5000/app
 Reached the username box with 5 Tab presses
 Signed in with Enter: Hello, Sample Patient One
@@ -10,7 +10,7 @@ Moved to the next free day with the Right arrow: 2026-12-21 (21 15 free)
 Reached the free times (radio group) with 1 Tab presses
 Chose the time 08:00 with Space
 Reached the Book this visit button with 1 Tab presses
-MCT-109 on Mon, 21 Dec 2026, 08:00 is confirmed.
+MCT-108 on Mon, 21 Dec 2026, 08:00 is confirmed.
 Reached the Get a token tab with 1 Tab presses
 Reached a Take a token button with 11 Tab presses
 You have a token. You can wait at home.

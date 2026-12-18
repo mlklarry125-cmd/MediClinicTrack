@@ -18,7 +18,7 @@ MediClinicTrack security check. Made-up data, temporary copy.
    PASS  Another website sends a request: 403, Request refused.
    PASS  A database command typed as a username: 401, The username or password is wrong.
    PASS  The right password after five wrong ones: 403, This account is locked. Ask the administrator to unlock it.
-   PASS  A password read from the database file: scrypt:32768:8:1$z... not the password
+   PASS  A password read from the database file: scrypt:32768:8:1$W... not the password
    PASS  Patient names on the public page: none found
 
 3. Tying staff to one clinic

@@ -1,4 +1,4 @@
-Run by Claude, 18 December 2026, on the version in this folder.
+Run by Claude, 18 December 2026, before the last two fixes of the day. Those fixes changed the pages and not the server.
 All 79 tests, with the clock set to eleven other dates.
 2026-12-19 79 run 0 failed []
 2026-12-22 79 run 0 failed []

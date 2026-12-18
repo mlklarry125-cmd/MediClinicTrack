@@ -1,4 +1,4 @@
-Run by Claude, 18 December 2026, on the version in this folder.
+Run by Claude, 18 December 2026, before the last two fixes of the day. Those fixes changed the pages and not the server.
 now Sign in (3, 22, 18.4) Good afternoon, Sample Patient One. You are signed in as patient.
 now Book 22 December, 10:00 (4, 0, 10.6) MCT-108 on Tue, 22 Dec 2026, 10:00 is confirmed.
 now Cancel that visit (2, 0, 5.3) Your visit is cancelled (MCT-108). Somebody else can now use that time.
