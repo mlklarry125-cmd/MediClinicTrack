@@ -1,0 +1,39 @@
+Run by Claude, 18 December 2026, on the version in this folder.
+t/in_view.py: nothing may cover a clinic name on the map, or Call 997 on a phone.
+
+Names on the map after "Open the map"
+  1200 x 800: 15 of 15 free
+  1280 x 720: 15 of 15 free
+  1280 x 800: 15 of 15 free
+  1366 x 768: 15 of 15 free
+  1440 x 900: 15 of 15 free
+  1536 x 864: 15 of 15 free
+  1680 x 1050: 15 of 15 free
+  1920 x 1080: 15 of 15 free
+  2560 x 1440: 15 of 15 free
+  1100 x 800: 15 of 15 free
+  768 x 1024: 15 of 15 free
+  390 x 844: 15 of 15 free
+Call 997 for a signed-in patient
+  390 x 844: in view in 10 of 10 places (five pages, top and bottom)
+  360 x 640: in view in 10 of 10 places (five pages, top and bottom)
+  320 x 568: in view in 10 of 10 places (five pages, top and bottom)
+  412 x 915: in view in 10 of 10 places (five pages, top and bottom)
+  Hidden before sign-in: True
+PASS
+
+axe-core, WCAG 2.2 A and AA, with the map open and on the patient pages:
+home page, map open, 1366px light: 0 fault types []
+home page, map open, 1366px dark: 0 fault types []
+home page, map open, 390px light: 0 fault types []
+patient on a phone, Get a token, light: 0 fault types, sideways scroll 0px []
+patient on a phone, Book a time, light: 0 fault types, sideways scroll 0px []
+patient on a phone, My visits, light: 0 fault types, sideways scroll 0px []
+patient on a phone, Messages, light: 0 fault types, sideways scroll 0px []
+patient on a phone, Alerts, light: 0 fault types, sideways scroll 0px []
+home page, map open, 390px dark: 0 fault types []
+patient on a phone, Get a token, dark: 0 fault types, sideways scroll 0px []
+patient on a phone, Book a time, dark: 0 fault types, sideways scroll 0px []
+patient on a phone, My visits, dark: 0 fault types, sideways scroll 0px []
+patient on a phone, Messages, dark: 0 fault types, sideways scroll 0px []
+patient on a phone, Alerts, dark: 0 fault types, sideways scroll 0px []

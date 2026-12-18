@@ -1,0 +1,125 @@
+Run by Claude, 18 December 2026, on the version in this folder.
+Render uses Python 3.14, so the 79 tests were run again on Python 3.14.6.
+
+test_T01_full_journey_book_checkin_followup_report (__main__.Tests.test_T01_full_journey_book_checkin_followup_report) ... ok
+test_T02_twenty_people_book_one_slot_at_once (__main__.Tests.test_T02_twenty_people_book_one_slot_at_once) ... ok
+test_T03_database_itself_refuses_double_booking (__main__.Tests.test_T03_database_itself_refuses_double_booking) ... ok
+test_T04_cancel_frees_the_slot (__main__.Tests.test_T04_cancel_frees_the_slot) ... ok
+test_T05_late_cancel_refused_for_patient_allowed_for_reception (__main__.Tests.test_T05_late_cancel_refused_for_patient_allowed_for_reception) ... ok
+test_T06_procedure_waits_for_approval (__main__.Tests.test_T06_procedure_waits_for_approval) ... ok
+test_T07_missed_only_after_start_time (__main__.Tests.test_T07_missed_only_after_start_time) ... ok
+test_T08_check_in_only_on_the_day (__main__.Tests.test_T08_check_in_only_on_the_day) ... ok
+test_T09_each_role_is_kept_to_its_own_pages (__main__.Tests.test_T09_each_role_is_kept_to_its_own_pages) ... ok
+test_T10_patient_cannot_touch_another_patients_booking (__main__.Tests.test_T10_patient_cannot_touch_another_patients_booking) ... ok
+test_T11_clinician_cannot_finish_another_clinicians_visit (__main__.Tests.test_T11_clinician_cannot_finish_another_clinicians_visit) ... ok
+test_T12_reception_and_manager_never_receive_clinical_notes (__main__.Tests.test_T12_reception_and_manager_never_receive_clinical_notes) ... ok
+test_T13_bad_phone_numbers_refused (__main__.Tests.test_T13_bad_phone_numbers_refused) ... ok
+test_T14_duplicate_patient_refused_shared_phone_warned (__main__.Tests.test_T14_duplicate_patient_refused_shared_phone_warned) ... ok
+test_T15_account_locks_after_five_wrong_passwords (__main__.Tests.test_T15_account_locks_after_five_wrong_passwords) ... ok
+test_T16_passwords_are_hashed (__main__.Tests.test_T16_passwords_are_hashed) ... ok
+test_T17_sql_injection_is_treated_as_text (__main__.Tests.test_T17_sql_injection_is_treated_as_text) ... ok
+test_T18_forged_cross_site_request_refused (__main__.Tests.test_T18_forged_cross_site_request_refused) ... ok
+test_T19_audit_log_cannot_be_edited (__main__.Tests.test_T19_audit_log_cannot_be_edited) ... ok
+test_T20_deactivated_staff_lose_access_at_once (__main__.Tests.test_T20_deactivated_staff_lose_access_at_once) ... ok
+test_T21_past_times_and_same_time_bookings_refused (__main__.Tests.test_T21_past_times_and_same_time_bookings_refused) ... ok
+test_T22_closing_a_day_keeps_booked_times (__main__.Tests.test_T22_closing_a_day_keeps_booked_times) ... ok
+test_T23_google_patient_registers_once_then_signs_in (__main__.Tests.test_T23_google_patient_registers_once_then_signs_in) ... ok
+test_T24_fake_or_replayed_google_answers_refused (__main__.Tests.test_T24_fake_or_replayed_google_answers_refused) ... ok
+test_T25_staff_accounts_cannot_use_google (__main__.Tests.test_T25_staff_accounts_cannot_use_google) ... ok
+test_T26_google_off_until_configured (__main__.Tests.test_T26_google_off_until_configured) ... ok
+test_T27_older_database_is_kept_and_replaced (__main__.Tests.test_T27_older_database_is_kept_and_replaced) ... Your older data is kept in mediclinictrack.db.old. Fresh sample data has been loaded.
+ok
+test_T28_each_stakeholder_signs_in_on_their_own_page (__main__.Tests.test_T28_each_stakeholder_signs_in_on_their_own_page) ... ok
+test_T29_day_list_counts_free_times (__main__.Tests.test_T29_day_list_counts_free_times) ... ok
+test_T30_every_clinic_shows_rooms_and_free_times_without_sign_in (__main__.Tests.test_T30_every_clinic_shows_rooms_and_free_times_without_sign_in) ... ok
+test_T31_need_matches_the_right_clinics (__main__.Tests.test_T31_need_matches_the_right_clinics) ... ok
+test_T32_booked_time_leaves_the_public_list (__main__.Tests.test_T32_booked_time_leaves_the_public_list) ... ok
+test_T33_only_reception_changes_rooms (__main__.Tests.test_T33_only_reception_changes_rooms) ... ok
+test_T34_nearest_free_ambulance_comes_first (__main__.Tests.test_T34_nearest_free_ambulance_comes_first) ... ok
+test_T35_an_ambulance_is_sent_only_once (__main__.Tests.test_T35_an_ambulance_is_sent_only_once) ... ok
+test_T36_whole_visit_through_every_queue (__main__.Tests.test_T36_whole_visit_through_every_queue) ... ok
+test_T37_urgent_goes_first_only_when_staff_agree (__main__.Tests.test_T37_urgent_goes_first_only_when_staff_agree) ... ok
+test_T38_distancing_leaves_every_second_seat_empty (__main__.Tests.test_T38_distancing_leaves_every_second_seat_empty) ... ok
+test_T39_register_changes_the_wait (__main__.Tests.test_T39_register_changes_the_wait) ... ok
+test_T40_public_view_names_no_one_in_the_line (__main__.Tests.test_T40_public_view_names_no_one_in_the_line) ... ok
+test_T41_medicine_shortage_shows_to_everyone (__main__.Tests.test_T41_medicine_shortage_shows_to_everyone) ... ok
+test_T42_each_queue_belongs_to_its_own_staff (__main__.Tests.test_T42_each_queue_belongs_to_its_own_staff) ... ok
+test_T43_health_details_reach_only_those_who_need_them (__main__.Tests.test_T43_health_details_reach_only_those_who_need_them) ... ok
+test_T44_repeat_medicine_skips_to_the_pharmacy_once_each_time (__main__.Tests.test_T44_repeat_medicine_skips_to_the_pharmacy_once_each_time) ... ok
+test_T45_registering_at_home_and_extra_desks_save_time (__main__.Tests.test_T45_registering_at_home_and_extra_desks_save_time) ... ok
+test_T46_arriving_for_a_booking_starts_at_vital_signs (__main__.Tests.test_T46_arriving_for_a_booking_starts_at_vital_signs) ... ok
+test_T47_quick_lists_the_fastest_clinics_first (__main__.Tests.test_T47_quick_lists_the_fastest_clinics_first) ... ok
+test_T48_sprint_board_needs_sign_in_and_evidence (__main__.Tests.test_T48_sprint_board_needs_sign_in_and_evidence) ... ok
+test_T49_staff_tied_to_a_clinic_cannot_open_another (__main__.Tests.test_T49_staff_tied_to_a_clinic_cannot_open_another)
+An administrator can tie a reception account to one clinic. After that the ... ok
+test_T50_the_only_administrator_is_never_locked_out (__main__.Tests.test_T50_the_only_administrator_is_never_locked_out)
+Locking the last administrator would leave nobody able to unlock anyone. ... ok
+test_T51_a_patient_may_follow_only_so_many_services (__main__.Tests.test_T51_a_patient_may_follow_only_so_many_services)
+Following a service is cheap to ask for, so it is capped. ... /home/claude/sk1643/py314/v/lib/python3.14/site-packages/flask/app.py:779: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f14b142ef20>
+  def handle_user_exception(
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_T52_the_activity_record_can_be_searched_and_paged (__main__.Tests.test_T52_the_activity_record_can_be_searched_and_paged)
+Forty rows and no filter is not an audit trail. An administrator must be able ... ok
+test_T53_the_activity_record_exports_and_the_export_is_recorded (__main__.Tests.test_T53_the_activity_record_exports_and_the_export_is_recorded)
+An investigator needs a copy. Taking that copy is itself worth recording. ... ok
+test_T54_looking_at_patient_names_is_recorded_once_not_once_per_poll (__main__.Tests.test_T54_looking_at_patient_names_is_recorded_once_not_once_per_poll)
+Most abuse is reading, not changing. The live queue is polled every few seconds, ... ok
+test_T55_the_activity_record_cannot_be_changed_by_anybody (__main__.Tests.test_T55_the_activity_record_cannot_be_changed_by_anybody)
+The database refuses it, so no route through the program can get round it. ... ok
+test_T56_a_reminder_goes_out_once_before_a_confirmed_visit (__main__.Tests.test_T56_a_reminder_goes_out_once_before_a_confirmed_visit)
+Missed appointments are the client's second problem. A reminder is the cheapest fix, ... ok
+test_T57_one_person_cannot_get_two_records_by_changing_phone (__main__.Tests.test_T57_one_person_cannot_get_two_records_by_changing_phone)
+Duplicate patient records are on the client's list of problems. A new phone ... ok
+test_T58_reception_can_pass_a_practical_note_to_the_clinician (__main__.Tests.test_T58_reception_can_pass_a_practical_note_to_the_clinician)
+Communication between reception and clinical staff is on the client's list. ... ok
+test_T59_chasing_an_overdue_follow_up_is_recorded (__main__.Tests.test_T59_chasing_an_overdue_follow_up_is_recorded)
+How follow-ups are monitored is one of the brief's open questions. Our answer: ... ok
+test_T60_a_manager_can_say_a_service_is_back_and_waiting_patients_are_told (__main__.Tests.test_T60_a_manager_can_say_a_service_is_back_and_waiting_patients_are_told)
+Without this screen, a patient's alert could never fire through the system. ... ok
+test_T61_the_emergency_message_goes_to_the_nearest_clinic_that_can_receive_it (__main__.Tests.test_T61_the_emergency_message_goes_to_the_nearest_clinic_that_can_receive_it)
+In an emergency the first clinic in a list is not good enough. The patient's own ... ok
+test_T62_a_taken_time_is_refused_with_the_next_free_time_offered (__main__.Tests.test_T62_a_taken_time_is_refused_with_the_next_free_time_offered)
+Two people choose the same time. The second is refused, and told the next free time, ... ok
+test_T63_two_bookings_at_the_same_instant_and_a_cancelled_slot_comes_back (__main__.Tests.test_T63_two_bookings_at_the_same_instant_and_a_cancelled_slot_comes_back)
+Fired together from two threads, not one after the other. Exactly one wins, because ... ok
+test_T64_one_patient_from_booking_to_the_overdue_call (__main__.Tests.test_T64_one_patient_from_booking_to_the_overdue_call)
+One patient, one continuous journey, every role in turn: book, arrive, vital signs, ... /home/claude/m3d/chk/app/app.py:1395: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f14b142f5b0>
+  con.execute("INSERT INTO room VALUES(?,?,?,?,?)", ((k - 1) * 8 + r + 1, k, c["ward"] if kind == "ward" else name, kind, state))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+/home/claude/m3d/chk/app/app.py:1395: ResourceWarning: unclosed database in <sqlite3.Connection object at 0x7f14b142eb60>
+  con.execute("INSERT INTO room VALUES(?,?,?,?,?)", ((k - 1) * 8 + r + 1, k, c["ward"] if kind == "ward" else name, kind, state))
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_T65_a_walk_in_cannot_be_given_a_follow_up_without_a_booking (__main__.Tests.test_T65_a_walk_in_cannot_be_given_a_follow_up_without_a_booking) ... ok
+test_T66_public_holidays_stay_closed (__main__.Tests.test_T66_public_holidays_stay_closed)
+FR12. Before 18 December a manager could open Christmas Day and a patient could book it. ... ok
+test_T67_a_copied_cookie_stops_working_after_sign_out (__main__.Tests.test_T67_a_copied_cookie_stops_working_after_sign_out)
+Before 18 December a cookie copied before sign-out still opened the clinician's list. ... ok
+test_T68_sign_in_never_shows_which_names_exist (__main__.Tests.test_T68_sign_in_never_shows_which_names_exist)
+Before 18 December only a real name was ever locked, and a made-up name was refused 100 times faster. ... ok
+test_T69_one_address_cannot_keep_guessing (__main__.Tests.test_T69_one_address_cannot_keep_guessing)
+Before 18 December one computer could try 60 names in a row. ... ok
+test_T70_the_database_refuses_bad_values_itself (__main__.Tests.test_T70_the_database_refuses_bad_values_itself)
+Before 18 December the program refused these, but a tool writing straight to the database could save them. ... ok
+test_T71_reception_confirms_a_visit_that_needs_approval (__main__.Tests.test_T71_reception_confirms_a_visit_that_needs_approval)
+FR4, the second half: what happens after a visit is held. ... ok
+test_T72_the_report_counts_missed_cancelled_and_overdue (__main__.Tests.test_T72_the_report_counts_missed_cancelled_and_overdue)
+FR11. T01 checked only the visits that were seen. ... ok
+test_T73_the_administrator_adds_staff_and_sets_the_approval_rule (__main__.Tests.test_T73_the_administrator_adds_staff_and_sets_the_approval_rule)
+FR13. ... ok
+test_T74_the_manager_sees_the_minutes_at_each_stage (__main__.Tests.test_T74_the_manager_sees_the_minutes_at_each_stage)
+FR25. ... ok
+test_T75_on_a_host_the_cookie_travels_only_over_https (__main__.Tests.test_T75_on_a_host_the_cookie_travels_only_over_https)
+Before 18 December the cookie was not marked Secure on the live site. ... ok
+test_T76_an_older_database_is_brought_up_to_date (__main__.Tests.test_T76_an_older_database_is_brought_up_to_date)
+The live site keeps its data, so the new column and the holiday rule must reach it. ... ok
+test_T77_a_forgotten_password_is_changed_with_a_code_from_the_desk (__main__.Tests.test_T77_a_forgotten_password_is_changed_with_a_code_from_the_desk)
+FR18. All six members rated this the worst open problem on 18 December. ... ok
+test_T78_a_password_code_cannot_be_guessed_or_kept (__main__.Tests.test_T78_a_password_code_cannot_be_guessed_or_kept) ... ok
+test_T79_each_role_gives_codes_only_to_its_own_people (__main__.Tests.test_T79_each_role_gives_codes_only_to_its_own_people) ... ok
+
+----------------------------------------------------------------------
+Ran 79 tests in 39.903s
+
+OK

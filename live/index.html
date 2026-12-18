@@ -44,7 +44,7 @@ button,select,.btn{font:600 16px/1.2 "Inter Tight","Segoe UI",sans-serif;min-hei
 #steps .more{grid-column:2;display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s}#steps .more p{overflow:hidden;font-size:15px;line-height:1.45;border-left:1px solid var(--hair);padding-left:14px}
 #steps li[data-on] b{background:#f3faf7;color:#0b2027}#steps li[data-on] h2{font-size:20px;color:var(--ink)}#steps li[data-on] .more{grid-template-rows:1fr}
 #pins{position:absolute;inset:0;z-index:4;pointer-events:none}#wires{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#wires line{stroke:#8ff0b8;stroke-width:1.2;opacity:.75}
-.pin{position:absolute;left:0;top:0;pointer-events:auto;min-height:32px;padding:0 11px 0 5px;gap:7px;display:inline-flex;align-items:center;border:0;border-radius:8px;background:#f3faf7;color:#0b2027;font:600 13px/1 "Inter Tight","Segoe UI",sans-serif;white-space:nowrap;cursor:pointer;will-change:transform}
+.pin{position:absolute;z-index:1;left:0;top:0;pointer-events:auto;min-height:32px;padding:0 11px 0 5px;gap:7px;display:inline-flex;align-items:center;border:0;border-radius:8px;background:#f3faf7;color:#0b2027;font:600 13px/1 "Inter Tight","Segoe UI",sans-serif;white-space:nowrap;cursor:pointer;will-change:transform}
 .pin i{font-style:normal;width:22px;height:22px;display:grid;place-items:center;font-size:12px;background:#1b7f4f;color:#fff;border-radius:50%}.pin.p i{background:#0b6486;border-radius:4px}
 .pin:hover,.pin[aria-pressed=true]{background:#8ff0b8;z-index:3}#pins[hidden]{display:none}
 .lm{position:absolute;left:0;top:0;font-size:13px;font-weight:500;color:#b9dcd5;white-space:nowrap}
@@ -274,7 +274,7 @@ function pick(i,quiet){sel=i;pins.forEach((p,k)=>p.b.setAttribute("aria-pressed"
  k.innerHTML=`<h2 tabindex="-1">${c.n}</h2><dl>${[["Type",c.own=="g"?"Government clinic":"Private clinic"],["Where",c.a],["Hours",c.h],["Phone",c.p||"Not listed"],...(MCT.net?[["In line",MCT.line(MCT.net.clinics[i].line)],["Bookings",MCT.net.clinics[i].free_today+" times free today"]]:[])].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>${MCT.need?`<p class="why"><b>${MCT.need}:</b> ${(MCT.near(i)||[0,"Not listed for this clinic"])[1]}. Call to check.</p>`:""}<button class="btn go2" style="justify-content:center">Open this clinic</button><div class="row"><a class="btn" target="_blank" rel="noopener" href="${MCT.gurl(c)}">Google Maps</a><a class="btn" target="_blank" rel="noopener" href="${MCT.durl(c)}">Directions</a><button class="btn">All clinics</button></div>`;
  k.querySelector(".go2").onclick=()=>MCT.open(i);k.querySelector(".row button").onclick=()=>{const b=pins[i].b;pick(-1);b.focus()};if(!quiet)k.querySelector("h2").focus({preventScroll:true})}
 addEventListener("keydown",e=>{if(e.key=="Escape"&&!e.defaultPrevented&&sel>=0&&!$("#track").open){const b=pins[sel].b;pick(-1);b.focus()}});
-const measure=()=>pins.forEach(p=>{p.w=p.b.offsetWidth;p.h=p.b.offsetHeight});
+const measure=()=>{pins.forEach(p=>{p.w=p.b.offsetWidth;p.h=p.b.offsetHeight});fitAt=""};
 // ---- interface as a pure function of scroll
 function ui(p){const h=ease(p/.38),o=1-ramp(.1,.24,p),s=$("#side").style,q=ramp(.08,.24,p);
  $("#tilt").style.transform=`translateY(${-34*h}vh) rotateX(${62*h}deg) scale(${1-.12*h})`;$("#hero").style.opacity=o;$("#hero").style.visibility=o?"visible":"hidden";
@@ -284,15 +284,27 @@ function ui(p){const h=ease(p/.38),o=1-ramp(.1,.24,p),s=$("#side").style,q=ramp(
 const head=()=>$("#top").classList.toggle("solid",scrollY>map.offsetHeight-innerHeight*.9);addEventListener("scroll",head,{passive:true});head();
 // ---- camera
 const cam=new THREE.OrthographicCamera(-1,1,1,-1,1,900),YAW=.42,tgt=new THREE.Vector3(),v=new THREE.Vector3();
-let w=0,h=0;const mix=(a,b,t)=>a+(b-a)*t;
-function frame(p){const t=ease(p/.92),asp=w/h,wide=asp>1.1,need=Math.max(108,wide?196/asp:150/asp);let size=mix(wide?74:92,need,t)/UZ,el=mix(.56,.86,t),x=mix(6,0,t)+UX,z=mix(14,2,t)+UY;
+let w=0,h=0,fit=null,fitAt="";const mix=(a,b,t)=>a+(b-a)*t;
+// Push labels apart until none overlap.
+const spread=B=>{for(let k=0;k<60;k++){let hit=0;for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j],ox=(a.w+b.w)/2-Math.abs(a.x-b.x),oy=(a.h+b.h)/2-Math.abs(a.y-b.y);if(ox>0&&oy>0){hit=1;if(oy<ox){const s=(a.y<=b.y?-1:1)*oy/2;a.y+=s;b.y-=s}else{const s=(a.x<=b.x?-1:1)*ox/2;a.x+=s;b.x-=s}}}if(!hit)break}return B};
+// On a wide screen the panels stand beside the map. Look for the closest view in which no clinic, and no name, is under a panel.
+function refit(){const sc=$("#scout"),on=w>=900&&w/h>1.1,key=[w,h,on,sc&&!sc.hidden,sel<0,$("#side").offsetHeight>>4].join();if(key==fitAt)return;fitAt=key;if(!on||sel>=0){if(!on)fit=null;return}
+ const q=s=>{const e=$(s);if(!e||!e.offsetWidth)return null;let x=0,y=0,n=e;while(n&&n!=scene){x+=n.offsetLeft;y+=n.offsetTop;n=n.offsetParent}return[x-8,y-8,x+e.offsetWidth+8,y+e.offsetHeight+8]},top=$("#top").getBoundingClientRect();
+ const walls=["#side","#scout","#nav3d","#key"].map(q).filter(Boolean).concat([[0,0,w,top.height+6]]),clear=(x0,y0,x1,y1)=>x0>4&&x1<w-4&&y1<h-4&&!walls.some(r=>x0<r[2]&&x1>r[0]&&y0<r[3]&&y1>r[1]);
+ const el=.86,sy=Math.sin(YAW),cy=Math.cos(YAW),pt=C.map(c=>{const x=px(c),z=pz(c)-2;return[x*cy-z*sy,5*Math.cos(el)-(x*sy+z*cy)*Math.sin(el)]});
+ const least=Math.max(108,196/(w/h));for(let i=0;i<26;i++){const size=least*(1+i*.06),k=h/size,ox=[],oy=[];for(let x=0;x<=w*.36;x+=20)ox.push(-x);for(let y=0;y<=h*.4;y+=20){oy.push(-y);if(y&&y<h*.16)oy.push(y)}let best=null;
+  for(const dx of ox)for(const dy of oy){const cost=Math.abs(dx)+Math.abs(dy)*1.4;if(best&&cost>=best.cost)continue;const A=pt.map(([u,v])=>[w/2+dx+u*k,h/2+dy-v*k]);if(!A.every(a=>clear(a[0]-12,a[1]-6,a[0]+12,a[1]+14)))continue;
+   if(spread(A.map((a,n)=>({x:a[0],y:a[1]-26,w:pins[n].w+6,h:pins[n].h+6}))).every(b=>clear(b.x-b.w/2,b.y-b.h/2,b.x+b.w/2,b.y+b.h/2)))best={cost,size,sx:-dx/k,sy:dy/k}}
+  if(best){fit=best;return}}
+ fit=null}
+function frame(p){refit();const t=ease(p/(fit?.74:.92)),asp=w/h,wide=asp>1.1,need=fit?fit.size:Math.max(108,wide?196/asp:150/asp);let size=mix(wide?74:92,need,t)/UZ,el=mix(.56,.86,t),x=mix(6,0,t)+UX,z=mix(14,2,t)+UY;
  // shift so the city starts low in the frame and ends clear of the panel
- let sx=mix(0,wide?-.12:0,t)*size*asp,sy=mix(.3,wide?.02:-.14,t)*size;
+ let sx=fit?mix(0,fit.sx/UZ,t):mix(0,wide?-.12:0,t)*size*asp,sy=fit?mix(.3*size,fit.sy/UZ,t):mix(.3,wide?.02:-.14,t)*size;
  if(foc>0&&sel>=0){const c=C[sel],f=ease(foc);size=mix(size,wide?46:60,f);x=mix(x,px(c),f);z=mix(z,pz(c),f);el=mix(el,.62,f);sx=mix(sx,wide?-.14*size*asp:0,f);sy=mix(sy,wide?0:-.2*size,f)}
  cam.left=-size*asp/2+sx;cam.right=size*asp/2+sx;cam.top=size/2+sy;cam.bottom=-size/2+sy;tgt.set(x,0,z);cam.position.set(x+Math.sin(YAW)*Math.cos(el)*300,Math.sin(el)*300,z+Math.cos(YAW)*Math.cos(el)*300);cam.lookAt(tgt);cam.updateProjectionMatrix();cam.updateMatrixWorld()}
 const scr=(x,y,z)=>{v.set(x,y,z).project(cam);return[(v.x+1)*w/2,(1-v.y)*h/2]};
 function place(){const B=C.map((c,i)=>{const a=scr(px(c),5,pz(c)),p=pins[i];return{i,a,x:a[0],y:a[1]-26,w:p.w+6,h:p.h+6}});
- for(let k=0;k<60;k++){let hit=0;for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j],ox=(a.w+b.w)/2-Math.abs(a.x-b.x),oy=(a.h+b.h)/2-Math.abs(a.y-b.y);if(ox>0&&oy>0){hit=1;if(oy<ox){const s=(a.y<=b.y?-1:1)*oy/2;a.y+=s;b.y-=s}else{const s=(a.x<=b.x?-1:1)*ox/2;a.x+=s;b.x-=s}}}if(!hit)break}
+ spread(B);
  for(const b of B){const p=pins[b.i],off=foc>.5&&sel!=b.i,gone=off&&(b.a[0]<40||b.a[0]>w-40||b.a[1]<70||b.a[1]>h-40);p.b.style.visibility=p.l.style.visibility=gone?"hidden":"inherit";b.x=Math.max(b.w/2+4,Math.min(w-b.w/2-4,b.x));p.b.style.transform=`translate(${b.x-p.w/2}px,${b.y-p.h/2}px)`;p.b.style.opacity=off?.55:1;p.l.setAttribute("x1",b.x);p.l.setAttribute("y1",b.y+p.h/2);p.l.setAttribute("x2",b.a[0]);p.l.setAttribute("y2",b.a[1]+8)}
  for(const q of vansUI)if(!q.e.hidden){const a=scr(q.v.x,q.v.y,q.v.z),gone=a[0]<50||a[0]>w-50||a[1]<70||a[1]>h-20;q.e.style.visibility=gone?"hidden":"inherit";q.e.style.transform=`translate(${a[0]}px,${a[1]+10}px) translateX(-50%)`}
  for(const m of marks){const q=scr(m.v.x,m.v.y,m.v.z);m.e.style.transform=`translate(${q[0]}px,${q[1]-8}px) translateX(-50%)`;m.e.style.opacity=1-foc}}

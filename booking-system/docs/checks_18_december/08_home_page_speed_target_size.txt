@@ -1,4 +1,4 @@
-Run by Claude, 18 December 2026, on the version in this folder.
+Run by Claude, 18 December 2026, before the last two fixes of the day. Those fixes changed the pages and not the server.
 PUBLIC HOME PAGE, axe-core WCAG 2.2 A and AA
   1280px light: 0 fault types, sideways scroll 0px
   360px light: 0 fault types, sideways scroll 0px

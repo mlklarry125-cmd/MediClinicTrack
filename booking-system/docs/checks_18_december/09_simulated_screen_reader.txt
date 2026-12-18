@@ -1,4 +1,4 @@
-Run by Claude, 18 December 2026, on the version in this folder.
+Run by Claude, 18 December 2026, before the last two fixes of the day. Those fixes changed the pages and not the server.
 A simulated screen reader (Guidepup virtual screen reader). This is not a test with NVDA or TalkBack, or with a person who uses one.
 
 === Sign-in page: 61 phrases

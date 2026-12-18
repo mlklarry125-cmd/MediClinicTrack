@@ -3,16 +3,16 @@ PASS  Sign in                    axe 0  zoom 0  cut 0  tabs 12  noring 0
 PASS  Sign up (new patient)      axe 0  zoom 0  cut 0  tabs 12  noring 0  
 PASS  Patient: Get a token       axe 0  zoom 0  cut 0  tabs 11  noring 0  
 PASS  Patient: Book a time       axe 0  zoom 0  cut 0  tabs 7  noring 0  
-PASS  Patient: My visits 1       axe 0  zoom 0  cut 0  tabs 7  noring 0  
-PASS  Patient: Messages          axe 0  zoom 0  cut 0  tabs 6  noring 0  
-PASS  Patient: Alerts            axe 0  zoom 0  cut 0  tabs 7  noring 0  
+PASS  Patient: My visits         axe 0  zoom 0  cut 0  tabs 5  noring 0  
+PASS  Patient: Messages          axe 0  zoom 0  cut 0  tabs 7  noring 0  
+PASS  Patient: Alerts            axe 0  zoom 0  cut 0  tabs 8  noring 0  
 PASS  Reception: Day list        axe 0  zoom 0  cut 0  tabs 9  noring 0  
 PASS  Reception: Book for a patient axe 0  zoom 0  cut 0  tabs 10  noring 0  
-PASS  Reception: To resolve 1    axe 0  zoom 0  cut 0  tabs 9  noring 0  
+PASS  Reception: To resolve 2    axe 0  zoom 0  cut 0  tabs 10  noring 0  
 PASS  Reception: The line        axe 0  zoom 0  cut 0  tabs 15  noring 0  
 PASS  Reception: Rooms           axe 0  zoom 0  cut 0  tabs 9  noring 0  
 PASS  Reception: Ambulances      axe 0  zoom 0  cut 0  tabs 8  noring 0  
-PASS  Clinician: main screen     axe 0  zoom 0  cut 0  tabs 13  noring 0  
+PASS  Clinician: main screen     axe 0  zoom 0  cut 0  tabs 6  noring 0  
 PASS  Pharmacy: main screen      axe 0  zoom 0  cut 0  tabs 5  noring 0  
 PASS  Manager: main screen       axe 0  zoom 0  cut 0  tabs 7  noring 0  
 PASS  Admin: main screen         axe 0  zoom 0  cut 0  tabs 7  noring 0  
