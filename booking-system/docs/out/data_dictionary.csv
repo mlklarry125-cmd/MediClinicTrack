@@ -5,7 +5,10 @@ user,password_hash,TEXT,,Yes,,,The password after one-way hashing. The password 
 user,role,TEXT,,Yes,,"role IN ('patient','reception','clinician','pharmacy','manager','admin')","What the account may do: patient, reception, clinician, pharmacy, manager or admin"
 user,active,INTEGER,,Yes,1,"active IN (0,1)",1 while the account may sign in; 0 once an administrator deactivates it
 user,failed_logins,INTEGER,,Yes,0,,"Wrong passwords in a row. Five lock the account, except the last administrator"
+user,session_no,INTEGER,,Yes,0,,"Goes up by one at sign-out, so every session opened before it stops working"
 user,google_sub,TEXT,Unique,No,,,Google's permanent number for a patient who signs in with Google
+user,reset_hash,TEXT,,No,,(reset_hash IS NULL) = (reset_until IS NULL),"A one-time code for choosing a new password, stored as a hash. Empty when no code is waiting"
+user,reset_until,TEXT,,No,,(reset_hash IS NULL) = (reset_until IS NULL),When the one-time code stops working
 user,clinic_id,INTEGER,FK to clinic,No,,,The one clinic a staff account works at. Empty means the whole network
 clinic,clinic_id,INTEGER,PK,Yes,,,Identifies the clinic
 clinic,name,TEXT,Unique,Yes,,,"The clinic's name, unique in the network"
@@ -24,15 +27,15 @@ clinic_service,service_id,INTEGER,"PK (clinic_id, service_id); FK to service",Ye
 clinic_service,basis,TEXT,,Yes,,"basis IN ('reported','usual')","How we know: reported by the clinic, or usual for that kind of clinic"
 clinic_service,reason,TEXT,,Yes,,,"The note behind the basis, such as who reported it"
 room,room_id,INTEGER,PK,Yes,,,Identifies the room
-room,clinic_id,INTEGER,FK to clinic; Unique with name,Yes,,,The clinic the room is in
+room,clinic_id,INTEGER,FK to clinic; Unique with name; Unique with room_id,Yes,,,The clinic the room is in
 room,name,TEXT,Unique with clinic_id,Yes,,,"The room's name, unique within its clinic"
 room,kind,TEXT,,Yes,,"kind IN ('waiting','consulting','treatment','pharmacy','laboratory','child','ward')","Waiting, consulting, treatment, pharmacy, laboratory, child or ward"
 room,state,TEXT,,Yes,'open',"state IN ('open','in use','closed')","Open, in use or closed"
 patient,patient_id,INTEGER,PK,Yes,,,Identifies the patient
 patient,user_id,INTEGER,FK to user; Unique,No,,,The patient's login. Empty for a walk-in with no account
 patient,full_name,TEXT,Unique with date_of_birth,Yes,,,"The patient's full name. With the date of birth, it identifies one person"
-patient,date_of_birth,TEXT,Unique with full_name,Yes,,,"Date of birth, YYYY-MM-DD"
-patient,phone,TEXT,,Yes,,,Phone number reception calls about follow-ups. Not part of identity
+patient,date_of_birth,TEXT,Unique with full_name,Yes,,date_of_birth IS date(date_of_birth) AND date_of_birth >= '1900-01-01',"Date of birth, YYYY-MM-DD"
+patient,phone,TEXT,,Yes,,length(phone) BETWEEN 7 AND 8 AND phone NOT GLOB '*[^0-9]*',Phone number reception calls about follow-ups. Not part of identity
 clinician,clinician_id,INTEGER,PK,Yes,,,Identifies the clinician
 clinician,user_id,INTEGER,FK to user; Unique,No,,,The clinician's login. Empty until the administrator makes one
 clinician,clinic_id,INTEGER,FK to clinic,Yes,,,The clinic the clinician works at
@@ -86,15 +89,15 @@ queue_entry,joined_at,TEXT,"Unique with clinic_id, ticket",Yes,,,When the patien
 queue_entry,called_at,TEXT,,No,,,When the patient was last called
 queue_entry,note,TEXT,,No,,note IS NULL OR length(note) <= 120,"A practical note from reception, at most 120 characters. Never clinical"
 visit_step,queue_id,INTEGER,"PK (queue_id, stage); FK to queue_entry",Yes,,,The visit
-visit_step,stage,TEXT,"PK (queue_id, stage)",Yes,,,The stage this row times
+visit_step,stage,TEXT,"PK (queue_id, stage)",Yes,,"stage IN ('registration','vitals','consult','pharmacy')",The stage this row times
 visit_step,entered_at,TEXT,,Yes,,,When the patient reached this stage
 visit_step,called_at,TEXT,,No,,,When they were called at this stage
 visit_step,finished_at,TEXT,,No,,,When this stage ended
 vitals,queue_id,INTEGER,PK; FK to queue_entry,Yes,,,The visit. One set of vital signs per visit
-vitals,temperature,REAL,,Yes,,,Body temperature in degrees Celsius
-vitals,systolic,REAL,,Yes,,,Systolic blood pressure in mmHg
-vitals,diastolic,REAL,,Yes,,,Diastolic blood pressure in mmHg
-vitals,pulse,REAL,,Yes,,,Pulse in beats per minute
+vitals,temperature,REAL,,Yes,,temperature BETWEEN 30 AND 45,Body temperature in degrees Celsius
+vitals,systolic,REAL,,Yes,,systolic BETWEEN 50 AND 260,Systolic blood pressure in mmHg
+vitals,diastolic,REAL,,Yes,,diastolic BETWEEN 30 AND 160,Diastolic blood pressure in mmHg
+vitals,pulse,REAL,,Yes,,pulse BETWEEN 25 AND 230,Pulse in beats per minute
 vitals,taken_by,INTEGER,FK to clinician,Yes,,,The clinician who took them
 prescription,prescription_id,INTEGER,PK,Yes,,,Identifies the prescription
 prescription,queue_id,INTEGER,FK to queue_entry,Yes,,,The visit it was written in
@@ -104,7 +107,7 @@ prescription,repeats_left,INTEGER,,Yes,0,repeats_left BETWEEN 0 AND 5,"Repeat co
 prescription,status,TEXT,,Yes,'sent',"status IN ('sent','ready','collected')","Sent, ready or collected"
 follow_up,follow_up_id,INTEGER,PK,Yes,,,Identifies the follow-up
 follow_up,appointment_id,INTEGER,FK to appointment; Unique,Yes,,,The visit it came from. One follow-up per visit
-follow_up,due_date,TEXT,,Yes,,,When the patient should be seen again
+follow_up,due_date,TEXT,,Yes,,due_date IS date(due_date),When the patient should be seen again
 follow_up,instruction,TEXT,,Yes,,,What should happen. Seen by the clinician and the patient only
 follow_up,status,TEXT,,Yes,'Open',"status IN ('Open','Done')",Open or Done. The clinician closes it
 follow_up,contacted_at,TEXT,,No,,,When reception last called about it while overdue

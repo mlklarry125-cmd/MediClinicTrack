@@ -12,6 +12,8 @@ These drive Google Chrome through Playwright against a running copy of the syste
 | `demo_walk.py http://127.0.0.1:5000` | The 25-step leader demonstration |
 | `scan3.py` | WCAG 2.2 A and AA rules on 69 screen states (axe-core) |
 | `keyboard_only.py http://127.0.0.1:5000` | Signs in, books and takes a token with the keyboard only |
+| `phone_walk.py` | A new patient and reception on a 390 px phone, with a picture of each step |
+| `task_effort.py` | Counts clicks and keys for five tasks and predicts the time (keystroke-level model) |
 | `zoom.py` | 200% zoom, text spacing and visible focus on 17 screens |
 
 They expect Chrome at `/usr/bin/google-chrome`; change `executable_path` for your computer.

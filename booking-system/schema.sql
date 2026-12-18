@@ -6,8 +6,12 @@ CREATE TABLE user (
   role          TEXT NOT NULL CHECK (role IN ('patient','reception','clinician','pharmacy','manager','admin')),
   active        INTEGER NOT NULL DEFAULT 1 CHECK (active IN (0,1)),
   failed_logins INTEGER NOT NULL DEFAULT 0,
+  session_no    INTEGER NOT NULL DEFAULT 0,               -- goes up at sign-out, which ends every open session
   google_sub    TEXT,                                     -- Google's permanent account number; patients only
-  clinic_id     INTEGER REFERENCES clinic                 -- staff tied to one clinic; NULL means the whole network
+  reset_hash    TEXT,                                     -- a one-time password code, hashed like a password
+  reset_until   TEXT,                                     -- when that code stops working
+  clinic_id     INTEGER REFERENCES clinic,                -- staff tied to one clinic; NULL means the whole network
+  CHECK ((reset_hash IS NULL) = (reset_until IS NULL))
 );
 CREATE UNIQUE INDEX one_account_per_google ON user(google_sub);
 CREATE TABLE clinic (
@@ -39,14 +43,15 @@ CREATE TABLE room (
   name      TEXT NOT NULL,
   kind      TEXT NOT NULL CHECK (kind IN ('waiting','consulting','treatment','pharmacy','laboratory','child','ward')),
   state     TEXT NOT NULL DEFAULT 'open' CHECK (state IN ('open','in use','closed')),
-  UNIQUE (clinic_id, name)
+  UNIQUE (clinic_id, name),
+  UNIQUE (room_id, clinic_id)                             -- lets clinician point at a room and its clinic together
 );
 CREATE TABLE patient (
   patient_id    INTEGER PRIMARY KEY,
   user_id       INTEGER UNIQUE REFERENCES user,          -- NULL for walk-in patients with no login
   full_name     TEXT NOT NULL COLLATE NOCASE,
-  date_of_birth TEXT NOT NULL,
-  phone         TEXT NOT NULL,
+  date_of_birth TEXT NOT NULL CHECK (date_of_birth IS date(date_of_birth) AND date_of_birth >= '1900-01-01'),
+  phone         TEXT NOT NULL CHECK (length(phone) BETWEEN 7 AND 8 AND phone NOT GLOB '*[^0-9]*'),
   UNIQUE (full_name, date_of_birth)                       -- one person, one record: a new phone number is not a new person
 );
 CREATE TABLE clinician (
@@ -55,7 +60,8 @@ CREATE TABLE clinician (
   clinic_id    INTEGER NOT NULL REFERENCES clinic,
   room_id      INTEGER REFERENCES room,
   full_name    TEXT NOT NULL,
-  profession   TEXT NOT NULL
+  profession   TEXT NOT NULL,
+  FOREIGN KEY (room_id, clinic_id) REFERENCES room (room_id, clinic_id)   -- a clinician's room is always in the clinician's own clinic
 );
 CREATE TABLE ambulance (
   ambulance_id INTEGER PRIMARY KEY,
@@ -133,7 +139,7 @@ CREATE TABLE queue_entry (                                -- one visit, from tok
 );
 CREATE TABLE visit_step (                                 -- when each stage began and ended, to find the slow ones
   queue_id    INTEGER NOT NULL REFERENCES queue_entry,
-  stage       TEXT NOT NULL,
+  stage       TEXT NOT NULL CHECK (stage IN ('registration','vitals','consult','pharmacy')),
   entered_at  TEXT NOT NULL,
   called_at   TEXT,
   finished_at TEXT,
@@ -141,10 +147,10 @@ CREATE TABLE visit_step (                                 -- when each stage beg
 );
 CREATE TABLE vitals (                                     -- seen by clinicians only
   queue_id    INTEGER PRIMARY KEY REFERENCES queue_entry,
-  temperature REAL NOT NULL,
-  systolic    REAL NOT NULL,
-  diastolic   REAL NOT NULL,
-  pulse       REAL NOT NULL,
+  temperature REAL NOT NULL CHECK (temperature BETWEEN 30 AND 45),
+  systolic    REAL NOT NULL CHECK (systolic BETWEEN 50 AND 260),
+  diastolic   REAL NOT NULL CHECK (diastolic BETWEEN 30 AND 160),
+  pulse       REAL NOT NULL CHECK (pulse BETWEEN 25 AND 230),
   taken_by    INTEGER NOT NULL REFERENCES clinician
 );
 CREATE TABLE prescription (                               -- seen by the patient, clinicians and the pharmacy
@@ -160,7 +166,7 @@ CREATE UNIQUE INDEX one_line_per_person ON queue_entry(patient_id) WHERE status 
 CREATE TABLE follow_up (
   follow_up_id   INTEGER PRIMARY KEY,
   appointment_id INTEGER NOT NULL UNIQUE REFERENCES appointment,
-  due_date       TEXT NOT NULL,
+  due_date       TEXT NOT NULL CHECK (due_date IS date(due_date)),
   instruction    TEXT NOT NULL,                           -- seen by the clinician and the patient only
   status         TEXT NOT NULL DEFAULT 'Open' CHECK (status IN ('Open','Done')),
   contacted_at   TEXT,                                    -- when reception last chased an overdue follow-up
@@ -184,6 +190,7 @@ CREATE TABLE audit_log (
   created_at TEXT NOT NULL
 );
 CREATE TRIGGER audit_no_update BEFORE UPDATE ON audit_log BEGIN SELECT RAISE(ABORT,'audit log is append-only'); END;
+CREATE TRIGGER no_future_birth BEFORE INSERT ON patient WHEN NEW.date_of_birth > date('now','+1 day') BEGIN SELECT RAISE(ABORT,'date of birth is in the future'); END;
 CREATE TRIGGER audit_no_delete BEFORE DELETE ON audit_log BEGIN SELECT RAISE(ABORT,'audit log is append-only'); END;
 
 CREATE TABLE service_watch (                              -- a patient asks to be told when a clinic can help with something

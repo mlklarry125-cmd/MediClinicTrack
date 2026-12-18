@@ -43,7 +43,7 @@ with P() as p:
     enter(g, 1500)
     log.append(g.locator("#msg").inner_text().strip())
 
-    tab_to(g, lambda f: f[0] == "BUTTON" and f[2].startswith("Get seen"), "the Get seen tab")
+    tab_to(g, lambda f: f[0] == "BUTTON" and f[2].startswith("Get a token"), "the Get a token tab")
     enter(g)
     tab_to(g, lambda f: f[0] == "BUTTON" and f[2].lower().startswith("take a token"), "a Take a token button")
     enter(g, 1500)

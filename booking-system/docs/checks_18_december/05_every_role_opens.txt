@@ -1,0 +1,8 @@
+Run by Claude, 18 December 2026, on the version in this folder.
+PASS  patient    Hello, Sample Patient One            tabs=5  
+PASS  reception  Reception                            tabs=6  
+PASS  clinician  Your clinic today                    tabs=5  
+PASS  pharmacy   Pharmacy                             tabs=2  
+PASS  manager    Clinic overview                      tabs=5  
+PASS  admin      System administration                tabs=4  
+ALL ROLES OPEN

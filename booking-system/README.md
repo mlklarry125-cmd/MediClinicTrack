@@ -25,7 +25,7 @@ Use two browser windows, one of them private, so two people can be signed in at 
 
 **The visit, from token to medicine**
 
-1. **patient**: under **Get seen**, choose **Choose a different clinic**, then Mafitlhakgosi Clinic, and take a token. The page shows all four steps, who is ahead and when you should finish.
+1. **patient**: under **Get a token**, choose **Choose a different clinic**, then Mafitlhakgosi Clinic, and take a token. The page shows all four steps, who is ahead and when you should finish.
 2. **patient**: choose **Show me inside the clinic** and walk to reception. Your figure stands in the line under a **YOU** sign.
 3. **clinician2** (the nurse): call the token and save the vital signs.
 4. **clinician** (the doctor): call the token, add a medicine and finish.
@@ -64,7 +64,7 @@ Inside each of the 15 clinics the walk-through passes reception, two consulting 
 | Wait | What removes or cuts it |
 |---|---|
 | Registration | Patients who register at home skip this queue |
-| Choosing a busy clinic | **Get seen** lists the fastest clinics, and each clinic points to a quicker one |
+| Choosing a busy clinic | **Get a token** lists the fastest clinics, and each clinic points to a quicker one |
 | Consultation | Reception and the manager see the longest queue. A clinician can switch between vital signs and consultations |
 | Pharmacy | The prescription arrives when the consultation ends, so packing starts before the patient does |
 | Repeat medicine | The patient skips the doctor and goes straight to the pharmacy |
@@ -101,7 +101,7 @@ Open the site as http://localhost:5000. The first time, the patient adds a date 
 
 ## Run the tests
 
-`python tests.py` runs 65 tests on a temporary database. T64 follows one patient from booking to the overdue follow-up call.
+`python tests.py` runs 79 tests on a temporary database. T64 follows one patient from booking to the overdue follow-up call.
 
 `python docs/gen_db.py` draws the ER diagram and writes the data dictionary from `schema.sql` (needs Graphviz). It refuses to run if a column has no meaning written in `docs/meanings.py`.
 
@@ -201,7 +201,7 @@ Written down so nobody has to discover them in the demo.
 
 | Limit | Why it is still there |
 | --- | --- |
-| No password reset | Needs email or SMS, which we did not build |
+| Password reset needs a visit to the desk | Reception or the administrator gives a one-time code, because there is no email or SMS |
 | No SMS reminders | Same reason |
 | No HTTPS or encryption at rest | Needs a production server |
 | Moving a visit takes two steps | Book the new time, then cancel the old one |
@@ -258,4 +258,4 @@ main, folder /live.
 ## Before any real use
 
 This is a prototype. A live system would also need HTTPS, a production server, encrypted
-backups, password reset, SMS reminders and a data protection review.
+backups, SMS reminders and a data protection review.

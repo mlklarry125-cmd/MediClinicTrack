@@ -1,0 +1,24 @@
+Run by Claude, 18 December 2026, on the version in this folder.
+1 signin | scrollY 0 | focus BODY# Skip to content
+MediClinicTrac
+2 signup_open | scrollY 743 | focus SUMMARY# New patient? Create an account
+3 signup_empty | scrollY 743 | focus INPUT#full_name 
+4 signup_bad | scrollY 743 | focus INPUT#p2 
+5 home | scrollY 0 | focus MAIN#main Get seen
+Book a time
+My visits
+6 book | scrollY 0 | focus BODY# Skip to content
+MediClinicTrac
+7 book2 | scrollY 700 | focus BODY# Skip to content
+MediClinicTrac
+8 book_day | scrollY 700 | focus INPUT# 
+9 book_time | scrollY 1196 | focus INPUT# 
+10 booked | scrollY 0 | focus BODY# Skip to content
+MediClinicTrac
+11 cancel_click | scrollY 0 | focus BUTTON# Yes, cancel it
+12 kept | scrollY 0 | focus BUTTON# Cancel
+13 after_cancel | scrollY 0 | focus BODY# Skip to content
+MediClinicTrac
+14 reception | scrollY 0 | focus MAIN#main Good afternoon. You are signed
+15 checked_in | scrollY 5 | focus BODY# Skip to content
+MediClinicTrac

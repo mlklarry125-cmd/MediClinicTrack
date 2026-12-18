@@ -1,0 +1,62 @@
+Run by Claude, 18 December 2026, on the version in this folder.
+MediClinicTrack security check. Made-up data, temporary copy.
+
+1. Who can open what
+
+                          nobody    patient  reception  clinician   pharmacy    manager      admin
+   My visits             sign in       open    REFUSED    REFUSED    REFUSED    REFUSED    REFUSED
+   Day list              sign in    REFUSED       open    REFUSED    REFUSED    REFUSED    REFUSED
+   Patient search        sign in    REFUSED       open    REFUSED    REFUSED    REFUSED    REFUSED
+   Clinician's list      sign in    REFUSED    REFUSED       open    REFUSED    REFUSED    REFUSED
+   Prescriptions         sign in    REFUSED    REFUSED    REFUSED       open    REFUSED    REFUSED
+   Manager's totals      sign in    REFUSED    REFUSED    REFUSED    REFUSED       open    REFUSED
+   Staff accounts        sign in    REFUSED    REFUSED    REFUSED    REFUSED    REFUSED       open
+
+2. Attacks
+
+   PASS  A patient cancels another patient's visit: 404, Appointment not found.
+   PASS  Another website sends a request: 403, Request refused.
+   PASS  A database command typed as a username: 401, The username or password is wrong.
+   PASS  The right password after five wrong ones: 403, This account is locked. Ask the administrator to unlock it.
+   PASS  A password read from the database file: scrypt:32768:8:1$z... not the password
+   PASS  Patient names on the public page: none found
+
+3. Tying staff to one clinic
+
+   PASS  Untied pharmacy account opens any clinic: 200, as set up for the demo
+   PASS  After tying it: its own clinic still opens: 200
+   PASS  After tying it: another clinic is refused: 403, Your account works at one clinic only. Ask the administrator to move it.
+
+Finished. Part 3 shows the clinic restriction working: the administrator
+turns it on per account, and the system then refuses every other clinic.
+
+MediClinicTrack data check. Made-up data, temporary copy.
+
+1. Build the database and load the practice data
+   24 tables. Broken links between tables: 0.
+
+2. Book a time that is already taken
+   REFUSED: UNIQUE constraint failed: appointment.slot_id
+
+3. Book the same time after the first person cancels
+   SAVED
+
+4. Two people at once, WITH the database rule
+   Both saw 0 bookings. First: saved. Second: refused. Live bookings now: 1.
+
+5. Two people at once, WITHOUT the rule (this temporary copy only)
+   Both saw 0 bookings. First: saved. Second: saved. Live bookings now: 2.
+
+6. Add the same patient again, in capital letters
+   REFUSED: UNIQUE constraint failed: patient.full_name, patient.date_of_birth
+
+7. Add the same patient with another phone
+   REFUSED: UNIQUE constraint failed: patient.full_name, patient.date_of_birth
+
+8. Give a patient a follow-up for a visit that does not exist
+   REFUSED: FOREIGN KEY constraint failed
+
+9. Change a line in the activity record
+   REFUSED: audit log is append-only
+
+Finished. SAVED in 3 is expected: that is the rule working. Every other change is refused by the database itself.

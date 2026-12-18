@@ -43,7 +43,7 @@ GitHub no longer accepts your account password when you push. Use one of these i
 | `booking-system/app.py` | Server: sign-in, role checks, booking rules, sample data | Yes |
 | `booking-system/schema.sql` | Database tables and the rules the database enforces | Yes, carefully (section 6) |
 | `booking-system/site/` | The screens: `index.html` public site, `app.html` the six roles | Yes |
-| `booking-system/tests.py` | 65 automated tests | Yes: add a test for each change |
+| `booking-system/tests.py` | 79 automated tests | Yes: add a test for each change |
 | `booking-system/tools/demo-api.js` | Stand-in for the server, used by the online demo | Yes, when you change a rule in `app.py` |
 | `booking-system/build_live.py` | Builds the online demo into `live/` | Run it; rarely edit it |
 | `booking-system/docs/` | Scripts that generate the ER diagram, data dictionary and test log | Run them after database or test changes |

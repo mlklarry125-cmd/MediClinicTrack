@@ -1,6 +1,6 @@
 """Run with:  python tests.py     Uses its own temporary database, never yours."""
-import os, sqlite3, tempfile, threading, time, unittest
-from datetime import datetime, timedelta
+import os, sqlite3, subprocess, sys, tempfile, threading, time, unittest
+from datetime import date, datetime, timedelta
 import app as m
 
 H = {"X-Requested-With": "MediClinicTrack"}
@@ -9,7 +9,7 @@ class Tests(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
         m.app.config["DATABASE"] = os.path.join(self.dir.name, "t.db"); m.app.secret_key = "test"
-        m.demo_clock(); m.reset()
+        m.demo_clock(); m.reset(); m.TRIES.clear(); m.FROM.clear()
         self.today = m.now().date()
     def tearDown(self):
         self.dir.cleanup()
@@ -20,7 +20,8 @@ class Tests(unittest.TestCase):
     def slot(self, days=0, time="11:00", clinician=1):
         con = sqlite3.connect(m.app.config["DATABASE"]); r = con.execute("SELECT slot_id FROM slot WHERE clinician_id=? AND starts_at=?", (clinician, f"{self.today + timedelta(days)} {time}")).fetchone(); con.close(); return r[0]
     def far(self):
-        return next(d for d in range(2, 9) if (self.today + timedelta(d)).weekday() < 5)
+        """The next clinic day at least two days ahead: a weekday that is not a public holiday."""
+        return next(d for d in range(2, 12) if (self.today + timedelta(d)).weekday() < 5 and not m.public_holiday(self.today + timedelta(d)))
 
     def test_T01_full_journey_book_checkin_followup_report(self):
         p = self.who("patient"); r = self.post(p, "appointments", type_id=1, slot_id=self.slot())
@@ -553,6 +554,108 @@ class Tests(unittest.TestCase):
         self.assertEqual(r.status_code, 409)
         self.assertEqual(self.post(doc, f"queue/{q}/consult", medicines=[]).status_code, 200)   # nothing was half-written
 
+    # ---------- added on 18 December 2026, after the requirements, security and database reviews ----------
+    def sql(self, *q):
+        con = sqlite3.connect(m.app.config["DATABASE"]); con.execute("PRAGMA foreign_keys = ON")
+        try: r = con.execute(*q).fetchall(); con.commit(); return r
+        finally: con.close()
+    def test_T66_public_holidays_stay_closed(self):
+        """FR12. Before 18 December a manager could open Christmas Day and a patient could book it."""
+        for d, closed in ((date(2026, 12, 25), 1), (date(2026, 12, 26), 1), (date(2027, 1, 1), 1), (date(2027, 1, 2), 1), (date(2027, 3, 26), 1), (date(2027, 3, 29), 1),
+                          (date(2027, 5, 6), 1), (date(2027, 7, 19), 1), (date(2027, 7, 20), 1), (date(2027, 12, 27), 1), (date(2026, 12, 28), 0), (date(2027, 1, 4), 0)):
+            self.assertEqual(bool(m.public_holiday(d)), bool(closed), d)
+        day = next(self.today + timedelta(d) for d in range(1, 400) if m.public_holiday(self.today + timedelta(d)))
+        r = self.post(self.who("manager"), "schedule", clinician_id=1, date=str(day), action="open"); self.assertEqual(r.status_code, 409); self.assertIn("closed", r.json["error"])
+        self.assertEqual(self.sql("SELECT COUNT(*) FROM slot WHERE date(starts_at)=?", (str(day),)), [(0,)])
+        self.sql("INSERT INTO slot(slot_id,clinician_id,starts_at) VALUES(99999,1,?)", (f"{day} 09:00",))            # a time left over from an older database
+        self.assertEqual(self.post(self.who("patient"), "appointments", type_id=1, slot_id=99999).status_code, 409)
+    def test_T67_a_copied_cookie_stops_working_after_sign_out(self):
+        """Before 18 December a cookie copied before sign-out still opened the clinician's list."""
+        c = self.who("clinician"); copy = m.app.test_client(); copy.set_cookie("session", c.get_cookie("session").value)
+        self.assertEqual(copy.get("/api/clinic").status_code, 200); self.post(c, "logout")
+        self.assertEqual(copy.get("/api/clinic").status_code, 401); self.assertEqual(self.who("clinician").get("/api/clinic").status_code, 200)
+    def test_T68_sign_in_never_shows_which_names_exist(self):
+        """Before 18 December only a real name was ever locked, and a made-up name was refused 100 times faster."""
+        real, made_up = [self.who("patient", "wrong").code for _ in range(7)], [self.who("nobody-here", "wrong").code for _ in range(7)]
+        self.assertEqual(real, made_up); self.assertEqual(real, [401] * 5 + [403] * 2)
+        def took(name): t = time.perf_counter(); self.who(name, "wrong"); return time.perf_counter() - t
+        a, b = min(took("reception") for _ in range(3)), min(took("nobody-else") for _ in range(3)); self.assertLess(max(a, b) / min(a, b), 3)
+    def test_T69_one_address_cannot_keep_guessing(self):
+        """Before 18 December one computer could try 60 names in a row."""
+        codes = [self.who(f"name{i}", "wrong").code for i in range(m.ADDRESS_LIMIT + 5)]; self.assertEqual(codes, [401] * m.ADDRESS_LIMIT + [429] * 5)
+        m.FROM["127.0.0.1"] = [t - m.ADDRESS_MINUTES * 60 for t in m.FROM["127.0.0.1"]]; self.assertEqual(self.who("patient").code, 200)          # after the wait
+    def test_T70_the_database_refuses_bad_values_itself(self):
+        """Before 18 December the program refused these, but a tool writing straight to the database could save them."""
+        person = "INSERT INTO patient(full_name,date_of_birth,phone) VALUES('New Person',?,?)"; self.sql(person, ("1990-01-01", "71000009"))
+        for what, q in (("birth date in words", (person, ("not a date", "71000009"))), ("30 February", (person, ("1990-02-30", "71000009"))), ("born in 2090", (person, ("2090-01-01", "71000009"))),
+                        ("phone in letters", (person, ("1991-01-01", "abc"))), ("short phone", (person, ("1991-01-01", "123"))),
+                        ("made-up stage", ("INSERT INTO visit_step(queue_id,stage,entered_at) VALUES(1,'banana','2026-12-18 08:00')",)),
+                        ("temperature of 400", ("UPDATE vitals SET temperature=400",)), ("temperature in words", ("UPDATE vitals SET temperature='hot'",)),
+                        ("a room in another clinic", ("UPDATE clinician SET room_id=10 WHERE clinician_id=1",)), ("follow-up due soon", ("UPDATE follow_up SET due_date='soon'",))):
+            with self.subTest(what), self.assertRaises(sqlite3.IntegrityError): self.sql(*q)
+    def test_T71_reception_confirms_a_visit_that_needs_approval(self):
+        """FR4, the second half: what happens after a visit is held."""
+        p = self.who("patient"); a = self.post(p, "appointments", type_id=4, slot_id=self.slot()).json["appointment_id"]
+        self.assertEqual(self.post(p, f"appointments/{a}/status", status="Confirmed").status_code, 409)               # a patient cannot approve their own visit
+        self.assertEqual(self.post(self.who("reception"), f"appointments/{a}/status", status="Confirmed").status_code, 200)
+        mine = p.get("/api/my").json; self.assertEqual(mine["appointments"][0]["status"], "Confirmed"); self.assertTrue(any("is confirmed" in x["message"] for x in mine["messages"]))
+    def test_T72_the_report_counts_missed_cancelled_and_overdue(self):
+        """FR11. T01 checked only the visits that were seen."""
+        r, g = self.who("reception"), self.who("manager"); url = f"/api/report?from={self.today - timedelta(1)}&to={self.today}"; before = g.get(url).json
+        self.post(r, "appointments/104/status", status="Missed"); a = self.post(r, "appointments", patient_id=3, type_id=1, slot_id=self.slot()).json["appointment_id"]
+        self.post(r, f"appointments/{a}/status", status="Cancelled"); after = g.get(url).json
+        self.assertEqual((after["counts"]["Missed"], after["counts"]["Cancelled"]), (before["counts"].get("Missed", 0) + 1, before["counts"].get("Cancelled", 0) + 1))
+        self.assertEqual((after["missed_rate"], after["overdue"]), (100, 1))
+    def test_T73_the_administrator_adds_staff_and_sets_the_approval_rule(self):
+        """FR13."""
+        a = self.who("admin"); body = dict(role="reception", username="newdesk", password="Front-desk-88")
+        self.assertEqual(self.post(self.who("manager"), "admin/staff", **body).status_code, 403); self.assertEqual(self.post(a, "admin/staff", **body).status_code, 201)
+        self.assertEqual(self.who("newdesk", "Front-desk-88").get(f"/api/day?date={self.today}").status_code, 200)
+        self.post(a, "admin/types/1"); self.assertEqual(self.post(self.who("patient"), "appointments", type_id=1, slot_id=self.slot()).json["status"], "Pending")
+    def test_T74_the_manager_sees_the_minutes_at_each_stage(self):
+        """FR25."""
+        t = {x["stage"]: x for x in self.who("manager").get(f"/api/report?from={self.today}&to={self.today}").json["times"]}
+        self.assertTrue({"registration", "vitals"} <= set(t)); self.assertTrue(all(x["n"] > 0 and x["minutes"] >= 0 for x in t.values()))
+    def test_T75_on_a_host_the_cookie_travels_only_over_https(self):
+        """Before 18 December the cookie was not marked Secure on the live site."""
+        code = "import app as m; m.app.secret_key='x'; print(m.app.config['SESSION_COOKIE_SECURE'], m.app.test_client().get('/').headers.get('Strict-Transport-Security'))"
+        out = subprocess.run([sys.executable, "-c", code], env={**os.environ, "RENDER": "true"}, capture_output=True, text=True, cwd=m.HERE).stdout
+        self.assertIn("True max-age=31536000", out); self.assertFalse(m.app.config["SESSION_COOKIE_SECURE"])                      # off on your own computer, which has no HTTPS
+    def test_T76_an_older_database_is_brought_up_to_date(self):
+        """The live site keeps its data, so the new column and the holiday rule must reach it."""
+        day = next(self.today + timedelta(d) for d in range(1, 400) if m.public_holiday(self.today + timedelta(d)))
+        self.sql("ALTER TABLE user DROP COLUMN session_no"); self.sql("INSERT INTO slot(clinician_id,starts_at) VALUES(1,?)", (f"{day} 09:00",)); m.upgrade()
+        self.assertEqual(self.sql("SELECT COUNT(*) FROM slot WHERE date(starts_at)=?", (str(day),)), [(0,)]); self.assertEqual(self.who("patient").get("/api/my").status_code, 200)
+    def code_for(self, who, url, **body):
+        r = self.post(who, url, **body); self.assertEqual(r.status_code, 200); return r.get_json()
+    def test_T77_a_forgotten_password_is_changed_with_a_code_from_the_desk(self):
+        """FR18. All six members rated this the worst open problem on 18 December."""
+        desk, old = self.who("reception"), self.who("patient"); [self.who("patient", "wrong") for _ in range(5)]; self.assertEqual(self.who("patient").code, 403)   # locked out
+        got = self.code_for(desk, "desk/password-code", patient_id=1); self.assertRegex(got["code"], r"^\d{6}$")
+        any_one = m.app.test_client(); new = dict(username=got["username"], code=got["code"], password="Kgosi-new-2026")
+        self.assertEqual(self.post(any_one, "password", **new).status_code, 200); self.assertEqual(self.who("patient", "Kgosi-new-2026").code, 200)        # signs in, and no longer locked
+        self.assertEqual(self.who("patient").code, 401); self.assertEqual(old.get("/api/my").status_code, 401)                                     # old password and old session are gone
+        self.assertEqual(self.post(any_one, "password", **new).status_code, 401)                                                                 # the code works once
+        self.assertTrue(any("password was changed" in x["message"] for x in self.who("patient", "Kgosi-new-2026").get("/api/my").get_json()["messages"]))
+        con = sqlite3.connect(m.app.config["DATABASE"]); acts = [r[0] for r in con.execute("SELECT action FROM audit_log")]; con.close()
+        self.assertTrue(any("gave a password code" in a for a in acts)); self.assertFalse(any(got["code"] in a for a in acts))                    # recorded, without the code
+    def test_T78_a_password_code_cannot_be_guessed_or_kept(self):
+        desk, x = self.who("reception"), m.app.test_client(); new = lambda c, n="patient": self.post(x, "password", username=n, code=c, password="Kgosi-new-2026").status_code
+        c = self.code_for(desk, "desk/password-code", patient_id=1)["code"]; bad = "000000" if c != "000000" else "111111"
+        self.assertEqual([new(bad) for _ in range(5)], [401] * 5); self.assertEqual(new(c), 401)                                                    # five wrong codes, and the code is gone
+        c = self.code_for(desk, "desk/password-code", patient_id=1)["code"]; self.sql("UPDATE user SET reset_until='2020-01-01 00:00' WHERE username='patient'"); self.assertEqual(new(c), 401)   # too old
+        self.assertEqual(new(c, "nobody-here"), 401)                                                                                              # a name nobody has gets the same answer
+        con = sqlite3.connect(m.app.config["DATABASE"]); h = con.execute("SELECT reset_hash FROM user WHERE username='patient'").fetchone()[0]; con.close(); self.assertNotIn(c, h); self.assertTrue(h.startswith("scrypt"))
+        m.FROM.clear(); c = self.code_for(desk, "desk/password-code", patient_id=1)["code"]; self.assertEqual(self.post(x, "password", username="patient", code=c, password="short").status_code, 400); self.assertEqual(new(c), 200)  # a weak password does not burn the code
+    def test_T79_each_role_gives_codes_only_to_its_own_people(self):
+        desk, boss = self.who("reception"), self.who("admin"); ids = {u["username"]: u["user_id"] for u in boss.get("/api/admin").get_json()["users"]}
+        for n in ("patient", "clinician", "pharmacy", "manager", "admin"): self.assertEqual(self.post(self.who(n), "desk/password-code", patient_id=1).status_code, 403)
+        for n in ("patient", "reception", "clinician", "pharmacy", "manager"): self.assertEqual(self.post(self.who(n), f"admin/users/{ids['pharmacy']}/password-code", x=1).status_code, 403)
+        c = self.code_for(boss, f"admin/users/{ids['pharmacy']}/password-code", x=1)["code"]; self.assertEqual(self.post(m.app.test_client(), "password", username="pharmacy", code=c, password="Kgosi-new-2026").status_code, 200)
+        self.assertEqual(self.post(boss, f"admin/users/{ids['admin']}/password-code", x=1).status_code, 409)                                       # not for yourself
+        self.assertEqual(self.post(boss, "admin/users/1/password-code", x=1).status_code, 409)                                                  # not for a patient
+        self.sql("INSERT INTO patient(full_name,date_of_birth,phone) VALUES('Walk In','1980-01-01','71000088')"); con = sqlite3.connect(m.app.config["DATABASE"]); pid = con.execute("SELECT MAX(patient_id) FROM patient").fetchone()[0]; con.close()
+        self.assertEqual(self.post(desk, "desk/password-code", patient_id=pid).status_code, 409)                                                  # no account, so no code
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

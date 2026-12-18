@@ -5,7 +5,7 @@ Later runs:  python app.py --demo          (keeps everything you saved)
 --reset  deletes the database and loads made-up sample data
 --demo   starts the system clock at 07:45 so a whole clinic day can be shown at any hour
 """
-import json, math, os, re, secrets, sqlite3, sys, time
+import gzip, json, math, os, re, secrets, sqlite3, sys, time
 from datetime import date, datetime, timedelta
 from functools import wraps
 import csv
@@ -21,15 +21,21 @@ SEEN_READS = set()        # read entries already written today, so polling does 
 # purged on a timer. The record holds codes and reference numbers, never patient names.
 WATCH_LIMIT = 10          # one patient may follow this many services at once
 MAX_FAILED_LOGINS = 5
+ADDRESS_LIMIT, ADDRESS_MINUTES = 30, 10   # wrong sign-ins allowed from one address before it has to wait
 DEMO_PASSWORD = "Clinic-demo-1"
+ONLINE = bool(os.environ.get("RENDER") or os.environ.get("MCT_HTTPS"))   # on a host, behind HTTPS
 
 app = Flask(__name__, static_folder=None)
 # A host sets DATA_DIR to a folder that survives a restart. Locally it is just this folder.
 DATA = os.environ.get("DATA_DIR") or HERE
 os.makedirs(DATA, exist_ok=True)
 app.config.update(DATABASE=os.path.join(DATA, "mediclinictrack.db"), CLOCK_OFFSET=timedelta(0),
-                  SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Strict",
+                  SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Strict", SESSION_COOKIE_SECURE=ONLINE,
                   PERMANENT_SESSION_LIFETIME=timedelta(minutes=20), MAX_CONTENT_LENGTH=64 * 1024)
+
+if ONLINE:
+    from werkzeug.middleware.proxy_fix import ProxyFix
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1)   # the host passes on the visitor's own address
 
 
 # ---------- helpers ----------
@@ -151,8 +157,8 @@ def role(*allowed):
     def wrap(f):
         @wraps(f)
         def inner(*a, **k):
-            u = one("SELECT user_id, username, role, clinic_id FROM user WHERE user_id=? AND active=1", session.get("uid"))
-            if not u:
+            u = one("SELECT user_id, username, role, clinic_id, session_no FROM user WHERE user_id=? AND active=1", session.get("uid"))
+            if not u or u["session_no"] != session.get("n", 0):      # signing out raises session_no, so a copied cookie stops working
                 session.clear()
                 raise Problem("Sign in to continue.", 401)
             if allowed and u["role"] not in allowed:
@@ -169,14 +175,24 @@ def same_site_only():
     if request.method != "GET" and request.headers.get("X-Requested-With") != "MediClinicTrack":
         raise Problem("Request refused.", 403)
 
+SQUEEZE = {"text/html", "text/css", "text/javascript", "application/javascript", "image/svg+xml"}
+
 @app.after_request
 def headers(r):
     r.headers["X-Content-Type-Options"] = "nosniff"
     r.headers["X-Frame-Options"] = "DENY"
+    if ONLINE:
+        r.headers["Strict-Transport-Security"] = "max-age=31536000"
     # Google sign-in needs the address of this page when it runs on http://localhost
     r.headers["Referrer-Policy"] = "no-referrer-when-downgrade" if request.path == "/app" and google_client_id() else "same-origin"
     if request.path.startswith("/api"):
         r.headers["Cache-Control"] = "no-store"
+    elif r.status_code == 200 and "gzip" in request.headers.get("Accept-Encoding", "") and r.mimetype in SQUEEZE:
+        # pages and scripts are sent compressed: about a quarter of the size, so less mobile data
+        r.direct_passthrough = False
+        r.set_data(gzip.compress(r.get_data(), 6))
+        r.headers["Content-Encoding"] = "gzip"
+        r.headers["Vary"] = "Accept-Encoding"
     return r
 
 @app.errorhandler(Problem)
@@ -296,28 +312,94 @@ def last_admin(u):
                WHERE role='admin' AND active=1 AND failed_logins < ?""", MAX_FAILED_LOGINS)["n"]
     return n == 0
 
+TRIES, FROM = {}, {}       # wrong sign-ins for names nobody has, and wrong sign-ins by address
+NOBODY = generate_password_hash(secrets.token_hex(16))     # checked for unknown names, so both answers take the same time
+
 @app.post("/api/login")
 def login():
     name, pw = field("username", "your username"), field("password", "your password", 200)
+    where, t = request.remote_addr or "?", time.time()
+    recent = [x for x in FROM.get(where, []) if t - x < ADDRESS_MINUTES * 60]
+    if len(recent) >= ADDRESS_LIMIT:
+        raise Problem(f"Too many wrong tries from this address. Wait {ADDRESS_MINUTES} minutes and try again.", 429)
     u = one("SELECT * FROM user WHERE username=?", name)
-    if u and u["failed_logins"] >= MAX_FAILED_LOGINS and not last_admin(u):
+    # A name nobody has locks after five tries too, so the answer never shows which names are real.
+    if (u["failed_logins"] if u else TRIES.get(name.lower(), 0)) >= MAX_FAILED_LOGINS and not (u and last_admin(u)):
         raise Problem("This account is locked. Ask the administrator to unlock it.", 403)
     if u and u["failed_logins"] >= MAX_FAILED_LOGINS and last_admin(u):
         # Locking the only administrator would leave nobody able to unlock anyone.
         # Slow the guessing down instead, and leave the attempt in the audit log.
         time.sleep(min(8, u["failed_logins"] - MAX_FAILED_LOGINS + 2))
-    if not u or not u["active"] or not check_password_hash(u["password_hash"], pw):
+    right = check_password_hash(u["password_hash"] if u else NOBODY, pw)
+    if not u or not u["active"] or not right:
+        if len(FROM) > 5000: FROM.clear()
+        FROM[where] = recent + [t]
         if u:
             db().execute("UPDATE user SET failed_logins=failed_logins+1 WHERE user_id=?", (u["user_id"],))
             audit("failed sign-in", u["user_id"]); db().commit()
+        else:
+            if len(TRIES) > 5000: TRIES.clear()
+            TRIES[name.lower()] = TRIES.get(name.lower(), 0) + 1
         raise Problem("The username or password is wrong.", 401)
     page = (request.get_json(silent=True) or {}).get("as")        # each stakeholder has a sign-in page
     if page and page != u["role"]:                                # said only after the password is proved right
         raise Problem(f"This account belongs on another page. Choose {ROLE_NAMES[u['role']]} to sign in.", 403)
     db().execute("UPDATE user SET failed_logins=0 WHERE user_id=?", (u["user_id"],))
-    session.clear(); session["uid"] = u["user_id"]; session.permanent = True
+    session.clear(); session["uid"] = u["user_id"]; session["n"] = u["session_no"]; session.permanent = True
     audit("signed in"); db().commit()
     return me()
+
+# ---------- a forgotten password ----------
+# There is no email or SMS, so a person proves who they are at the desk. Reception checks a patient's ID,
+# the administrator knows the staff member, and either gives a code that works once for 15 minutes.
+CODE_MINUTES = 15
+
+def new_code(u):
+    code = f"{secrets.randbelow(10 ** 6):06d}"
+    until = (now() + timedelta(minutes=CODE_MINUTES)).strftime("%Y-%m-%d %H:%M")
+    db().execute("UPDATE user SET reset_hash=?, reset_until=? WHERE user_id=?", (generate_password_hash(code), until, u["user_id"]))
+    TRIES.pop(("code", u["username"].lower()), None)
+    audit(f"gave a password code for account {u['user_id']}"); db().commit()
+    return jsonify(username=u["username"], code=code, until=until[11:])
+
+@app.post("/api/desk/password-code")
+@role("reception")
+def patient_code():
+    u = one("SELECT u.* FROM patient p JOIN user u USING(user_id) WHERE p.patient_id=? AND u.active=1", number("patient_id", "a patient"))
+    if not u:
+        raise Problem("This patient has no online account, so there is no password to change.", 409)
+    return new_code(u)
+
+@app.post("/api/admin/users/<int:uid>/password-code")
+@role("admin")
+def staff_code(uid):
+    u = one("SELECT * FROM user WHERE user_id=? AND role!='patient' AND active=1", uid)
+    if not u or uid == g.user["user_id"]:
+        raise Problem("Choose another active staff account. Patients get their code at reception.", 409)
+    return new_code(u)
+
+@app.post("/api/password")
+def choose_password():
+    name, code, where, t = field("username", "your username"), field("code", "the six-digit code", 12).replace(" ", ""), request.remote_addr or "?", time.time()
+    recent = [x for x in FROM.get(where, []) if t - x < ADDRESS_MINUTES * 60]
+    if len(recent) >= ADDRESS_LIMIT:
+        raise Problem(f"Too many wrong tries from this address. Wait {ADDRESS_MINUTES} minutes and try again.", 429)
+    pw = password_field(); key = ("code", name.lower())
+    u = one("SELECT * FROM user WHERE username=? AND active=1", name)
+    right = check_password_hash(u["reset_hash"] if u and u["reset_hash"] else NOBODY, code)
+    if not u or not u["reset_hash"] or not right or u["reset_until"] < now().strftime("%Y-%m-%d %H:%M"):
+        FROM[where] = recent + [t]; TRIES[key] = TRIES.get(key, 0) + 1
+        if u and TRIES[key] >= MAX_FAILED_LOGINS:              # five wrong codes, and the code is gone
+            db().execute("UPDATE user SET reset_hash=NULL, reset_until=NULL WHERE user_id=?", (u["user_id"],))
+        if u: audit("wrong password code", u["user_id"]); db().commit()
+        raise Problem("That code is wrong, used or too old. Ask for a new one at reception, or from your administrator.", 401)
+    db().execute("UPDATE user SET password_hash=?, failed_logins=0, session_no=session_no+1, reset_hash=NULL, reset_until=NULL WHERE user_id=?",
+                 (generate_password_hash(pw), u["user_id"]))
+    TRIES.pop(key, None); audit("chose a new password with a code", u["user_id"])
+    p = one("SELECT patient_id FROM patient WHERE user_id=?", u["user_id"])
+    if p: notify(p["patient_id"], "Your password was changed with a code from reception. If this was not you, call the clinic.")
+    db().commit(); session.clear()
+    return jsonify(ok=True)
 
 # ---------- Google sign-in, for patients only ----------
 def google_client_id():
@@ -363,7 +445,7 @@ def google_login():
         return jsonify(needs_details=True, name=who.get("name", ""))
     if not u["active"] or u["role"] != "patient":
         raise Problem("This account cannot sign in with Google.", 403)
-    session["uid"] = u["user_id"]; session.permanent = True
+    session["uid"] = u["user_id"]; session["n"] = u["session_no"]; session.permanent = True
     audit("signed in with Google"); db().commit()
     return me()
 
@@ -387,7 +469,10 @@ def google_finish():
 
 @app.post("/api/logout")
 def logout():
-    session.clear()
+    """Ends every open session of this account, on every computer. On a shared clinic computer that is the safe choice."""
+    if db().execute("UPDATE user SET session_no=session_no+1 WHERE user_id=? AND session_no=?", (session.get("uid"), session.get("n", 0))).rowcount:
+        audit("signed out")
+    db().commit(); session.clear()
     return jsonify(ok=True)
 
 @app.get("/api/me")
@@ -415,6 +500,7 @@ def add_patient(user_id=None):
 
 def add_user(role_name):
     try:
+        TRIES.pop(field("username", "a username", 30).lower(), None)
         return db().execute("INSERT INTO user(username,password_hash,role) VALUES(?,?,?)",
                             (field("username", "a username", 30), generate_password_hash(password_field()), role_name)).lastrowid
     except sqlite3.IntegrityError:
@@ -928,6 +1014,9 @@ def book():
         raise Problem("Choose a visit type and a time.")
     if s["starts_at"] <= stamp():
         raise Problem("That time has passed. Choose a later one.")
+    d = date.fromisoformat(s["starts_at"][:10])
+    if d != now().date() and public_holiday(d):
+        raise Problem(f"The clinics are closed on {d.day} {d:%B}, {public_holiday(d)}. Choose another day.", 409)
     if one("""SELECT 1 FROM appointment a JOIN slot USING(slot_id) WHERE a.patient_id=? AND starts_at=? AND status<>'Cancelled'""",
            p["patient_id"], s["starts_at"]):
         raise Problem("This patient already has an appointment at that time.", 409)
@@ -1195,6 +1284,20 @@ def report():
                            LEFT JOIN appointment a ON a.slot_id=s.slot_id AND a.status<>'Cancelled'
                            WHERE (? IS NULL OR c.clinic_id=?) GROUP BY c.clinician_id ORDER BY c.full_name""", *span, k, k))
 
+def public_holiday(d):
+    """The name of Botswana's public holiday on this day, or None. A fixed holiday on a Sunday also gives the Monday."""
+    fixed = {(1, 1): "New Year's Day", (1, 2): "the New Year holiday", (5, 1): "Labour Day", (7, 1): "Sir Seretse Khama Day",
+             (9, 30): "Botswana Day", (10, 1): "the Botswana Day holiday", (12, 25): "Christmas Day", (12, 26): "Boxing Day"}
+    y = d.year; a, b, c = y % 19, y // 100, y % 100                                  # Easter Sunday
+    h = (19 * a + b - b // 4 - (b - (b + 8) // 25 + 1) // 3 + 15) % 30
+    l = (32 + 2 * (b % 4) + 2 * (c // 4) - h - c % 4) % 7; m = (a + 11 * h + 22 * l) // 451
+    easter = date(y, (h + l - 7 * m + 114) // 31, (h + l - 7 * m + 114) % 31 + 1)
+    moving = {-2: "Good Friday", -1: "Easter Saturday", 1: "Easter Monday", 39: "Ascension Day"}
+    third = next(date(y, 7, k) for k in range(15, 22) if date(y, 7, k).weekday() == 0)   # third Monday of July
+    yesterday = d - timedelta(1)
+    return (fixed.get((d.month, d.day)) or moving.get((d - easter).days) or {third: "President's Day", third + timedelta(1): "the President's Day holiday"}.get(d)
+            or ("a public holiday" if d.weekday() == 0 and (yesterday.month, yesterday.day) in fixed else None))
+
 def open_slots(con, clinician_id, d, start="08:00", end="16:30"):
     t = datetime.fromisoformat(f"{d} {start}"); stop = datetime.fromisoformat(f"{d} {end}"); n = 0
     while t < stop:
@@ -1212,6 +1315,8 @@ def schedule():
     if not one("SELECT 1 FROM clinician WHERE clinician_id=?", cid):
         raise Problem("Choose a clinician.", 404)
     if field("action", "an action") == "open":
+        if public_holiday(d):
+            raise Problem(f"{d.day} {d:%B} is {public_holiday(d)}. The clinics are closed, so no times can be opened.", 409)
         n = open_slots(db(), cid, d); msg = f"{n} times opened."
     else:
         n = db().execute("DELETE FROM slot WHERE clinician_id=? AND date(starts_at)=? AND slot_id NOT IN (SELECT slot_id FROM appointment)", (cid, d.isoformat())).rowcount
@@ -1321,9 +1426,8 @@ def reset():
     q = con.execute("INSERT INTO queue_entry(clinic_id,patient_id,ticket,place,stage,status,joined_at) VALUES(1,1,3,'here','pharmacy','done',?)", (old,)).lastrowid
     con.execute("INSERT INTO prescription(queue_id,medicine_id,directions,repeats_left,status) VALUES(?,5,'Sample directions from the clinician',2,'collected')", (q,))
     today = now().date()
-    closed = {(12, 25), (12, 26), (1, 1), (1, 2)}  # Christmas and New Year public holidays
-    days = [today + timedelta(d) for d in range(-7, 22)]
-    days = [d for d in days if (today - d).days in (0, 1, 7) or (d.weekday() < 5 and (d.month, d.day) not in closed)]
+    days = [today + timedelta(d) for d in range(-7, 22)]      # today always has times, so the demo works on any day
+    days = [d for d in days if (today - d).days in (0, 1, 7) or (d.weekday() < 5 and not public_holiday(d))]
     for d in days:
         for c in range(1, 31):
             open_slots(con, c, d)
@@ -1355,6 +1459,14 @@ def upgrade():
     if "contacted_at" not in have("follow_up"):
         con.execute("ALTER TABLE follow_up ADD COLUMN contacted_at TEXT")
         con.execute("ALTER TABLE follow_up ADD COLUMN contacted_by INTEGER REFERENCES user")
+    if "session_no" not in have("user"):
+        con.execute("ALTER TABLE user ADD COLUMN session_no INTEGER NOT NULL DEFAULT 0")
+    if "reset_hash" not in have("user"):
+        con.execute("ALTER TABLE user ADD COLUMN reset_hash TEXT")
+        con.execute("ALTER TABLE user ADD COLUMN reset_until TEXT")
+    for s in con.execute("SELECT DISTINCT date(starts_at) FROM slot WHERE date(starts_at) > ?", (now().date().isoformat(),)).fetchall():
+        if public_holiday(date.fromisoformat(s[0])):             # free times opened on a holiday before 18 Dec 2026
+            con.execute("DELETE FROM slot WHERE date(starts_at)=? AND slot_id NOT IN (SELECT slot_id FROM appointment)", (s[0],))
     con.execute("CREATE TABLE IF NOT EXISTS reminder (appointment_id INTEGER PRIMARY KEY REFERENCES appointment, sent_at TEXT NOT NULL)")
     # Databases made before 17 Dec 2026 allowed one person twice with a new phone number.
     # SQLite cannot change a table's UNIQUE rule in place, so the rule is added as an index.
