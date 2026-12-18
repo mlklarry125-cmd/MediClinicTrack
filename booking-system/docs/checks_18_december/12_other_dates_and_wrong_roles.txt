@@ -1,0 +1,15 @@
+Run by Claude, 18 December 2026, on the version in this folder.
+All 79 tests, with the clock set to eleven other dates.
+2026-12-19 79 run 0 failed []
+2026-12-22 79 run 0 failed []
+2026-12-23 79 run 0 failed []
+2026-12-24 79 run 0 failed []
+2026-12-25 79 run 0 failed []
+2026-12-29 79 run 0 failed []
+2026-12-30 79 run 0 failed []
+2026-12-31 79 run 0 failed []
+2027-01-01 79 run 0 failed []
+2027-01-04 79 run 0 failed []
+2027-03-24 79 run 0 failed []
+
+Requests with the wrong role: 260 of 260 refused, on 69 routes.

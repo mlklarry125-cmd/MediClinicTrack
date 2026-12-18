@@ -1,0 +1,496 @@
+Run by Claude, 18 December 2026, on the version in this folder.
+A simulated screen reader (Guidepup virtual screen reader). This is not a test with NVDA or TalkBack, or with a person who uses one.
+
+=== Sign-in page: 61 phrases
+   document
+   link, Skip to content
+   banner
+   link, MediClinicTrack
+   MediClinicTrack
+   end of link, MediClinicTrack
+   end of banner
+   main
+   link, A stethoscope resting on a teal surface Patients Take a token, book a time and watch your place in line.
+   image, A stethoscope resting on a teal surface
+   Patients
+   Take a token, book a time and watch your place in line.
+   end of link, A stethoscope resting on a teal surface Patients Take a token, book a time and watch your place in line.
+   heading, Sign in, level 1
+   Sign
+   in
+   end of heading, Sign in, level 1
+   paragraph
+   Use your account credentials. MediClinicTrack securely identifies your role and opens the correct workspace automatically.
+   end of paragraph
+   button, Continue with Google
+   paragraph
+   or use your username
+   end of paragraph
+   form
+   Username
+   textbox, Username, required
+   Password
+   Password
+   button, Sign in
+   button, Use the demo account
+   end of form
+   group
+   New patient? Create an account
+   form
+   Full name
+   textbox, Full name, required
+   Date of birth
+   Date of birth
+   Phone, for example 71 234 567
+   textbox, Phone, for example 71 234 567, required
+   Choose a username
+   textbox, Choose a username, required
+   Choose a password, 10 characters or more
+   Choose a password, 10 characters or more
+   checkbox, I agree that the clinic may use these details to manage my appointments., not checked
+   I agree that the clinic may use these details to manage my appointments.
+   button, Create account
+   end of form
+   end of group
+   paragraph
+   All the people in this system are made up. Do not enter real patient details.
+   end of paragraph
+   link, A clinician in blue scrubs holding a clipboard, with a stethoscope around the neck Clinic staff Fill in a staff demo account
+   image, A clinician in blue scrubs holding a clipboard, with a stethoscope around the neck
+   Clinic staff
+   Fill in a staff demo account
+   end of link, A clinician in blue scrubs holding a clipboard, with a stethoscope around the neck Clinic staff Fill in a staff demo account
+   end of main
+   button, Need help?
+   end of document
+  UNNAMED: []
+
+=== Patient, Get seen: 94 phrases
+   document
+   link, Skip to content
+   banner
+   link, MediClinicTrack
+   MediClinicTrack
+   end of link, MediClinicTrack
+   Sample Patient One, patient, demo clock 07:50
+   button, Sign out
+   end of banner
+   main
+   group, Sections
+   button, Get seen, pressed
+   button, Book a time, not pressed
+   button, My visits 1, not pressed
+   My visits
+   1
+   end of button, My visits 1, not pressed
+   button, Messages, not pressed
+   button, Alerts, not pressed
+   end of group, Sections
+   heading, Hello, Sample Patient One, level 1
+   paragraph
+   Tlokweng Main Clinic
+   end of paragraph
+   T7-03
+   paragraph
+   Leave home now. Your turn is close.
+   end of paragraph
+   list
+   listitem, level 1, position 1, set size 4
+   Registration
+   Not needed
+   end of listitem, level 1, position 1, set size 4
+   listitem, level 1, position 2, set size 4
+   Vital signs
+   1 ahead, your turn about 07:56
+   end of listitem, level 1, position 2, set size 4
+   listitem, level 1, position 3, set size 4
+   Consultation
+   About 08:03
+   end of listitem, level 1, position 3, set size 4
+   listitem, level 1, position 4, set size 4
+   Pharmacy
+   About 08:15
+   end of listitem, level 1, position 4, set size 4
+   end of list
+   term
+   Being served
+   end of term
+   definition
+   No one yet
+   end of definition
+   term
+   Wait for this step
+   end of term
+   definition
+   5 min
+   end of definition
+   term
+   Finished by about
+   end of term
+   definition
+   08:21
+   end of definition
+   term
+   Seat
+   end of term
+   definition
+   3
+   end of definition
+   paragraph
+   If life is in danger, do not wait. Call 997.
+   end of paragraph
+   link, Call 997
+   button, Send my location on WhatsApp
+   paragraph
+   The link opens WhatsApp to the nearest clinic, with your location already written in. You still press send yourself. It does not call anyone.
+   end of paragraph
+   button, I am at the clinic
+   button, Show me inside the clinic
+   button, Give up my place
+   paragraph
+   Dr Sample M
+   is seeing patients now in consulting room 1.
+   end of paragraph
+   paragraph
+   This page updates itself. Times are estimates, and urgent patients go first.
+   end of paragraph
+   paragraph
+   Practice data. Rooms, staff and times are made up, so do not travel to a clinic because of them.
+   end of paragraph
+   end of main
+   button, Need help?
+   end of document
+  UNNAMED: []
+
+=== Patient, Book a time: 202 phrases
+   document
+   link, Skip to content
+   banner
+   link, MediClinicTrack
+   MediClinicTrack
+   end of link, MediClinicTrack
+   Sample Patient One, patient, demo clock 07:50
+   button, Sign out
+   end of banner
+   main
+   group, Sections
+   button, Get seen, not pressed
+   button, Book a time, pressed
+   button, My visits 1, not pressed
+   My visits
+   1
+   end of button, My visits 1, not pressed
+   button, Messages, not pressed
+   button, Alerts, not pressed
+   end of group, Sections
+   heading, Hello, Sample Patient One, level 1
+   paragraph
+   Practice data. Rooms, staff and times are made up, so do not travel to a clinic because of them.
+   end of paragraph
+   heading, Book a time, level 2
+   form
+   group, 1. Which clinic?
+   1. Which clinic?
+   Clinic
+   combobox, Clinic, 1, has popup listbox, not expanded
+   group, Government
+   option, Mafitlhakgosi Clinic, Tlokweng, 1, selected, position 1, set size 10
+   option, Julia Molefhe Clinic, Block 9, Gaborone, 2, not selected, position 2, set size 10
+   option, Extension 2 Clinic, Balebi, Extension 2, 3, not selected, position 3, set size 10
+   option, Gaborone West Clinic, Gaborone West, 4, not selected, position 4, set size 10
+   option, Village Clinic (Extension 15), Maratadiba, The Village, 5, not selected, position 5, set size 10
+   option, Old Naledi Clinic, Old Naledi, 6, not selected, position 6, set size 10
+   option, Tlokweng Main Clinic, Tlokweng, 7, not selected, position 7, set size 10
+   option, Bontleng Clinic, Independence Ave, Bontleng, 8, not selected, position 8, set size 10
+   option, Broadhurst 3 Clinic, Broadhurst, 9, not selected, position 9, set size 10
+   option, Broadhurst 2 Clinic, Broadhurst, 10, not selected, position 10, set size 10
+   end of group, Government
+   group, Private
+   option, MultiCare Medical Centre, Plot 8003 Mmaseroka Rd, Lenganeng, 11, not selected, position 1, set size 5
+   option, AO Broadhurst Clinic, Plot 17945, Broadhurst, 12, not selected, position 2, set size 5
+   option, First Care Clinic, Plot 3417, Extension 12, 13, not selected, position 3, set size 5
+   option, Atlega Health Center, Plot 50370, Acumen Park, 14, not selected, position 4, set size 5
+   option, Sebele Private Clinic, Sebele Centre, 15, not selected, position 5, set size 5
+   end of group, Private
+   end of combobox, Clinic, 1, has popup listbox, not expanded
+   end of group, 1. Which clinic?
+   group, 2. What is the visit for?
+   2. What is the visit for?
+   radio, General consultation Confirmed at once, checked, position 1, set size 4
+   General consultation
+   Confirmed at once
+   radio, Follow-up visit Confirmed at once, not checked, position 2, set size 4
+   Follow-up visit
+   Confirmed at once
+   radio, Child health visit Confirmed at once, not checked, position 3, set size 4
+   Child health visit
+   Confirmed at once
+   radio, Minor procedure Reception must approve, not checked, position 4, set size 4
+   Minor procedure
+   Reception must approve
+   end of group, 2. What is the visit for?
+   group, 3. Who would you like to see?
+   3. Who would you like to see?
+   radio, Dr Sample A Doctor, consulting room 1, checked, position 1, set size 2
+   Dr Sample A
+   Doctor, consulting room 1
+   radio, Nurse Sample B Nurse, consulting room 2, not checked, position 2, set size 2
+   Nurse Sample B
+   Nurse, consulting room 2
+   end of group, 3. Who would you like to see?
+   group, 4. Which day?
+   4. Which day?
+   button, Earlier month, disabled
+   ‹
+   end of button, Earlier month, disabled
+   December 2026
+   button, Later month
+   ›
+   end of button, Later month
+   Mon
+   Tue
+   Wed
+   Thu
+   Fri
+   Sat
+   Sun
+   radio, 18 12 free, checked, position 1, set size 9
+   18
+   12 free
+   radio, 21 14 free, not checked, position 2, set size 9
+   21
+   14 free
+   radio, 22 15 free, not checked, position 3, set size 9
+   22
+   15 free
+   radio, 23 15 free, not checked, position 4, set size 9
+   23
+   15 free
+   radio, 24 15 free, not checked, position 5, set size 9
+   24
+   15 free
+   radio, 28 15 free, not checked, position 6, set size 9
+   28
+   15 free
+   radio, 29 15 free, not checked, position 7, set size 9
+   29
+   15 free
+   radio, 30 15 free, not checked, position 8, set size 9
+   30
+   15 free
+   radio, 31 15 free, not checked, position 9, set size 9
+   31
+   15 free
+   paragraph
+   Days you can book are outlined. Grey days are full or the clinic is closed.
+   end of paragraph
+   end of group, 4. Which day?
+   group, 5. What time?
+   5. What time?
+   paragraph
+   Morning
+   end of paragraph
+   radio, 08:00, taken, not checked, disabled, position 1, set size 15
+   08:00
+   radio, 08:30, taken, not checked, disabled, position 2, set size 15
+   08:30
+   radio, 09:00, taken, not checked, disabled, position 3, set size 15
+   09:00
+   radio, 09:30, not checked, position 4, set size 15
+   09:30
+   radio, 10:00, not checked, position 5, set size 15
+   10:00
+   radio, 10:30, not checked, position 6, set size 15
+   10:30
+   radio, 11:00, not checked, position 7, set size 15
+   11:00
+   radio, 11:30, not checked, position 8, set size 15
+   11:30
+   radio, 12:00, not checked, position 9, set size 15
+   12:00
+   radio, 12:30, not checked, position 10, set size 15
+   12:30
+   paragraph
+   Afternoon
+   end of paragraph
+   radio, 14:00, not checked, position 11, set size 15
+   14:00
+   radio, 14:30, not checked, position 12, set size 15
+   14:30
+   radio, 15:00, not checked, position 13, set size 15
+   15:00
+   radio, 15:30, not checked, position 14, set size 15
+   15:30
+   radio, 16:00, not checked, position 15, set size 15
+   16:00
+   paragraph
+   Crossed-out times are taken or have passed.
+   end of paragraph
+   end of group, 5. What time?
+   end of form
+   complementary, Your booking so far
+   heading, Your booking, level 2
+   term
+   Clinic
+   end of term
+   definition
+   Mafitlhakgosi Clinic
+   end of definition
+   term
+   Visit
+   end of term
+   definition
+   General consultation
+   end of definition
+   term
+   With
+   end of term
+   definition
+   Dr Sample A
+   end of definition
+   term
+   Day
+   end of term
+   definition
+   Friday 18 December
+   end of definition
+   term
+   Time
+   end of term
+   definition
+   Choose a time
+   end of definition
+   button, Book this visit
+   end of complementary, Your booking so far
+   end of main
+   button, Need help?
+   end of document
+  UNNAMED: []
+
+=== Patient, My visits 1: 29 phrases
+   document
+   link, Skip to content
+   banner
+   link, MediClinicTrack
+   MediClinicTrack
+   end of link, MediClinicTrack
+   Sample Patient One, patient, demo clock 07:50
+   button, Sign out
+   end of banner
+   main
+   group, Sections
+   button, Get seen, not pressed
+   button, Book a time, not pressed
+   button, My visits 1, pressed
+   My visits
+   1
+   end of button, My visits 1, pressed
+   button, Messages, not pressed
+   button, Alerts, not pressed
+   end of group, Sections
+   heading, Hello, Sample Patient One, level 1
+   heading, Coming up, level 2
+   Mon, 21 Dec 2026, 08:00
+   Confirmed
+   MCT-109, General consultation, Dr Sample A, Mafitlhakgosi Clinic
+   button, Cancel
+   end of main
+   button, Need help?
+   end of document
+  UNNAMED: []
+
+=== Patient, Messages: 27 phrases
+   document
+   link, Skip to content
+   banner
+   link, MediClinicTrack
+   MediClinicTrack
+   end of link, MediClinicTrack
+   Sample Patient One, patient, demo clock 07:50
+   button, Sign out
+   end of banner
+   main
+   group, Sections
+   button, Get seen, not pressed
+   button, Book a time, not pressed
+   button, My visits 1, not pressed
+   My visits
+   1
+   end of button, My visits 1, not pressed
+   button, Messages, pressed
+   button, Alerts, not pressed
+   end of group, Sections
+   heading, Hello, Sample Patient One, level 1
+   heading, Messages, level 2
+   MCT-109: General consultation with Dr Sample A on 2026-12-21 08:00 is confirmed.
+   Fri, 18 Dec 2026, 07:49
+   end of main
+   button, Need help?
+   end of document
+  UNNAMED: []
+
+=== Patient, Alerts: 63 phrases
+   document
+   link, Skip to content
+   banner
+   link, MediClinicTrack
+   MediClinicTrack
+   end of link, MediClinicTrack
+   Sample Patient One, patient, demo clock 07:50
+   button, Sign out
+   end of banner
+   main
+   group, Sections
+   button, Get seen, not pressed
+   button, Book a time, not pressed
+   button, My visits 1, not pressed
+   My visits
+   1
+   end of button, My visits 1, not pressed
+   button, Messages, not pressed
+   button, Alerts, pressed
+   end of group, Sections
+   heading, Hello, Sample Patient One, level 1
+   heading, Tell me when a service is back, level 2
+   paragraph
+   Some clinics run out of a service for a while. Ask us once, and you are told the day it is back. You are not told anything else.
+   end of paragraph
+   form
+   Which clinic
+   combobox, Which clinic, 1, has popup listbox, not expanded
+   group, Government
+   option, Mafitlhakgosi Clinic, Tlokweng, 1, not selected, position 1, set size 10
+   option, Julia Molefhe Clinic, Block 9, Gaborone, 2, not selected, position 2, set size 10
+   option, Extension 2 Clinic, Balebi, Extension 2, 3, not selected, position 3, set size 10
+   option, Gaborone West Clinic, Gaborone West, 4, not selected, position 4, set size 10
+   option, Village Clinic (Extension 15), Maratadiba, The Village, 5, not selected, position 5, set size 10
+   option, Old Naledi Clinic, Old Naledi, 6, not selected, position 6, set size 10
+   option, Tlokweng Main Clinic, Tlokweng, 7, not selected, position 7, set size 10
+   option, Bontleng Clinic, Independence Ave, Bontleng, 8, not selected, position 8, set size 10
+   option, Broadhurst 3 Clinic, Broadhurst, 9, not selected, position 9, set size 10
+   option, Broadhurst 2 Clinic, Broadhurst, 10, not selected, position 10, set size 10
+   end of group, Government
+   group, Private
+   option, MultiCare Medical Centre, Plot 8003 Mmaseroka Rd, Lenganeng, 11, not selected, position 1, set size 5
+   option, AO Broadhurst Clinic, Plot 17945, Broadhurst, 12, not selected, position 2, set size 5
+   option, First Care Clinic, Plot 3417, Extension 12, 13, not selected, position 3, set size 5
+   option, Atlega Health Center, Plot 50370, Acumen Park, 14, not selected, position 4, set size 5
+   option, Sebele Private Clinic, Sebele Centre, 15, not selected, position 5, set size 5
+   end of group, Private
+   end of combobox, Which clinic, 1, has popup listbox, not expanded
+   What do you need?
+   combobox, What do you need?, has popup listbox, not expanded, disabled, required
+   option, This clinic already does all of them, not selected, position 1, set size 1
+   end of combobox, What do you need?, has popup listbox, not expanded, disabled, required
+   paragraph
+   Already available here: Child health and immunisation, Dental care, HIV and AIDS care, Laboratory tests, Maternity, Mental health, Minor illness or ch
+   end of paragraph
+   button, Tell me when it is back, disabled
+   end of form
+   paragraph
+   You have not asked about any service yet.
+   end of paragraph
+   end of main
+   button, Need help?
+   end of document
+  UNNAMED: []

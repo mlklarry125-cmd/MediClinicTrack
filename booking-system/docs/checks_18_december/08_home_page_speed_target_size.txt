@@ -1,0 +1,25 @@
+Run by Claude, 18 December 2026, on the version in this folder.
+PUBLIC HOME PAGE, axe-core WCAG 2.2 A and AA
+  1280px light: 0 fault types, sideways scroll 0px
+  360px light: 0 fault types, sideways scroll 0px
+  1280px dark: 0 fault types, sideways scroll 0px
+HOME PAGE CLINIC LIST, 10 slow loads
+  list filled on 10 of 10
+SPEED, 20 loads each, this computer
+  /: middle 513 ms, slowest 549 ms
+  /app: middle 67 ms, slowest 87 ms
+  /app on a simulated slow 3G link (400 kbit/s, 300 ms): 5.8 s
+  / on the same link: 8.8 s
+TARGET SIZES, signed in, 360 px wide, controls under 44 px in either direction
+  patient: 89 controls seen, 1 different ones under 44
+     A.skip# Skip to content (104, 24)
+  reception: 120 controls seen, 1 different ones under 44
+     A.skip# Skip to content (104, 24)
+  clinician: 95 controls seen, 1 different ones under 44
+     A.skip# Skip to content (104, 24)
+  pharmacy: 38 controls seen, 1 different ones under 44
+     A.skip# Skip to content (104, 24)
+  manager: 85 controls seen, 1 different ones under 44
+     A.skip# Skip to content (104, 24)
+  admin: 204 controls seen, 1 different ones under 44
+     A.skip# Skip to content (104, 24)

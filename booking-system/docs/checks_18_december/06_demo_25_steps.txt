@@ -1,0 +1,28 @@
+Run by Claude, 18 December 2026, on the version in this folder.
+PASS  01 Home page: logo, one sign-in panel, no role cards
+PASS  02 Open the map: 15 clinics and the clinic list beside it
+PASS  03 Pick a clinic from the list: its card opens
+PASS  04 Patient creates their own account and is greeted by name
+PASS  05 Calendar shows free days, closed days greyed out
+PASS  06 Book a visit: confirmed with a reference number
+PASS  07 Reminder arrives in Messages, 24 hours before
+PASS  08 Take a token: place in line and the stages of the visit
+PASS  09 Ask to be told when Maternity is back at clinic 2
+PASS  10 Reception: today's day list
+PASS  11 Duplicate patient refused (same name and birthday, new phone)
+PASS  12 Reception adds a practical note to M1-04
+PASS  13 Overdue follow-up: reception records the call
+PASS  14 Past visit marked as missed by a person
+PASS  15 Clinician sees reception's note on the token
+PASS  16 Clinician calls the next patient
+PASS  17 Pharmacy: prescriptions and stock on the shelf
+PASS  18 Manager: totals, missed rate, live operations panel, no patient names
+PASS  19 Manager marks Maternity back: the waiting patient is told
+PASS  20 Administrator: staff accounts, no patient details
+PASS  21 Admin sets clinic 1's WhatsApp number
+PASS  22 Admin ties a staff account to one clinic
+PASS  23 Activity record: search finds the note, without its words
+PASS  24 Patient was told Maternity is back
+PASS  25 Emergency: WhatsApp to the nearest clinic, with location
+
+25 of 25 steps passed | script errors: 0 []

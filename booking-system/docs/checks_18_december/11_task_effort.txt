@@ -1,0 +1,87 @@
+Run by Claude, 18 December 2026, on the version in this folder.
+now Sign in (3, 22, 18.4) Good afternoon, Sample Patient One. You are signed in as patient.
+now Book 22 December, 10:00 (4, 0, 10.6) MCT-108 on Tue, 22 Dec 2026, 10:00 is confirmed.
+now Cancel that visit (2, 0, 5.3) Your visit is cancelled (MCT-108). Somebody else can now use that time.
+now Check a patient in (1, 0, 2.7) Sample Patient Two has arrived (MCT-105).
+now Mark a missed visit (2, 0, 5.3) Sample Patient Four is marked as missed (MCT-104).
+
+All three versions, same script (clicks, keys, seconds):
+{
+ "15 Dec": {
+  "Sign in": [
+   3,
+   22,
+   18.4
+  ],
+  "Book 22 December, 10:00": [
+   3,
+   8,
+   12.3
+  ],
+  "Check a patient in": [
+   1,
+   0,
+   2.7
+  ],
+  "Mark a missed visit": [
+   1,
+   0,
+   2.7
+  ]
+ },
+ "17 Dec": {
+  "Sign in": [
+   3,
+   22,
+   18.4
+  ],
+  "Book 22 December, 10:00": [
+   4,
+   0,
+   10.6
+  ],
+  "Cancel that visit": [
+   2,
+   0,
+   5.3
+  ],
+  "Check a patient in": [
+   1,
+   0,
+   2.7
+  ],
+  "Mark a missed visit": [
+   2,
+   0,
+   5.3
+  ]
+ },
+ "18 Dec": {
+  "Sign in": [
+   3,
+   22,
+   18.4
+  ],
+  "Book 22 December, 10:00": [
+   4,
+   0,
+   10.6
+  ],
+  "Cancel that visit": [
+   2,
+   0,
+   5.3
+  ],
+  "Check a patient in": [
+   1,
+   0,
+   2.7
+  ],
+  "Mark a missed visit": [
+   2,
+   0,
+   5.3
+  ]
+ }
+}
+15 December, cancel a visit: 2 clicks (Cancel, then the browser's own OK box), 5.3 seconds. Counted by hand, because the script cannot press that box.

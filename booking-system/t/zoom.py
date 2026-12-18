@@ -70,9 +70,9 @@ async def main():
         g = await c.new_page(); g.set_default_timeout(9000)
         await g.goto(U); await g.wait_for_selector("#f")
         await screen(g, "Sign in")
-        await g.evaluate("document.querySelector('#gate details, details').open = true")
+        await g.evaluate("document.querySelector('#r').closest('details').open = true")
         await screen(g, "Sign up (new patient)")
-        labels = {"patient": ["Home", "Book", "Get seen", "My visits", "Help"], "reception": ["Today", "Line", "Register", "Rooms", "Follow-ups", "Clinic day"]}
+        labels = {"patient": ["Home", "Book", "Get a token", "My visits", "Help"], "reception": ["Today", "Line", "Register", "Rooms", "Follow-ups", "Clinic day"]}
         for r in ("patient", "reception", "clinician", "pharmacy", "manager", "admin"):
             await g.goto(U); await g.wait_for_selector("#f")
             await g.fill("#username", r); await g.fill("#password", "Clinic-demo-1"); await g.click("#f button:not(.alt)")

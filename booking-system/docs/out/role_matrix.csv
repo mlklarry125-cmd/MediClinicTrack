@@ -3,6 +3,9 @@ GET,/api/team,team_board,Public,Public,Public,Public,Public,Public
 POST,/api/team/task/<tid>,team_task,-,-,-,-,-,Yes
 POST,/api/team/note,team_note,-,-,-,-,-,Yes
 POST,/api/login,login,Public,Public,Public,Public,Public,Public
+POST,/api/desk/password-code,patient_code,-,Yes,-,-,-,-
+POST,/api/admin/users/<int:uid>/password-code,staff_code,-,-,-,-,-,Yes
+POST,/api/password,choose_password,Public,Public,Public,Public,Public,Public
 GET,/api/google,google_setup,Public,Public,Public,Public,Public,Public
 POST,/api/google,google_login,Public,Public,Public,Public,Public,Public
 POST,/api/google/finish,google_finish,Public,Public,Public,Public,Public,Public

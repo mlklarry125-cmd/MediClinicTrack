@@ -12,7 +12,7 @@
 <text text-anchor="middle" x="758.5" y="-1518.42" font-family="DejaVu Sans" font-size="16.00">MediClinicTrack database: 24 tables, generated from schema.sql</text>
 <g id="clust1" class="cluster">
 <title>cluster_0</title>
-<path fill="none" stroke="#cfe0db" d="M237,-1291.22C237,-1291.22 567.5,-1291.22 567.5,-1291.22 573.5,-1291.22 579.5,-1297.22 579.5,-1303.22 579.5,-1303.22 579.5,-1489.22 579.5,-1489.22 579.5,-1495.22 573.5,-1501.22 567.5,-1501.22 567.5,-1501.22 237,-1501.22 237,-1501.22 231,-1501.22 225,-1495.22 225,-1489.22 225,-1489.22 225,-1303.22 225,-1303.22 225,-1297.22 231,-1291.22 237,-1291.22"/>
+<path fill="none" stroke="#cfe0db" d="M237,-1235.22C237,-1235.22 567.5,-1235.22 567.5,-1235.22 573.5,-1235.22 579.5,-1241.22 579.5,-1247.22 579.5,-1247.22 579.5,-1489.22 579.5,-1489.22 579.5,-1495.22 573.5,-1501.22 567.5,-1501.22 567.5,-1501.22 237,-1501.22 237,-1501.22 231,-1501.22 225,-1495.22 225,-1489.22 225,-1489.22 225,-1247.22 225,-1247.22 225,-1241.22 231,-1235.22 237,-1235.22"/>
 <text text-anchor="middle" x="402.25" y="-1486.82" font-family="DejaVu Sans" font-size="13.00">Accounts and audit</text>
 </g>
 <g id="clust2" class="cluster">
@@ -38,50 +38,65 @@
 <!-- user -->
 <g id="node1" class="node">
 <title>user</title>
-<polygon fill="#0b6b66" stroke="transparent" points="233,-1451.22 233,-1470.22 367,-1470.22 367,-1451.22 233,-1451.22"/>
-<polygon fill="none" stroke="#9fb8b2" points="233,-1451.22 233,-1470.22 367,-1470.22 367,-1451.22 233,-1451.22"/>
-<text text-anchor="start" x="237" y="-1459.22" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="white">user</text>
-<polygon fill="none" stroke="#9fb8b2" points="233,-1432.22 233,-1451.22 253,-1451.22 253,-1432.22 233,-1432.22"/>
-<text text-anchor="start" x="237" y="-1439.52" font-family="DejaVu Sans" font-size="9.00" fill="#0b6b66">PK</text>
-<polygon fill="none" stroke="#9fb8b2" points="253,-1432.22 253,-1451.22 367,-1451.22 367,-1432.22 253,-1432.22"/>
-<text text-anchor="start" x="257" y="-1440.22" font-family="DejaVu Sans" text-decoration="underline" font-size="10.00">user_id</text>
-<text text-anchor="start" x="293" y="-1440.22" font-family="DejaVu Sans" font-size="10.00"> </text>
-<text text-anchor="start" x="297" y="-1440.22" font-family="DejaVu Sans" font-size="9.00" fill="#6b7c79">INTEGER</text>
-<polygon fill="none" stroke="#9fb8b2" points="233,-1413.22 233,-1432.22 253,-1432.22 253,-1413.22 233,-1413.22"/>
-<text text-anchor="start" x="237" y="-1420.52" font-family="DejaVu Sans" font-size="9.00" fill="#0b6b66"> </text>
-<polygon fill="none" stroke="#9fb8b2" points="253,-1413.22 253,-1432.22 367,-1432.22 367,-1413.22 253,-1413.22"/>
-<text text-anchor="start" x="257" y="-1421.22" font-family="DejaVu Sans" font-size="10.00">username </text>
-<text text-anchor="start" x="309" y="-1421.22" font-family="DejaVu Sans" font-size="9.00" fill="#6b7c79">TEXT</text>
-<polygon fill="none" stroke="#9fb8b2" points="233,-1394.22 233,-1413.22 253,-1413.22 253,-1394.22 233,-1394.22"/>
-<text text-anchor="start" x="237" y="-1401.52" font-family="DejaVu Sans" font-size="9.00" fill="#0b6b66"> </text>
-<polygon fill="none" stroke="#9fb8b2" points="253,-1394.22 253,-1413.22 367,-1413.22 367,-1394.22 253,-1394.22"/>
-<text text-anchor="start" x="257" y="-1402.22" font-family="DejaVu Sans" font-size="10.00">password_hash </text>
-<text text-anchor="start" x="336" y="-1402.22" font-family="DejaVu Sans" font-size="9.00" fill="#6b7c79">TEXT</text>
-<polygon fill="none" stroke="#9fb8b2" points="233,-1375.22 233,-1394.22 253,-1394.22 253,-1375.22 233,-1375.22"/>
-<text text-anchor="start" x="237" y="-1382.52" font-family="DejaVu Sans" font-size="9.00" fill="#0b6b66"> </text>
-<polygon fill="none" stroke="#9fb8b2" points="253,-1375.22 253,-1394.22 367,-1394.22 367,-1375.22 253,-1375.22"/>
-<text text-anchor="start" x="257" y="-1383.22" font-family="DejaVu Sans" font-size="10.00">role </text>
-<text text-anchor="start" x="279" y="-1383.22" font-family="DejaVu Sans" font-size="9.00" fill="#6b7c79">TEXT</text>
-<polygon fill="none" stroke="#9fb8b2" points="233,-1356.22 233,-1375.22 253,-1375.22 253,-1356.22 233,-1356.22"/>
-<text text-anchor="start" x="237" y="-1363.52" font-family="DejaVu Sans" font-size="9.00" fill="#0b6b66"> </text>
-<polygon fill="none" stroke="#9fb8b2" points="253,-1356.22 253,-1375.22 367,-1375.22 367,-1356.22 253,-1356.22"/>
-<text text-anchor="start" x="257" y="-1364.22" font-family="DejaVu Sans" font-size="10.00">active </text>
-<text text-anchor="start" x="291" y="-1364.22" font-family="DejaVu Sans" font-size="9.00" fill="#6b7c79">INTEGER</text>
-<polygon fill="none" stroke="#9fb8b2" points="233,-1337.22 233,-1356.22 253,-1356.22 253,-1337.22 233,-1337.22"/>
-<text text-anchor="start" x="237" y="-1344.52" font-family="DejaVu Sans" font-size="9.00" fill="#0b6b66"> </text>
-<polygon fill="none" stroke="#9fb8b2" points="253,-1337.22 253,-1356.22 367,-1356.22 367,-1337.22 253,-1337.22"/>
-<text text-anchor="start" x="257" y="-1345.22" font-family="DejaVu Sans" font-size="10.00">failed_logins </text>
-<text text-anchor="start" x="323" y="-1345.22" font-family="DejaVu Sans" font-size="9.00" fill="#6b7c79">INTEGER</text>
-<polygon fill="none" stroke="#9fb8b2" points="233,-1318.22 233,-1337.22 253,-1337.22 253,-1318.22 233,-1318.22"/>
-<text text-anchor="start" x="237" y="-1325.52" font-family="DejaVu Sans" font-size="9.00" fill="#0b6b66"> </text>
-<polygon fill="none" stroke="#9fb8b2" points="253,-1318.22 253,-1337.22 367,-1337.22 367,-1318.22 253,-1318.22"/>
-<text text-anchor="start" x="257" y="-1326.22" font-family="DejaVu Sans" font-size="10.00">google_sub </text>
-<text text-anchor="start" x="316" y="-1326.22" font-family="DejaVu Sans" font-size="9.00" fill="#6b7c79">TEXT</text>
-<polygon fill="none" stroke="#9fb8b2" points="233,-1299.22 233,-1318.22 253,-1318.22 253,-1299.22 233,-1299.22"/>
-<text text-anchor="start" x="237" y="-1306.52" font-family="DejaVu Sans" font-size="9.00" fill="#0b6b66">FK</text>
-<polygon fill="none" stroke="#9fb8b2" points="253,-1299.22 253,-1318.22 367,-1318.22 367,-1299.22 253,-1299.22"/>
-<text text-anchor="start" x="257" y="-1307.22" font-family="DejaVu Sans" font-size="10.00">clinic_id </text>
-<text text-anchor="start" x="300" y="-1307.22" font-family="DejaVu Sans" font-size="9.00" fill="#6b7c79">INTEGER</text>
+<polygon fill="#0b6b66" stroke="transparent" points="233,-1452.22 233,-1471.22 367,-1471.22 367,-1452.22 233,-1452.22"/>
+<polygon fill="none" stroke="#9fb8b2" points="233,-1452.22 233,-1471.22 367,-1471.22 367,-1452.22 233,-1452.22"/>
+<text text-anchor="start" x="237" y="-1460.22" font-family="DejaVu Sans" font-weight="bold" font-size="10.00" fill="white">user</text>
+<polygon fill="none" stroke="#9fb8b2" points="233,-1433.22 233,-1452.22 253,-1452.22 253,-1433.22 233,-1433.22"/>
+<text text-anchor="start" x="237" y="-1440.52" font-family="DejaVu Sans" font-size="9.00" fill="#0b6b66">PK</text>
+<polygon fill="none" stroke="#9fb8b2" points="253,-1433.22 253,-1452.22 367,-1452.22 367,-1433.22 253,-1433.22"/>
+<text text-anchor="start" x="257" y="-1441.22" font-family="DejaVu Sans" text-decoration="underline" font-size="10.00">user_id</text>
+<text text-anchor="start" x="293" y="-1441.22" font-family="DejaVu Sans" font-size="10.00"> </text>
+<text text-anchor="start" x="297" y="-1441.22" font-family="DejaVu Sans" font-size="9.00" fill="#6b7c79">INTEGER</text>
+<polygon fill="none" stroke="#9fb8b2" points="233,-1414.22 233,-1433.22 253,-1433.22 253,-1414.22 233,-1414.22"/>
+<text text-anchor="start" x="237" y="-1421.52" font-family="DejaVu Sans" font-size="9.00" fill="#0b6b66"> </text>
+<polygon fill="none" stroke="#9fb8b2" points="253,-1414.22 253,-1433.22 367,-1433.22 367,-1414.22 253,-1414.22"/>
+<text text-anchor="start" x="257" y="-1422.22" font-family="DejaVu Sans" font-size="10.00">username </text>
+<text text-anchor="start" x="309" y="-1422.22" font-family="DejaVu Sans" font-size="9.00" fill="#6b7c79">TEXT</text>
+<polygon fill="none" stroke="#9fb8b2" points="233,-1395.22 233,-1414.22 253,-1414.22 253,-1395.22 233,-1395.22"/>
+<text text-anchor="start" x="237" y="-1402.52" font-family="DejaVu Sans" font-size="9.00" fill="#0b6b66"> </text>
+<polygon fill="none" stroke="#9fb8b2" points="253,-1395.22 253,-1414.22 367,-1414.22 367,-1395.22 253,-1395.22"/>
+<text text-anchor="start" x="257" y="-1403.22" font-family="DejaVu Sans" font-size="10.00">password_hash </text>
+<text text-anchor="start" x="336" y="-1403.22" font-family="DejaVu Sans" font-size="9.00" fill="#6b7c79">TEXT</text>
+<polygon fill="none" stroke="#9fb8b2" points="233,-1376.22 233,-1395.22 253,-1395.22 253,-1376.22 233,-1376.22"/>
+<text text-anchor="start" x="237" y="-1383.52" font-family="DejaVu Sans" font-size="9.00" fill="#0b6b66"> </text>
+<polygon fill="none" stroke="#9fb8b2" points="253,-1376.22 253,-1395.22 367,-1395.22 367,-1376.22 253,-1376.22"/>
+<text text-anchor="start" x="257" y="-1384.22" font-family="DejaVu Sans" font-size="10.00">role </text>
+<text text-anchor="start" x="279" y="-1384.22" font-family="DejaVu Sans" font-size="9.00" fill="#6b7c79">TEXT</text>
+<polygon fill="none" stroke="#9fb8b2" points="233,-1357.22 233,-1376.22 253,-1376.22 253,-1357.22 233,-1357.22"/>
+<text text-anchor="start" x="237" y="-1364.52" font-family="DejaVu Sans" font-size="9.00" fill="#0b6b66"> </text>
+<polygon fill="none" stroke="#9fb8b2" points="253,-1357.22 253,-1376.22 367,-1376.22 367,-1357.22 253,-1357.22"/>
+<text text-anchor="start" x="257" y="-1365.22" font-family="DejaVu Sans" font-size="10.00">active </text>
+<text text-anchor="start" x="291" y="-1365.22" font-family="DejaVu Sans" font-size="9.00" fill="#6b7c79">INTEGER</text>
+<polygon fill="none" stroke="#9fb8b2" points="233,-1338.22 233,-1357.22 253,-1357.22 253,-1338.22 233,-1338.22"/>
+<text text-anchor="start" x="237" y="-1345.52" font-family="DejaVu Sans" font-size="9.00" fill="#0b6b66"> </text>
+<polygon fill="none" stroke="#9fb8b2" points="253,-1338.22 253,-1357.22 367,-1357.22 367,-1338.22 253,-1338.22"/>
+<text text-anchor="start" x="257" y="-1346.22" font-family="DejaVu Sans" font-size="10.00">failed_logins </text>
+<text text-anchor="start" x="323" y="-1346.22" font-family="DejaVu Sans" font-size="9.00" fill="#6b7c79">INTEGER</text>
+<polygon fill="none" stroke="#9fb8b2" points="233,-1319.22 233,-1338.22 253,-1338.22 253,-1319.22 233,-1319.22"/>
+<text text-anchor="start" x="237" y="-1326.52" font-family="DejaVu Sans" font-size="9.00" fill="#0b6b66"> </text>
+<polygon fill="none" stroke="#9fb8b2" points="253,-1319.22 253,-1338.22 367,-1338.22 367,-1319.22 253,-1319.22"/>
+<text text-anchor="start" x="257" y="-1327.22" font-family="DejaVu Sans" font-size="10.00">session_no </text>
+<text text-anchor="start" x="315" y="-1327.22" font-family="DejaVu Sans" font-size="9.00" fill="#6b7c79">INTEGER</text>
+<polygon fill="none" stroke="#9fb8b2" points="233,-1300.22 233,-1319.22 253,-1319.22 253,-1300.22 233,-1300.22"/>
+<text text-anchor="start" x="237" y="-1307.52" font-family="DejaVu Sans" font-size="9.00" fill="#0b6b66"> </text>
+<polygon fill="none" stroke="#9fb8b2" points="253,-1300.22 253,-1319.22 367,-1319.22 367,-1300.22 253,-1300.22"/>
+<text text-anchor="start" x="257" y="-1308.22" font-family="DejaVu Sans" font-size="10.00">google_sub </text>
+<text text-anchor="start" x="316" y="-1308.22" font-family="DejaVu Sans" font-size="9.00" fill="#6b7c79">TEXT</text>
+<polygon fill="none" stroke="#9fb8b2" points="233,-1281.22 233,-1300.22 253,-1300.22 253,-1281.22 233,-1281.22"/>
+<text text-anchor="start" x="237" y="-1288.52" font-family="DejaVu Sans" font-size="9.00" fill="#0b6b66"> </text>
+<polygon fill="none" stroke="#9fb8b2" points="253,-1281.22 253,-1300.22 367,-1300.22 367,-1281.22 253,-1281.22"/>
+<text text-anchor="start" x="257" y="-1289.22" font-family="DejaVu Sans" font-size="10.00">reset_hash </text>
+<text text-anchor="start" x="314" y="-1289.22" font-family="DejaVu Sans" font-size="9.00" fill="#6b7c79">TEXT</text>
+<polygon fill="none" stroke="#9fb8b2" points="233,-1262.22 233,-1281.22 253,-1281.22 253,-1262.22 233,-1262.22"/>
+<text text-anchor="start" x="237" y="-1269.52" font-family="DejaVu Sans" font-size="9.00" fill="#0b6b66"> </text>
+<polygon fill="none" stroke="#9fb8b2" points="253,-1262.22 253,-1281.22 367,-1281.22 367,-1262.22 253,-1262.22"/>
+<text text-anchor="start" x="257" y="-1270.22" font-family="DejaVu Sans" font-size="10.00">reset_until </text>
+<text text-anchor="start" x="312" y="-1270.22" font-family="DejaVu Sans" font-size="9.00" fill="#6b7c79">TEXT</text>
+<polygon fill="none" stroke="#9fb8b2" points="233,-1243.22 233,-1262.22 253,-1262.22 253,-1243.22 233,-1243.22"/>
+<text text-anchor="start" x="237" y="-1250.52" font-family="DejaVu Sans" font-size="9.00" fill="#0b6b66">FK</text>
+<polygon fill="none" stroke="#9fb8b2" points="253,-1243.22 253,-1262.22 367,-1262.22 367,-1243.22 253,-1243.22"/>
+<text text-anchor="start" x="257" y="-1251.22" font-family="DejaVu Sans" font-size="10.00">clinic_id </text>
+<text text-anchor="start" x="300" y="-1251.22" font-family="DejaVu Sans" font-size="9.00" fill="#6b7c79">INTEGER</text>
 </g>
 <!-- audit_log -->
 <g id="node2" class="node">
@@ -115,12 +130,12 @@
 <g id="edge33" class="edge">
 <title>user&#45;&gt;audit_log</title>
 <g id="a_edge33"><a xlink:title="audit_log.user_id">
-<path fill="none" stroke="#4e625e" stroke-width="0.9" d="M377.34,-1398.81C399.49,-1402.75 423.56,-1407.04 445.25,-1410.9"/>
-<polygon fill="#4e625e" stroke="#4e625e" stroke-width="0.9" points="367.18,-1401.06 368.58,-1393.19 370.15,-1393.47 368.75,-1401.34 367.18,-1401.06"/>
-<polyline fill="none" stroke="#4e625e" stroke-width="0.9" points="367.09,-1396.99 371.03,-1397.69 "/>
-<ellipse fill="none" stroke="#4e625e" stroke-width="0.9" cx="374.18" cy="-1398.25" rx="3.2" ry="3.2"/>
-<polygon fill="#4e625e" stroke="#4e625e" stroke-width="0.9" points="451.6,-1412.03 458.85,-1416.97 455.54,-1412.73 459.48,-1413.43 459.48,-1413.43 459.48,-1413.43 455.54,-1412.73 460.11,-1409.89 451.6,-1412.03 451.6,-1412.03"/>
-<ellipse fill="none" stroke="#4e625e" stroke-width="0.9" cx="448.45" cy="-1411.47" rx="3.2" ry="3.2"/>
+<path fill="none" stroke="#4e625e" stroke-width="0.9" d="M377.34,-1380.82C399.6,-1387.7 423.79,-1395.18 445.56,-1401.91"/>
+<polygon fill="#4e625e" stroke="#4e625e" stroke-width="0.9" points="366.67,-1381.71 369.04,-1374.07 370.56,-1374.54 368.2,-1382.18 366.67,-1381.71"/>
+<polyline fill="none" stroke="#4e625e" stroke-width="0.9" points="367.09,-1377.65 370.91,-1378.84 "/>
+<ellipse fill="none" stroke="#4e625e" stroke-width="0.9" cx="373.97" cy="-1379.78" rx="3.2" ry="3.2"/>
+<polygon fill="#4e625e" stroke="#4e625e" stroke-width="0.9" points="451.84,-1403.85 458.42,-1409.65 455.66,-1405.03 459.48,-1406.21 459.48,-1406.21 459.48,-1406.21 455.66,-1405.03 460.54,-1402.78 451.84,-1403.85 451.84,-1403.85"/>
+<ellipse fill="none" stroke="#4e625e" stroke-width="0.9" cx="448.78" cy="-1402.91" rx="3.2" ry="3.2"/>
 </a>
 </g>
 </g>
@@ -161,13 +176,13 @@
 <g id="edge5" class="edge">
 <title>user&#45;&gt;patient</title>
 <g id="a_edge5"><a xlink:title="patient.user_id">
-<path fill="none" stroke="#4e625e" stroke-width="0.9" d="M333.35,-1289.46C377.05,-1160.11 453.83,-932.82 491.85,-820.27"/>
-<polygon fill="#4e625e" stroke="#4e625e" stroke-width="0.9" points="333.95,-1300.18 326.37,-1297.62 326.88,-1296.11 334.46,-1298.67 333.95,-1300.18"/>
-<polyline fill="none" stroke="#4e625e" stroke-width="0.9" points="329.9,-1299.66 331.18,-1295.87 "/>
-<ellipse fill="none" stroke="#4e625e" stroke-width="0.9" cx="332.21" cy="-1292.84" rx="3.2" ry="3.2"/>
-<polygon fill="#4e625e" stroke="#4e625e" stroke-width="0.9" points="491.14,-809.88 498.72,-812.44 498.21,-813.95 490.63,-811.39 491.14,-809.88"/>
-<polyline fill="none" stroke="#4e625e" stroke-width="0.9" points="495.19,-810.4 493.91,-814.19 "/>
-<ellipse fill="none" stroke="#4e625e" stroke-width="0.9" cx="492.88" cy="-817.22" rx="3.2" ry="3.2"/>
+<path fill="none" stroke="#4e625e" stroke-width="0.9" d="M344.93,-1232.94C389.11,-1107.94 455.58,-919.9 490.74,-820.44"/>
+<polygon fill="#4e625e" stroke="#4e625e" stroke-width="0.9" points="345.45,-1243.48 337.9,-1240.82 338.44,-1239.31 345.98,-1241.98 345.45,-1243.48"/>
+<polyline fill="none" stroke="#4e625e" stroke-width="0.9" points="341.41,-1242.91 342.74,-1239.13 "/>
+<ellipse fill="none" stroke="#4e625e" stroke-width="0.9" cx="343.81" cy="-1236.12" rx="3.2" ry="3.2"/>
+<polygon fill="#4e625e" stroke="#4e625e" stroke-width="0.9" points="490.21,-809.93 497.75,-812.6 497.22,-814.11 489.68,-811.44 490.21,-809.93"/>
+<polyline fill="none" stroke="#4e625e" stroke-width="0.9" points="494.25,-810.51 492.92,-814.28 "/>
+<ellipse fill="none" stroke="#4e625e" stroke-width="0.9" cx="491.85" cy="-817.3" rx="3.2" ry="3.2"/>
 </a>
 </g>
 </g>
@@ -213,13 +228,13 @@
 <g id="edge8" class="edge">
 <title>user&#45;&gt;clinician</title>
 <g id="a_edge8"><a xlink:title="clinician.user_id">
-<path fill="none" stroke="#4e625e" stroke-width="0.9" d="M314.38,-1288.81C338.49,-1122.52 391.61,-789.5 444,-684.22 444.79,-682.63 445.63,-681.04 446.5,-679.46"/>
-<polygon fill="#4e625e" stroke="#4e625e" stroke-width="0.9" points="316.91,-1299.29 308.99,-1298.15 309.22,-1296.57 317.14,-1297.71 316.91,-1299.29"/>
-<polyline fill="none" stroke="#4e625e" stroke-width="0.9" points="312.83,-1299.51 313.41,-1295.55 "/>
-<ellipse fill="none" stroke="#4e625e" stroke-width="0.9" cx="313.86" cy="-1292.39" rx="3.2" ry="3.2"/>
-<polygon fill="#4e625e" stroke="#4e625e" stroke-width="0.9" points="448,-669.15 454.86,-673.26 454.04,-674.63 447.18,-670.53 448,-669.15"/>
-<polyline fill="none" stroke="#4e625e" stroke-width="0.9" points="451.84,-670.52 449.79,-673.95 "/>
-<ellipse fill="none" stroke="#4e625e" stroke-width="0.9" cx="448.15" cy="-676.7" rx="3.2" ry="3.2"/>
+<path fill="none" stroke="#4e625e" stroke-width="0.9" d="M319.7,-1232.65C346.1,-1065.56 396.4,-778.89 444,-684.22 444.8,-682.63 445.64,-681.05 446.52,-679.47"/>
+<polygon fill="#4e625e" stroke="#4e625e" stroke-width="0.9" points="322.15,-1242.82 314.25,-1241.58 314.49,-1240 322.4,-1241.24 322.15,-1242.82"/>
+<polyline fill="none" stroke="#4e625e" stroke-width="0.9" points="318.07,-1242.99 318.69,-1239.04 "/>
+<ellipse fill="none" stroke="#4e625e" stroke-width="0.9" cx="319.19" cy="-1235.88" rx="3.2" ry="3.2"/>
+<polygon fill="#4e625e" stroke="#4e625e" stroke-width="0.9" points="448.05,-669.16 454.9,-673.29 454.08,-674.66 447.22,-670.54 448.05,-669.16"/>
+<polyline fill="none" stroke="#4e625e" stroke-width="0.9" points="451.89,-670.54 449.82,-673.97 "/>
+<ellipse fill="none" stroke="#4e625e" stroke-width="0.9" cx="448.17" cy="-676.71" rx="3.2" ry="3.2"/>
 </a>
 </g>
 </g>
@@ -270,11 +285,11 @@
 <g id="edge12" class="edge">
 <title>user&#45;&gt;appointment</title>
 <g id="a_edge12"><a xlink:title="appointment.booked_by">
-<path fill="none" stroke="#4e625e" stroke-width="0.9" d="M374.67,-1346.77C396.56,-1336.43 420.88,-1325.98 444,-1318.22 600.36,-1265.78 667.95,-1329.91 807,-1241.22 850.95,-1213.19 886.84,-1167.73 912.74,-1126.93"/>
-<polygon fill="#4e625e" stroke="#4e625e" stroke-width="0.9" points="369.79,-1353.54 366.34,-1346.32 367.79,-1345.63 371.24,-1352.85 369.79,-1353.54"/>
-<polyline fill="none" stroke="#4e625e" stroke-width="0.9" points="367.35,-1350.27 370.96,-1348.55 "/>
-<polygon fill="#4e625e" stroke="#4e625e" stroke-width="0.9" points="373.4,-1351.81 369.95,-1344.59 371.4,-1343.9 374.85,-1351.12 373.4,-1351.81"/>
-<polyline fill="none" stroke="#4e625e" stroke-width="0.9" points="370.96,-1348.55 374.57,-1346.82 "/>
+<path fill="none" stroke="#4e625e" stroke-width="0.9" d="M374.76,-1336.24C396.95,-1330.16 421.4,-1323.7 444,-1318.22 604.29,-1279.4 667.95,-1329.91 807,-1241.22 850.95,-1213.19 886.84,-1167.73 912.74,-1126.93"/>
+<polygon fill="#4e625e" stroke="#4e625e" stroke-width="0.9" points="368.84,-1342.02 366.72,-1334.3 368.26,-1333.88 370.38,-1341.59 368.84,-1342.02"/>
+<polyline fill="none" stroke="#4e625e" stroke-width="0.9" points="367.01,-1338.37 370.86,-1337.31 "/>
+<polygon fill="#4e625e" stroke="#4e625e" stroke-width="0.9" points="372.7,-1340.96 370.57,-1333.24 372.12,-1332.82 374.24,-1340.53 372.7,-1340.96"/>
+<polyline fill="none" stroke="#4e625e" stroke-width="0.9" points="370.86,-1337.31 374.72,-1336.25 "/>
 <polygon fill="#4e625e" stroke="#4e625e" stroke-width="0.9" points="916.25,-1121.25 923.51,-1116.34 918.35,-1117.85 920.45,-1114.45 920.45,-1114.45 920.45,-1114.45 918.35,-1117.85 917.39,-1112.55 916.25,-1121.25 916.25,-1121.25"/>
 <ellipse fill="none" stroke="#4e625e" stroke-width="0.9" cx="914.56" cy="-1123.98" rx="3.2" ry="3.2"/>
 </a>
@@ -327,12 +342,12 @@
 <g id="edge29" class="edge">
 <title>user&#45;&gt;follow_up</title>
 <g id="a_edge29"><a xlink:title="follow_up.contacted_by">
-<path fill="none" stroke="#4e625e" stroke-width="0.9" d="M377.7,-1372.06C498.57,-1350.97 727.77,-1309.54 807,-1285.22 913.62,-1252.51 1030.88,-1200.49 1108.18,-1163.82"/>
-<polygon fill="#4e625e" stroke="#4e625e" stroke-width="0.9" points="368.88,-1377.65 367.51,-1369.77 369.09,-1369.5 370.46,-1377.38 368.88,-1377.65"/>
-<polyline fill="none" stroke="#4e625e" stroke-width="0.9" points="367.41,-1373.85 371.35,-1373.16 "/>
-<ellipse fill="none" stroke="#4e625e" stroke-width="0.9" cx="374.5" cy="-1372.61" rx="3.2" ry="3.2"/>
-<polygon fill="#4e625e" stroke="#4e625e" stroke-width="0.9" points="1113.96,-1161.06 1122.73,-1160.87 1117.57,-1159.34 1121.18,-1157.62 1121.18,-1157.62 1121.18,-1157.62 1117.57,-1159.34 1119.63,-1154.37 1113.96,-1161.06 1113.96,-1161.06"/>
-<ellipse fill="none" stroke="#4e625e" stroke-width="0.9" cx="1111.07" cy="-1162.44" rx="3.2" ry="3.2"/>
+<path fill="none" stroke="#4e625e" stroke-width="0.9" d="M377.69,-1347.29C433.65,-1339.97 511.31,-1329.7 579.5,-1320.22 680.7,-1306.16 708.65,-1314.91 807,-1287.22 914.39,-1256.99 1031.28,-1203.91 1108.28,-1165.91"/>
+<polygon fill="#4e625e" stroke="#4e625e" stroke-width="0.9" points="368.46,-1352.52 367.42,-1344.59 369.01,-1344.38 370.05,-1352.32 368.46,-1352.52"/>
+<polyline fill="none" stroke="#4e625e" stroke-width="0.9" points="367.15,-1348.66 371.11,-1348.14 "/>
+<ellipse fill="none" stroke="#4e625e" stroke-width="0.9" cx="374.29" cy="-1347.73" rx="3.2" ry="3.2"/>
+<polygon fill="#4e625e" stroke="#4e625e" stroke-width="0.9" points="1114.07,-1163.03 1122.83,-1162.69 1117.65,-1161.25 1121.23,-1159.47 1121.23,-1159.47 1121.23,-1159.47 1117.65,-1161.25 1119.63,-1156.24 1114.07,-1163.03 1114.07,-1163.03"/>
+<ellipse fill="none" stroke="#4e625e" stroke-width="0.9" cx="1111.2" cy="-1164.45" rx="3.2" ry="3.2"/>
 </a>
 </g>
 </g>
@@ -978,12 +993,12 @@
 <g id="edge1" class="edge">
 <title>clinic&#45;&gt;user</title>
 <g id="a_edge1"><a xlink:title="user.clinic_id">
-<path fill="none" stroke="#4e625e" stroke-width="0.9" d="M111.96,-641.38C154.61,-811.01 233.62,-1125.23 273.93,-1285.53"/>
-<polygon fill="#4e625e" stroke="#4e625e" stroke-width="0.9" points="105.69,-632.87 113.45,-630.92 113.84,-632.48 106.08,-634.43 105.69,-632.87"/>
-<polyline fill="none" stroke="#4e625e" stroke-width="0.9" points="109.38,-631.12 110.35,-635 "/>
-<ellipse fill="none" stroke="#4e625e" stroke-width="0.9" cx="111.13" cy="-638.11" rx="3.2" ry="3.2"/>
-<polygon fill="#4e625e" stroke="#4e625e" stroke-width="0.9" points="275.52,-1291.86 273.98,-1300.5 276.5,-1295.74 277.47,-1299.62 277.47,-1299.62 277.47,-1299.62 276.5,-1295.74 280.97,-1298.74 275.52,-1291.86 275.52,-1291.86"/>
-<ellipse fill="none" stroke="#4e625e" stroke-width="0.9" cx="274.74" cy="-1288.76" rx="3.2" ry="3.2"/>
+<path fill="none" stroke="#4e625e" stroke-width="0.9" d="M112.92,-641.32C152.99,-795.49 223.87,-1068.18 265.63,-1228.83"/>
+<polygon fill="#4e625e" stroke="#4e625e" stroke-width="0.9" points="106.58,-632.83 114.32,-630.82 114.72,-632.37 106.98,-634.38 106.58,-632.83"/>
+<polyline fill="none" stroke="#4e625e" stroke-width="0.9" points="110.25,-631.05 111.25,-634.92 "/>
+<ellipse fill="none" stroke="#4e625e" stroke-width="0.9" cx="112.06" cy="-638.02" rx="3.2" ry="3.2"/>
+<polygon fill="#4e625e" stroke="#4e625e" stroke-width="0.9" points="267.31,-1235.32 265.84,-1243.97 268.32,-1239.19 269.33,-1243.07 269.33,-1243.07 269.33,-1243.07 268.32,-1239.19 272.81,-1242.16 267.31,-1235.32 267.31,-1235.32"/>
+<ellipse fill="none" stroke="#4e625e" stroke-width="0.9" cx="266.51" cy="-1232.23" rx="3.2" ry="3.2"/>
 </a>
 </g>
 </g>
