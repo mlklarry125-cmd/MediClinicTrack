@@ -26,10 +26,19 @@ const myL=()=>{const p=by(S.pts,"uid",need("patient").user_id).patient_id,q=S.li
 const MOVE={"Pending>Confirmed":["reception"],"Pending>Cancelled":["reception","patient"],"Confirmed>Arrived":["reception"],"Confirmed>Missed":["reception"],"Confirmed>Cancelled":["reception","patient"]},CUT=plus(1)+" 07:45";
 const TK=["Check-in","Impediment","Decision","Review","Retro"],team=()=>{S.team??={state:{},notes:[]};const e=U()?.role=="admin";return{...PLAN,state:S.team.state,notes:e?S.team.notes:[],kinds:TK,can_edit:e}},stampT=()=>{const d=new Date();return iso(d)+" "+pad(d.getHours())+":"+pad(d.getMinutes())},tm=b=>PLAN.team.some(m=>m.name==b.member)||bad("Choose your name.");
 if(!S.wa)S.wa={};if(!S.watch)S.watch=[];if(!S.extra)S.extra={};
+if(!S.aud)S.aud=[["07:45","admin","signed in"],["07:41","admin","created reception account 9"],["07:38","reception","read patient names at clinic 1"],["07:30","manager","schedule for clinician 2 on "+T+": 8 times opened"],["07:22","admin","approval rule changed for visit type 3"],["07:15","reception","registration at clinic 1: 2 open"],["07:10","manager","clinic 1 can help with Dental care again; 2 patients told"],["07:04","reception","distancing on at clinic 1"],["06:58","admin","unlock account 4"],["06:50","admin","tied pharmacy to clinic 1"],["06:44","clinician","read patient names at clinic 1"],["06:40","admin","signed in"]].map(([h,u,a])=>({t:T+" "+h,u,a}));
+const LOG=(u,a)=>S.aud.unshift({t:NOW,u:u||(U()||{}).username||"system",a});
 const svcList=()=>NET.services.map((n,i)=>({service_id:i+1,name:n}));
 const svcHas=c=>{const base=Object.keys(NET.clinics[c-1].services).map(n=>NET.services.indexOf(n)+1);
  return [...new Set(base.concat(S.extra[c]||[]))]};
 const G={team,me,
+ audit:q=>{need("admin");const who=q.get("who")||"",frm=q.get("from")||"",to=q.get("to")||"",tx=(q.get("text")||"").toLowerCase();
+  let L=S.aud.filter(e=>(!who||e.u==who)&&(!frm||e.t>=frm+" 00:00")&&(!to||e.t<=to+" 23:59")&&(!tx||e.a.toLowerCase().includes(tx)));
+  const size=Math.min(200,Math.max(10,+(q.get("size")||40))),page=Math.max(1,+(q.get("page")||1));
+  return{entries:L.slice((page-1)*size,page*size).map(e=>({created_at:e.t,username:e.u,action:e.a})),
+   total:L.length,page,size,pages:Math.max(1,Math.ceil(L.length/size)),append_only:true,
+   kept_since:S.aud.length?S.aud[S.aud.length-1].t:null,
+   people:[...new Set(S.aud.map(e=>e.u))].sort()}},
  watch:()=>{need("patient");const pid=by(S.pts,"uid",need("patient").user_id).patient_id;
   const have={};for(let c=1;c<=NET.clinics.length;c++)have[c]=svcHas(c);
   return{watching:S.watch.filter(w=>w.pid==pid).map(w=>({watch_id:w.id,clinic:NET.clinics[w.c-1].name,
@@ -60,7 +69,7 @@ google:()=>({client_id:"",nonce:""}),options:()=>(need(),{types:S.ty,clinicians:
  admin:()=>(need("admin"),{users:S.users.filter(u=>u.role!="patient").map(u=>({...u,pw:0,locked:+(u.fails>4)})),locked_patients:S.users.filter(u=>u.role=="patient"&&u.fails>4).map(u=>({user_id:u.user_id,username:u.username})),types:S.ty,audit:S.au.slice(0,15)})};
 const P=[[/^clinics\/(\d+)\/whatsapp$/,(b,i)=>{need("admin");const d=String(b.whatsapp||"").replace(/\D/g,"");
   if(d&&(d.length<8||d.length>15))throw{c:400,m:"A WhatsApp number is 8 to 15 digits, including the country code."};
-  S.wa[+i]=d;return{whatsapp:d}}],
+  S.wa[+i]=d;LOG(0,"set WhatsApp number for clinic "+i);return{whatsapp:d}}],
  [/^clinics\/(\d+)\/services$/,(b,i)=>{need("manager","admin");const c=+i,sid=+b.service_id;
   if(!sid||!NET.services[sid-1])throw{c:400,m:"Choose a clinic and a service."};
   if(svcHas(c).includes(sid))throw{c:400,m:"That is already listed at this clinic."};
@@ -69,7 +78,7 @@ const P=[[/^clinics\/(\d+)\/whatsapp$/,(b,i)=>{need("admin");const d=String(b.wh
   for(const w of hit){w.told=NOW;S.ms.unshift({p:w.pid,
     message:NET.clinics[c-1].name+" can help with "+NET.services[sid-1]+" again. You asked to be told.",
     created_at:NOW})}
-  return{told:hit.length}}],
+  LOG(0,"clinic "+c+" can help with service "+sid+" again; "+hit.length+" patients told");return{told:hit.length}}],
  [/^watch\/(\d+)\/stop$/,(b,i)=>{need("patient");const pid=by(S.pts,"uid",need("patient").user_id).patient_id;
   const k=S.watch.findIndex(w=>w.id==+i&&w.pid==pid);
   if(k<0)throw{c:404,m:"Not found."};S.watch.splice(k,1);return{ok:true}}],
@@ -78,7 +87,7 @@ const P=[[/^clinics\/(\d+)\/whatsapp$/,(b,i)=>{need("admin");const d=String(b.wh
   if(!NET.services[sid-1])throw{c:400,m:"Choose what you need."};
   if(S.watch.some(w=>w.pid==pid&&w.c==c&&w.s==sid))throw{c:400,m:"You already asked to be told about this one."};
   if(svcHas(c).includes(sid))throw{c:400,m:"This clinic can already help with that. You can book now."};
-  S.watch.push({id:S.watch.length+1,pid,c,s:sid,at:NOW,told:null});return{ok:true}}],
+  S.watch.push({id:S.watch.length+1,pid,c,s:sid,at:NOW,told:null});LOG(0,"patient asked to be told when clinic "+c+" can help with service "+sid);return{ok:true}}],
  [/^team\/task\/(S\d-\d+)$/,(b,i)=>{need("admin");tm(b);team();const e=String(b.evidence||"").trim().slice(0,300);if(b.status=="Done"&&!e)bad("Say where the evidence is before you mark this done.");S.team.state[i]={task_id:i,status:b.status,evidence:e,member:b.member,updated_at:stampT()};return team()}],
  [/^team\/note$/,b=>{need("admin");tm(b);team();if(!String(b.text||"").trim())bad("Enter the note.");S.team.notes.unshift({sprint:+b.sprint,member:b.member,kind:b.kind,text:b.text.trim(),created_at:stampT()});return team()}],
  [/^login$/,(b)=>{const u=S.users.find(x=>x.username.toLowerCase()==String(b.username).toLowerCase().trim());if(u&&u.fails>4)bad("This account is locked. Ask the administrator to unlock it.",403);if(!u||!u.active||u.pw!=b.password){if(u)u.fails++;bad("The username or password is wrong.",401)}if(b.as&&b.as!=u.role)bad(`This account belongs on another page. Choose ${NAMES[u.role]} to sign in.`,403);u.fails=0;S.uid=u.user_id;log("signed in");return me()}],

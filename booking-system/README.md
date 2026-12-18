@@ -137,6 +137,29 @@ with something again. The list only offers what that clinic does not currently d
 When a manager turns the service on, everyone waiting is told inside the system.
 One patient may follow ten services at a time.
 
+## The activity record
+
+Every change an administrator makes is written to it, and so is every time a member of
+staff opens a screen showing patient names. Reads are recorded once per person, per
+clinic, per day, because the queue is polled every few seconds and logging every poll
+would bury everything else.
+
+An administrator can filter it by account, by date range or by any words, page through
+the result 25 at a time, and download the matching entries as a CSV file. Taking that
+copy is itself recorded.
+
+The record holds codes and reference numbers only, never a patient's name. Two database
+triggers refuse any UPDATE or DELETE on it, so nothing in this program and nobody using
+it can change or remove an entry. That means nothing is purged on a timer either: the
+record grows without end, and in exchange nobody can quietly tidy away what they did.
+A retention decision would be made by the data controller, on the database, not silently
+by the program.
+
+    GET /api/audit?who=&from=&to=&text=&page=&size=     the record, filtered and paged
+    GET /api/audit.csv?who=&from=&to=&text=             the same filter, as a file
+
+Proved by tests T52 to T55.
+
 ## Known limits
 
 Written down so nobody has to discover them in the demo.
