@@ -260,7 +260,16 @@ function needs(){const n=MCT.net;if(!n)return;const q=$("#need");if(!q.options.l
  $("#found").textContent=MCT.need?`${a+b} clinic${a+b==1?"":"s"} can help. ${a?a+(a==1?" has":" have")+" a report of this service. ":""}${b?b+" usually offer"+(b==1?"s":"")+" it. ":""}Call before you go.`:"";if(sel>=0)pick(sel,1)}
 $("#need").onchange=e=>{MCT.need=e.target.value;needs()};MCT.on.push(needs);
 const endT=()=>map.offsetTop+map.offsetHeight-innerHeight;
-$("#tomap").onclick=e=>{e.preventDefault();scrollTo({top:endT(),behavior:calm?"instant":"smooth"})};
+// Land where every clinic is named and the legend is readable, not at the very end.
+const mapT=()=>map.offsetTop+(map.offsetHeight-innerHeight)*.75;
+$("#tomap").onclick=e=>{e.preventDefault();const to=mapT(),was=scrollY;
+ scrollTo({top:to,behavior:calm?"instant":"smooth"});
+ // Some embedded viewers ignore a smooth scrollTo. If nothing has moved, set the
+ // position outright. Never scrollIntoView: on a phone that lands past the map.
+ setTimeout(()=>{if(Math.abs(scrollY-was)<4&&Math.abs(scrollY-to)>4){
+   document.documentElement.scrollTop=document.body.scrollTop=to}},calm?30:900);
+ // Only on a wide screen, where the list sits beside the map instead of over it.
+ if(matchMedia("(min-width:1200px)").matches)showScout(true)};
 function pick(i,quiet){sel=i;pins.forEach((p,k)=>p.b.setAttribute("aria-pressed",k==i));const c=C[i],k=$("#card");$("#steps").hidden=i>=0;$("#find").hidden=i>=0||!MCT.net;k.hidden=i<0;measure();if(i<0)return;
  k.innerHTML=`<h2 tabindex="-1">${c.n}</h2><dl>${[["Type",c.own=="g"?"Government clinic":"Private clinic"],["Where",c.a],["Hours",c.h],["Phone",c.p||"Not listed"],...(MCT.net?[["In line",MCT.line(MCT.net.clinics[i].line)],["Bookings",MCT.net.clinics[i].free_today+" times free today"]]:[])].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join("")}</dl>${MCT.need?`<p class="why"><b>${MCT.need}:</b> ${(MCT.near(i)||[0,"Not listed for this clinic"])[1]}. Call to check.</p>`:""}<button class="btn go2" style="justify-content:center">Open this clinic</button><div class="row"><a class="btn" target="_blank" rel="noopener" href="${MCT.gurl(c)}">Google Maps</a><a class="btn" target="_blank" rel="noopener" href="${MCT.durl(c)}">Directions</a><button class="btn">All clinics</button></div>`;
  k.querySelector(".go2").onclick=()=>MCT.open(i);k.querySelector(".row button").onclick=()=>{const b=pins[i].b;pick(-1);b.focus()};if(!quiet)k.querySelector("h2").focus({preventScroll:true})}
@@ -348,7 +357,7 @@ let last=0;
 function loop(n){requestAnimationFrame(loop);const d=Math.min(.05,(n-last)/1000);last=n;if(window.__hold||$("#track").open||scrollY>map.offsetTop+map.offsetHeight)return;size();const t=P();cur=calm?t:Math.abs(t-cur)<.0004?t:cur+(t-cur)*.2;const g=sel>=0?1:0;foc=calm?g:Math.abs(g-foc)<.002?g:foc+(g-foc)*.09;if(!calm&&!document.body.classList.contains("still"))tick(d);frame(cur);ui(cur);if(cur>.28)place();MCT.draw();if(!ready){ready=1;setTimeout(()=>$("#load").classList.add("off"),350)}}
 // ---- scout: move freely, and compare traffic and queues
 {const sc=document.createElement("div");sc.id="nav3d";
- sc.innerHTML='<button type="button" class="wide" id="scoutB" aria-expanded="false">Scout clinics</button><div class="zz"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">\u2212</button><button type="button" id="zres" aria-label="Reset the view">\u27f3</button></div>';
+ sc.innerHTML='<button type="button" class="wide" id="scoutB" aria-expanded="false">All clinics</button><div class="zz"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">\u2212</button><button type="button" id="zres" aria-label="Reset the view">\u27f3</button></div>';
  scene.append(sc);
  const panel=document.createElement("div");panel.id="scout";panel.hidden=true;
  panel.setAttribute("aria-label","Clinics by queue and traffic");
@@ -367,7 +376,15 @@ function loop(n){requestAnimationFrame(loop);const d=Math.min(.05,(n-last)/1000)
   const y=map.offsetTop+(map.offsetHeight-innerHeight)*.55;scrollTo({top:y,behavior:calm?"instant":"smooth"});setTimeout(()=>pick(+b.dataset.i),calm?0:420)};
  panel.querySelector(".srt").onclick=e=>{const b=e.target.closest("button[data-s]");if(!b)return;
   srt=b.dataset.s;[...panel.querySelectorAll(".srt button")].forEach(x=>x.setAttribute("aria-pressed",String(x==b)));draw()};
- $("#scoutB").onclick=()=>{const open=panel.hidden;panel.hidden=!open;$("#scoutB").setAttribute("aria-expanded",String(open));if(open)draw()};
+ const wide=()=>matchMedia("(min-width:1200px)").matches;
+ const showScout=v=>{const open=v===undefined?panel.hidden:v;panel.hidden=!open;
+  $("#scoutB").setAttribute("aria-expanded",String(open));
+  $("#scoutB").textContent=open&&!wide()?"Hide the list":"All clinics";if(open)draw()};
+ window.showScout=showScout;
+ $("#scoutB").onclick=()=>showScout();
+ // On a wide screen the list is part of the page, open from the start.
+ const dock=()=>{if(wide()){panel.hidden=false;draw();$("#scoutB").setAttribute("aria-expanded","true");$("#scoutB").textContent="All clinics"}};
+ dock();addEventListener("resize",dock);
  MCT.scout=draw;
  const clamp=()=>{UZ=Math.max(.75,Math.min(4,UZ));UX=Math.max(-70,Math.min(70,UX));UY=Math.max(-70,Math.min(70,UY))};
  $("#zin").onclick=()=>{UZ*=1.3;clamp()};$("#zout").onclick=()=>{UZ/=1.3;clamp()};
@@ -651,7 +668,7 @@ document.fonts&&document.fonts.load("800 40px Inter Tight").then(()=>build(C[cur
 .mo{display:block;position:relative;overflow:hidden}.mo img{display:block;width:100%;height:100%;object-fit:cover}.mo canvas{position:absolute;inset:0;width:100%;height:100%}.mo.live img{opacity:0}
 .mo.soft img{animation:drift 14s ease-in-out infinite alternate}@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.09) translate(-1.2%,-1%)}}body.still .mo.soft img,body.still .spin{animation-play-state:paused}
 #pause{position:fixed;z-index:14;right:14px;bottom:14px;width:44px;padding:0;background:#12151c;border:1.5px solid #fff;border-radius:50%;display:grid;place-items:center}#pause::before{content:"";width:13px;height:15px;border:solid #fff;border-width:0 4.5px}#pause[aria-pressed=true]::before{width:0;height:0;border:solid transparent;border-width:8px 0 8px 13px;border-left-color:#fff;margin-left:3px}#pause[hidden]{display:none}
-</style>
+@media(min-width:1200px){#scout{top:76px;bottom:28px;max-height:none;width:320px;box-shadow:0 18px 46px rgba(0,0,0,.18);backdrop-filter:blur(10px)}#scout::-webkit-scrollbar{width:8px}#scout::-webkit-scrollbar-thumb{background:rgba(125,150,145,.5);border-radius:99px}#nav3d{right:max(356px,calc(2vw + 338px))}#nav3d #scoutB{display:none}#key{right:auto}}#scout{background:rgba(255,255,255,.97);color:#12302e}#scout h2{color:#12302e}#scout .nm{color:#12302e;font-weight:600}#scout li small{color:#44605b}#scout li button{background:rgba(247,251,249,.9);border:1px solid rgba(18,48,46,.12);color:#12302e}#scout li button:hover{background:#fff;border-color:rgba(11,107,102,.5)}#scout .srt button{border-color:rgba(18,48,46,.18);color:#12302e}#scout .srt button[aria-pressed=true]{background:#0b6b66;border-color:#0b6b66;color:#fff}@media(prefers-color-scheme:dark){#scout{background:rgba(10,36,33,.97);color:#e8f4ee}#scout h2,#scout .nm{color:#e8f4ee}#scout li small{color:#a9c4bd}#scout li button{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#e8f4ee}#scout li button:hover{background:rgba(255,255,255,.12)}#scout .srt button{border-color:rgba(255,255,255,.22);color:#e8f4ee}}</style>
 <button id="pause" aria-pressed="false" aria-label="Pause motion" title="Pause motion"></button>
 <script>{
 // Pictures in 3D. One hidden WebGL canvas draws whichever pictures are on screen, using a depth map for parallax.
