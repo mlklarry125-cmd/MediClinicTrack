@@ -18,7 +18,10 @@ MAX_FAILED_LOGINS = 5
 DEMO_PASSWORD = "Clinic-demo-1"
 
 app = Flask(__name__, static_folder=None)
-app.config.update(DATABASE=os.path.join(HERE, "mediclinictrack.db"), CLOCK_OFFSET=timedelta(0),
+# A host sets DATA_DIR to a folder that survives a restart. Locally it is just this folder.
+DATA = os.environ.get("DATA_DIR") or HERE
+os.makedirs(DATA, exist_ok=True)
+app.config.update(DATABASE=os.path.join(DATA, "mediclinictrack.db"), CLOCK_OFFSET=timedelta(0),
                   SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Strict",
                   PERMANENT_SESSION_LIFETIME=timedelta(minutes=20), MAX_CONTENT_LENGTH=64 * 1024)
 
@@ -174,7 +177,7 @@ TEAM_NOTES = ("Check-in", "Impediment", "Decision", "Review", "Retro")
 
 def team_db():
     if "team" not in g:
-        g.team = sqlite3.connect(app.config.get("TEAM_DATABASE") or os.path.join(HERE, "team.db"), timeout=10)
+        g.team = sqlite3.connect(app.config.get("TEAM_DATABASE") or os.path.join(DATA, "team.db"), timeout=10)
         g.team.row_factory = sqlite3.Row
         g.team.executescript("""
             CREATE TABLE IF NOT EXISTS task_state (task_id TEXT PRIMARY KEY, status TEXT NOT NULL CHECK (status IN ('To do','Doing','Done')),
@@ -1383,6 +1386,21 @@ def tie_user(uid):
     db().commit()
     return jsonify(username=u["username"], clinic_id=cid)
 
+def boot(demo=True):
+    """Set the database up once, for a production server that never runs __main__."""
+    if demo:
+        demo_clock()
+    if not os.path.exists(app.config["DATABASE"]):
+        reset()
+    upgrade()
+    app.secret_key = secret_key()
+    return app
+
+
+if os.environ.get("MCT_SERVER"):      # set by the host's start command
+    boot(demo=os.environ.get("MCT_DEMO", "1") != "0")
+
+
 if __name__ == "__main__":
     if "--demo" in sys.argv:
         demo_clock()
@@ -1390,5 +1408,9 @@ if __name__ == "__main__":
         reset()
     upgrade()
     app.secret_key = secret_key()
-    print("\nMediClinicTrack is running. Open http://localhost:5000 in your browser. Press Ctrl+C to stop.\n")
-    app.run(host="127.0.0.1", port=5000, debug=False, threaded=True)
+    # A host gives us PORT and expects us on every interface. On your own machine
+    # neither is set, so it stays on localhost:5000 exactly as before.
+    port = int(os.environ.get("PORT") or 5000)
+    host = os.environ.get("HOST") or ("0.0.0.0" if os.environ.get("PORT") else "127.0.0.1")
+    print(f"\nMediClinicTrack is running. Open http://localhost:{port} in your browser. Press Ctrl+C to stop.\n")
+    app.run(host=host, port=port, debug=False, threaded=True)
