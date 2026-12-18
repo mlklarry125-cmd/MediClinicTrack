@@ -12,11 +12,11 @@ A web-based appointment and follow-up system for community clinics. This is a st
 
 ## Run the prototype
 
-You need Python 3.9 or later.
+You need Python 3.11 or later.
 
 ```
 cd booking-system
-pip install flask
+pip install -r requirements.txt
 python app.py --reset --demo
 ```
 
@@ -29,7 +29,7 @@ cd booking-system
 python tests.py
 ```
 
-The 22 tests cover booking rules, role access and security, including 20 people booking one time at once.
+The 65 tests cover booking rules, role access and security, including 20 people booking one time at once.
 
 ## Why two backends
 
