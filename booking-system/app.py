@@ -34,8 +34,8 @@ app.config.update(DATABASE=os.path.join(DATA, "mediclinictrack.db"), CLOCK_OFFSE
 
 # ---------- helpers ----------
 class Problem(Exception):
-    def __init__(self, message, code=400):
-        self.message, self.code = message, code
+    def __init__(self, message, code=400, **extra):
+        self.message, self.code, self.extra = message, code, extra
 
 def now():
     return datetime.now() + app.config["CLOCK_OFFSET"]
@@ -183,7 +183,7 @@ def headers(r):
 def show_problem(e):
     if "db" in g:
         g.db.rollback()
-    return jsonify(error=e.message), e.code
+    return jsonify(error=e.message, **e.extra), e.code
 
 
 # ---------- pages ----------
@@ -911,11 +911,26 @@ def book():
                            (p["patient_id"], s["slot_id"], t["type_id"], status, g.user["user_id"], stamp())).lastrowid
     except sqlite3.IntegrityError:      # the unique index refused a second live booking
         db().rollback(); audit(f"double booking refused for slot {s['slot_id']}"); db().commit()
-        raise Problem("Sorry, that time has just been taken. Choose another.", 409)
+        alt = next_free(s)
+        if alt:
+            when = datetime.fromisoformat(alt["starts_at"]).strftime("%a %d %b at %H:%M")
+            raise Problem(f"Sorry, that time has just been taken. The next free time with {alt['full_name']} is {when}.",
+                          409, suggest=dict(slot_id=alt["slot_id"], starts_at=alt["starts_at"], clinician=alt["full_name"]))
+        raise Problem("Sorry, that time has just been taken, and this clinician has no free time in the next four weeks. "
+                      "Choose another clinician.", 409)
     notify(p["patient_id"], f"MCT-{aid}: {t['name']} with {s['full_name']} on {s['starts_at']} is " +
            ("waiting for reception to confirm." if status == "Pending" else "confirmed."))
     audit(f"MCT-{aid} booked as {status}"); db().commit()
     return jsonify(appointment_id=aid, status=status, starts_at=s["starts_at"]), 201
+
+def next_free(s):
+    """The first free time after a taken one: the same clinician first, then anyone at that clinic."""
+    after, until = max(s["starts_at"], stamp()), stamp(now() + timedelta(28))
+    q = f"""SELECT s.slot_id, s.starts_at, c.full_name FROM slot s JOIN clinician c USING(clinician_id)
+              WHERE {FREE} AND s.starts_at > ? AND s.starts_at <= ? AND {{who}} ORDER BY s.starts_at LIMIT 1"""
+    return (one(q.format(who="s.clinician_id=?"), stamp(), after, until, s["clinician_id"])
+            or one(q.format(who="c.clinic_id=(SELECT clinic_id FROM clinician WHERE clinician_id=?)"),
+                   stamp(), after, until, s["clinician_id"]))
 
 LIST = """SELECT a.appointment_id, a.status, s.starts_at, t.name AS type, c.full_name AS clinician, k.name AS clinic {extra}
           FROM appointment a JOIN slot s USING(slot_id) JOIN appointment_type t USING(type_id)
@@ -1182,7 +1197,8 @@ def schedule():
 @app.get("/api/admin")
 @role("admin")
 def admin():
-    return jsonify(users=rows("""SELECT user_id, username, role, active, clinic_id, failed_logins>=? AS locked FROM user
+    return jsonify(clinics=rows("SELECT clinic_id, name, whatsapp FROM clinic ORDER BY clinic_id"),
+        users=rows("""SELECT user_id, username, role, active, clinic_id, failed_logins>=? AS locked FROM user
                                  WHERE role<>'patient' ORDER BY role, username""", MAX_FAILED_LOGINS),
         locked_patients=rows("SELECT user_id, username FROM user WHERE role='patient' AND failed_logins>=?", MAX_FAILED_LOGINS),
         types=rows("SELECT * FROM appointment_type ORDER BY type_id"),
@@ -1352,6 +1368,29 @@ def emergency(cid):
                    call_first="997",
                    note="Call 997 first. The WhatsApp link only opens a message for you to send; it does not call anyone.")
 
+@app.get("/api/emergency/nearest")
+def emergency_nearest():
+    """The nearest clinic that has given a WhatsApp number, from the patient's own position.
+    The position is used for this one answer and never stored."""
+    try:
+        lat, lon = float(request.args["lat"]), float(request.args["lon"])
+    except (KeyError, ValueError):
+        raise Problem("Send a position.")
+    if not (-90 <= lat <= 90 and -180 <= lon <= 180):
+        raise Problem("Send a real position.")
+    def km(c):                       # flat-earth distance is accurate enough inside one city
+        dy = (c["lat"] - lat) * 111.32
+        dx = (c["lon"] - lon) * 111.32 * math.cos(math.radians(lat))
+        return math.hypot(dx, dy)
+    all_ = rows("SELECT clinic_id, name, whatsapp, lat, lon FROM clinic")
+    reach = [c for c in all_ if c["whatsapp"]]
+    near = min(all_, key=km)
+    best = min(reach, key=km) if reach else None
+    return jsonify(call_first="997",
+                   nearest=dict(clinic=near["name"], km=round(km(near), 1)),
+                   whatsapp=(dict(clinic=best["name"], whatsapp=best["whatsapp"], km=round(km(best), 1)) if best else None))
+
+
 @app.post("/api/clinics/<int:cid>/whatsapp")
 @role("admin")
 def set_whatsapp(cid):
@@ -1411,10 +1450,24 @@ def watch_stop(wid):
     db().commit()
     return jsonify(ok=True)
 
+@app.get("/api/clinics/<int:cid>/services")
+@role("manager", "admin")
+def clinic_services(cid):
+    """Every service, whether this clinic offers it, and how many patients asked to be told."""
+    cid = allowed_clinic(cid)
+    if not one("SELECT 1 FROM clinic WHERE clinic_id=?", cid):
+        raise Problem("No such clinic.", 404)
+    return jsonify(services=rows("""SELECT s.service_id, s.name,
+              EXISTS(SELECT 1 FROM clinic_service cs WHERE cs.clinic_id=? AND cs.service_id=s.service_id) AS offered,
+              (SELECT COUNT(*) FROM service_watch w WHERE w.clinic_id=? AND w.service_id=s.service_id AND w.notified_at IS NULL) AS waiting
+            FROM service s ORDER BY s.name""", cid, cid))
+
+
 @app.post("/api/clinics/<int:cid>/services")
 @role("manager", "admin")
 def service_on(cid):
     """A manager says the clinic can help with something again. Everyone waiting is told."""
+    cid = allowed_clinic(cid)
     d = request.get_json(silent=True) or {}
     sid = int(d.get("service_id") or 0)
     s = one("SELECT name FROM service WHERE service_id=?", sid)

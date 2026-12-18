@@ -1,0 +1,11 @@
+Create, read, update, delete and restart proof. Run 17 Dec 2026 15:55. Practice data only.
+
+Pass  Create: reception registers a patient  (patient_id 6)
+Pass  Create: patient books a time  (MCT-108 on 2026-12-21 at 08:00)
+Pass  Read: the booking is in the patient's list
+Pass  Update: reception cancels the booking  (Confirmed to Cancelled)
+Pass  Delete (soft): administrator deactivates a staff account  (Accounts are deactivated, not erased, so the activity record still names who did what)
+Pass  After restart: the cancelled booking is still there, still cancelled  (status Cancelled)
+Pass  After restart: the new patient is still registered  (1 found)
+Pass  After restart: the deactivated account still cannot sign in  (sign-in answered 401)
+Pass  After restart: the activity record kept every entry  (8 entries before, 13 after)

@@ -1,0 +1,127 @@
+table,column,type,key,required,default,rule,meaning
+user,user_id,INTEGER,PK,Yes,,,Identifies the account
+user,username,TEXT,Unique,Yes,,,"Name typed at sign-in. Unique, ignoring capital letters"
+user,password_hash,TEXT,,Yes,,,The password after one-way hashing. The password itself is never stored
+user,role,TEXT,,Yes,,"role IN ('patient','reception','clinician','pharmacy','manager','admin')","What the account may do: patient, reception, clinician, pharmacy, manager or admin"
+user,active,INTEGER,,Yes,1,"active IN (0,1)",1 while the account may sign in; 0 once an administrator deactivates it
+user,failed_logins,INTEGER,,Yes,0,,"Wrong passwords in a row. Five lock the account, except the last administrator"
+user,google_sub,TEXT,Unique,No,,,Google's permanent number for a patient who signs in with Google
+user,clinic_id,INTEGER,FK to clinic,No,,,The one clinic a staff account works at. Empty means the whole network
+clinic,clinic_id,INTEGER,PK,Yes,,,Identifies the clinic
+clinic,name,TEXT,Unique,Yes,,,"The clinic's name, unique in the network"
+clinic,area,TEXT,,Yes,,,The part of Gaborone the clinic serves
+clinic,sector,TEXT,,Yes,,"sector IN ('government','private')",Government or private
+clinic,lat,REAL,,Yes,,,"Latitude, for the map and for finding the nearest clinic"
+clinic,lon,REAL,,Yes,,,"Longitude, for the map and for finding the nearest clinic"
+clinic,traffic,TEXT,,Yes,'light',"traffic IN ('light','busy','heavy')","Traffic on the road to the clinic: light, busy or heavy"
+clinic,seats,INTEGER,,Yes,12,seats > 0,Seats in the waiting room
+clinic,distancing,INTEGER,,Yes,0,"distancing IN (0,1)",1 when every second seat must stay empty
+clinic,whatsapp,TEXT,,Yes,'',,"Number for emergency messages, digits only with the country code. Empty means not given"
+service,service_id,INTEGER,PK,Yes,,,Identifies the service
+service,name,TEXT,Unique,Yes,,,"The service's name, unique"
+clinic_service,clinic_id,INTEGER,"PK (clinic_id, service_id); FK to clinic",Yes,,,The clinic
+clinic_service,service_id,INTEGER,"PK (clinic_id, service_id); FK to service",Yes,,,The service it offers
+clinic_service,basis,TEXT,,Yes,,"basis IN ('reported','usual')","How we know: reported by the clinic, or usual for that kind of clinic"
+clinic_service,reason,TEXT,,Yes,,,"The note behind the basis, such as who reported it"
+room,room_id,INTEGER,PK,Yes,,,Identifies the room
+room,clinic_id,INTEGER,FK to clinic; Unique with name,Yes,,,The clinic the room is in
+room,name,TEXT,Unique with clinic_id,Yes,,,"The room's name, unique within its clinic"
+room,kind,TEXT,,Yes,,"kind IN ('waiting','consulting','treatment','pharmacy','laboratory','child','ward')","Waiting, consulting, treatment, pharmacy, laboratory, child or ward"
+room,state,TEXT,,Yes,'open',"state IN ('open','in use','closed')","Open, in use or closed"
+patient,patient_id,INTEGER,PK,Yes,,,Identifies the patient
+patient,user_id,INTEGER,FK to user; Unique,No,,,The patient's login. Empty for a walk-in with no account
+patient,full_name,TEXT,Unique with date_of_birth,Yes,,,"The patient's full name. With the date of birth, it identifies one person"
+patient,date_of_birth,TEXT,Unique with full_name,Yes,,,"Date of birth, YYYY-MM-DD"
+patient,phone,TEXT,,Yes,,,Phone number reception calls about follow-ups. Not part of identity
+clinician,clinician_id,INTEGER,PK,Yes,,,Identifies the clinician
+clinician,user_id,INTEGER,FK to user; Unique,No,,,The clinician's login. Empty until the administrator makes one
+clinician,clinic_id,INTEGER,FK to clinic,Yes,,,The clinic the clinician works at
+clinician,room_id,INTEGER,FK to room,No,,,"The clinician's usual room, if one is assigned"
+clinician,full_name,TEXT,,Yes,,,The clinician's name as patients see it
+clinician,profession,TEXT,,Yes,,,Such as doctor or nurse
+ambulance,ambulance_id,INTEGER,PK,Yes,,,Identifies the ambulance
+ambulance,callsign,TEXT,Unique,Yes,,,"The radio call sign, unique"
+ambulance,base_id,INTEGER,FK to clinic,Yes,,,The clinic it is based at
+ambulance,going_to,INTEGER,FK to clinic,No,,going_to IS NULL OR state = 'on a call',The clinic it is driving to. Set only while on a call
+ambulance,state,TEXT,,Yes,,"state IN ('available','on a call','off duty'); going_to IS NULL OR state = 'on a call'","Available, on a call or off duty"
+appointment_type,type_id,INTEGER,PK,Yes,,,Identifies the visit type
+appointment_type,name,TEXT,Unique,Yes,,,Such as general consultation or minor procedure
+appointment_type,needs_approval,INTEGER,,Yes,0,"needs_approval IN (0,1)",1 when a patient's booking waits as Pending until reception confirms it
+slot,slot_id,INTEGER,PK,Yes,,,Identifies the time
+slot,clinician_id,INTEGER,FK to clinician; Unique with starts_at,Yes,,,Who the time is with
+slot,starts_at,TEXT,Unique with clinician_id,Yes,,,"When it starts, YYYY-MM-DD HH:MM. One clinician cannot have two slots at once"
+appointment,appointment_id,INTEGER,PK,Yes,,,Identifies the booking. Shown to people as MCT- and this number
+appointment,patient_id,INTEGER,FK to patient,Yes,,,Who the booking is for
+appointment,slot_id,INTEGER,FK to slot; Unique while status <> 'Cancelled',Yes,,,The time booked. Only one live booking per slot
+appointment,type_id,INTEGER,FK to appointment_type,Yes,,,What kind of visit
+appointment,status,TEXT,,Yes,,"status IN ('Pending','Confirmed','Arrived','Seen','Missed','Cancelled')","Pending, Confirmed, Arrived, Seen, Missed or Cancelled"
+appointment,booked_by,INTEGER,FK to user,Yes,,,The account that made the booking: the patient or reception
+appointment,created_at,TEXT,,Yes,,,When the booking was made
+medicine,medicine_id,INTEGER,PK,Yes,,,Identifies the medicine
+medicine,name,TEXT,Unique,Yes,,,"The medicine's name, unique"
+medicine_stock,clinic_id,INTEGER,"PK (clinic_id, medicine_id); FK to clinic",Yes,,,The clinic
+medicine_stock,medicine_id,INTEGER,"PK (clinic_id, medicine_id); FK to medicine",Yes,,,The medicine
+medicine_stock,level,TEXT,,Yes,,"level IN ('in stock','low','out')","In stock, low or out"
+register,register_id,INTEGER,PK,Yes,,,Identifies the register entry
+register,clinician_id,INTEGER,FK to clinician,Yes,,,Who signed
+register,state,TEXT,,Yes,,"state IN ('in','away','out'); back_at IS NULL OR state = 'away'","In, away or out"
+register,back_at,TEXT,,No,,back_at IS NULL OR state = 'away',When they expect to be back. Set only while away
+register,duty,TEXT,,Yes,'consult',"duty IN ('vitals','consult')",The queue they serve: vital signs or consultation
+register,signed_at,TEXT,,Yes,,,When they signed
+service_point,clinic_id,INTEGER,"PK (clinic_id, stage); FK to clinic",Yes,,,The clinic
+service_point,stage,TEXT,"PK (clinic_id, stage)",Yes,,"stage IN ('registration','pharmacy')",Registration or pharmacy
+service_point,points,INTEGER,,Yes,1,points BETWEEN 1 AND 3,"How many desks or windows are open, 1 to 3"
+queue_entry,queue_id,INTEGER,PK,Yes,,,Identifies the visit
+queue_entry,clinic_id,INTEGER,"FK to clinic; Unique with joined_at, ticket; Unique with seat while status = 'waiting' AND seat IS NOT NULL",Yes,,,The clinic the visit is at
+queue_entry,patient_id,INTEGER,"FK to patient; Unique while status IN ('waiting','called') AND patient_id IS NOT NULL",No,,,Who the visit is for. Empty for a walk-in not yet registered
+queue_entry,appointment_id,INTEGER,FK to appointment,No,,,"The booking the visit began from, if any"
+queue_entry,stage,TEXT,,Yes,'registration',"stage IN ('registration','vitals','consult','pharmacy')","Registration, vital signs, consultation or pharmacy"
+queue_entry,served_by,INTEGER,FK to clinician,No,,,The clinician who called the patient at this stage
+queue_entry,ticket,INTEGER,"Unique with clinic_id, joined_at",Yes,,,"The number on the token, shown as a code such as M1-06"
+queue_entry,seat,INTEGER,Unique with clinic_id while status = 'waiting' AND seat IS NOT NULL,No,,,The waiting-room seat. Empty when no seat is free
+queue_entry,priority,TEXT,,Yes,'routine',"priority IN ('routine','check','urgent')","Routine, check (the patient says urgent, a nurse decides) or urgent"
+queue_entry,place,TEXT,,Yes,,"place IN ('home','here')",Home or here: waiting at home or at the clinic
+queue_entry,status,TEXT,,Yes,'waiting',"status IN ('waiting','called','done','left')","Waiting, called, done or left"
+queue_entry,joined_at,TEXT,"Unique with clinic_id, ticket",Yes,,,When the patient took the token
+queue_entry,called_at,TEXT,,No,,,When the patient was last called
+queue_entry,note,TEXT,,No,,note IS NULL OR length(note) <= 120,"A practical note from reception, at most 120 characters. Never clinical"
+visit_step,queue_id,INTEGER,"PK (queue_id, stage); FK to queue_entry",Yes,,,The visit
+visit_step,stage,TEXT,"PK (queue_id, stage)",Yes,,,The stage this row times
+visit_step,entered_at,TEXT,,Yes,,,When the patient reached this stage
+visit_step,called_at,TEXT,,No,,,When they were called at this stage
+visit_step,finished_at,TEXT,,No,,,When this stage ended
+vitals,queue_id,INTEGER,PK; FK to queue_entry,Yes,,,The visit. One set of vital signs per visit
+vitals,temperature,REAL,,Yes,,,Body temperature in degrees Celsius
+vitals,systolic,REAL,,Yes,,,Systolic blood pressure in mmHg
+vitals,diastolic,REAL,,Yes,,,Diastolic blood pressure in mmHg
+vitals,pulse,REAL,,Yes,,,Pulse in beats per minute
+vitals,taken_by,INTEGER,FK to clinician,Yes,,,The clinician who took them
+prescription,prescription_id,INTEGER,PK,Yes,,,Identifies the prescription
+prescription,queue_id,INTEGER,FK to queue_entry,Yes,,,The visit it was written in
+prescription,medicine_id,INTEGER,FK to medicine,Yes,,,The medicine
+prescription,directions,TEXT,,Yes,,,How to take it
+prescription,repeats_left,INTEGER,,Yes,0,repeats_left BETWEEN 0 AND 5,"Repeat collections left, 0 to 5"
+prescription,status,TEXT,,Yes,'sent',"status IN ('sent','ready','collected')","Sent, ready or collected"
+follow_up,follow_up_id,INTEGER,PK,Yes,,,Identifies the follow-up
+follow_up,appointment_id,INTEGER,FK to appointment; Unique,Yes,,,The visit it came from. One follow-up per visit
+follow_up,due_date,TEXT,,Yes,,,When the patient should be seen again
+follow_up,instruction,TEXT,,Yes,,,What should happen. Seen by the clinician and the patient only
+follow_up,status,TEXT,,Yes,'Open',"status IN ('Open','Done')",Open or Done. The clinician closes it
+follow_up,contacted_at,TEXT,,No,,,When reception last called about it while overdue
+follow_up,contacted_by,INTEGER,FK to user,No,,,Who made that call
+reminder,appointment_id,INTEGER,PK; FK to appointment,Yes,,,The booking the reminder was sent for
+reminder,sent_at,TEXT,,Yes,,,When it was sent
+notification,notification_id,INTEGER,PK,Yes,,,Identifies the message
+notification,patient_id,INTEGER,FK to patient,Yes,,,Who it is for
+notification,message,TEXT,,Yes,,,What it says
+notification,created_at,TEXT,,Yes,,,When it was written
+audit_log,audit_id,INTEGER,PK,Yes,,,"Identifies the entry, in the order things happened"
+audit_log,user_id,INTEGER,FK to user,No,,,"Who did it. Empty when the system did it, such as sending reminders"
+audit_log,action,TEXT,,Yes,,,"What happened, in codes and reference numbers. Never a patient's name"
+audit_log,created_at,TEXT,,Yes,,,When it happened
+service_watch,watch_id,INTEGER,PK,Yes,,,Identifies the request
+service_watch,patient_id,INTEGER,"FK to patient; Unique with clinic_id, service_id",Yes,,,Who asked
+service_watch,clinic_id,INTEGER,"FK to clinic; Unique with patient_id, service_id",Yes,,,Which clinic
+service_watch,service_id,INTEGER,"FK to service; Unique with patient_id, clinic_id",Yes,,,Which service
+service_watch,created_at,TEXT,,Yes,,,When they asked
+service_watch,notified_at,TEXT,,No,,,When they were told it is back. Empty until then

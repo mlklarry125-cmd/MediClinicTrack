@@ -432,6 +432,78 @@ class Tests(unittest.TestCase):
         self.assertIsNotNone(after[0]["contacted_at"])
         self.assertEqual(self.post(self.who("clinician"), f"follow-ups/{fu[0]['follow_up_id']}/contacted").status_code, 403)
 
+    def test_T60_a_manager_can_say_a_service_is_back_and_waiting_patients_are_told(self):
+        """Without this screen, a patient's alert could never fire through the system."""
+        p, mg = self.who("patient"), self.who("manager")
+        missing = [x for x in mg.get("/api/clinics/2/services").json["services"] if not x["offered"]]
+        self.assertTrue(missing, "clinic 2 should lack at least one service in the demo data")
+        sid = missing[0]["service_id"]
+        self.assertEqual(self.post(p, "watch", clinic_id=2, service_id=sid).status_code, 200)
+        again = next(x for x in mg.get("/api/clinics/2/services").json["services"] if x["service_id"] == sid)
+        self.assertEqual(again["waiting"], 1)
+        told = self.post(mg, "clinics/2/services", service_id=sid)
+        self.assertEqual(told.json["told"], 1)
+        self.assertTrue(any("can help with" in x["message"] for x in p.get("/api/my").json["messages"]))
+        self.assertEqual(self.who("patient").get("/api/clinics/2/services").status_code, 403)
+
+    def test_T61_the_emergency_message_goes_to_the_nearest_clinic_that_can_receive_it(self):
+        """In an emergency the first clinic in a list is not good enough. The patient's own
+        position decides, and a clinic with no WhatsApp number is skipped."""
+        c = m.app.test_client()
+        none = c.get("/api/emergency/nearest?lat=-24.655&lon=25.97").json
+        self.assertIsNone(none["whatsapp"])                    # nobody has given a number yet
+        self.assertEqual(none["call_first"], "997")
+        a = self.who("admin")
+        self.post(a, "clinics/12/whatsapp", whatsapp="26771000012")
+        far = c.get("/api/emergency/nearest?lat=-24.655&lon=25.97").json["whatsapp"]
+        self.post(a, "clinics/1/whatsapp", whatsapp="26771000001")
+        near = c.get("/api/emergency/nearest?lat=-24.655&lon=25.97").json["whatsapp"]
+        self.assertLess(near["km"], far["km"])                 # the nearer clinic wins once it can receive
+        self.assertEqual(near["whatsapp"], "26771000001")
+        self.assertEqual(c.get("/api/emergency/nearest?lat=x").status_code, 400)
+        self.assertIn("clinics", a.get("/api/admin").json)     # the admin screen can show every number
+
+    def test_T62_a_taken_time_is_refused_with_the_next_free_time_offered(self):
+        """Two people choose the same time. The second is refused, and told the next free time,
+        so the refusal is a step forward rather than a dead end."""
+        a, b = self.who("patient"), self.who("patient2")
+        day = next(x["date"] for x in a.get("/api/days?clinician_id=1").json if x["free"])
+        slot = next(x for x in a.get(f"/api/slots?clinician_id=1&date={day}").json if not x["taken"] and not x["past"])
+        self.assertEqual(self.post(a, "appointments", slot_id=slot["slot_id"], type_id=1).status_code, 201)
+        r = self.post(b, "appointments", slot_id=slot["slot_id"], type_id=1)
+        self.assertEqual(r.status_code, 409)
+        self.assertIn("next free time", r.json["error"])
+        sug = r.json["suggest"]
+        self.assertGreater(sug["starts_at"], slot["starts_at"] if " " in slot.get("starts_at", "") else f"{day} {slot['time']}")
+        self.assertEqual(self.post(b, "appointments", slot_id=sug["slot_id"], type_id=1).status_code, 201)
+
+    def test_T63_two_bookings_at_the_same_instant_and_a_cancelled_slot_comes_back(self):
+        """Fired together from two threads, not one after the other. Exactly one wins, because
+        the database's unique index decides, not the application. Cancelling frees the slot."""
+        a, b = self.who("patient"), self.who("patient2")
+        later = (m.now() + m.timedelta(days=1)).date().isoformat()   # outside the cancelling window
+        day = next(x["date"] for x in a.get("/api/days?clinician_id=1").json if x["free"] and x["date"] >= later)
+        sid = next(x for x in a.get(f"/api/slots?clinician_id=1&date={day}").json
+                   if not x["taken"] and not x["past"])["slot_id"]
+        go, codes = threading.Barrier(2), {}
+        def book(name, c):
+            go.wait()                                     # both start at the same moment
+            codes[name] = self.post(c, "appointments", slot_id=sid, type_id=1)
+        ts = [threading.Thread(target=book, args=(n, c)) for n, c in (("a", a), ("b", b))]
+        [t.start() for t in ts]; [t.join() for t in ts]
+        got = sorted(r.status_code for r in codes.values())
+        self.assertEqual(got, [201, 409])                 # one booking, one refusal, never two
+        with m.app.app_context():
+            live = m.connect().execute("SELECT COUNT(*) FROM appointment WHERE slot_id=? AND status<>'Cancelled'",
+                                       (sid,)).fetchone()[0]
+        self.assertEqual(live, 1)
+
+        winner = next(c for n, c in (("a", a), ("b", b)) if codes[n].status_code == 201)
+        loser = b if winner is a else a
+        aid = next(r for r in codes.values() if r.status_code == 201).json["appointment_id"]
+        self.assertEqual(self.post(winner, f"appointments/{aid}/status", status="Cancelled").status_code, 200)
+        self.assertEqual(self.post(loser, "appointments", slot_id=sid, type_id=1).status_code, 201)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
