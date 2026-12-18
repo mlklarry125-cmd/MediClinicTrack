@@ -25,9 +25,9 @@ STORY = {
  "T34": "US17", "T35": "US17", "T36": "US21 US22 US23", "T37": "US22", "T38": "US21", "T39": "US25",
  "T40": "Quality: privacy", "T41": "US23", "T42": "US22", "T43": "Quality: privacy", "T44": "US23",
  "T45": "US25", "T46": "US22", "T47": "US24", "T48": "Quality: process", "T49": "US13", "T50": "US13",
- "T51": "US29", "T52": "US14", "T53": "US14", "T54": "US14", "T55": "US14", "T56": "US18",
+ "T51": "US29", "T52": "US14", "T53": "US14", "T54": "US14", "T55": "US14", "T56": "US34",
  "T57": "US5", "T58": "US31", "T59": "US10 US32", "T60": "US29", "T61": "US28", "T62": "US33",
- "T63": "US3 US4",
+ "T63": "US3 US4", "T64": "US3 US6 US9 US10 US21 US22 US23 US32", "T65": "US9",
 }
 
 # ---------- 1. run every test and keep each result ----------
@@ -81,9 +81,13 @@ for m in re.finditer(r'@app\.(get|post|put|delete)\("([^"]+)"\)\s*\n((?:@[^\n]+\
         continue
     r = re.search(r"@role\(([^)]*)\)", decos)
     who = re.findall(r'"(\w+)"', r.group(1)) if r else []
-    signed = "@signed_in" in decos or "@login" in decos
-    routes.append(dict(method=method.upper(), path=path, fn=fn,
-                       **{x: ("Yes" if x in who else ("Yes" if (not r and signed) else ("Public" if not r else "-"))) for x in ROLES}))
+    def cell(x):
+        if not r:
+            return "Public"                      # no role check at all
+        if not who:
+            return "Yes"                         # @role() with no names: any signed-in account
+        return "Yes" if x in who else "-"
+    routes.append(dict(method=method.upper(), path=path, fn=fn, **{x: cell(x) for x in ROLES}))
 with open(os.path.join(OUT, "role_matrix.csv"), "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=["method", "path", "fn"] + ROLES); w.writeheader(); w.writerows(routes)
 print(f"role matrix: {len(routes)} routes")

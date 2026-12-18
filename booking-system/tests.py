@@ -504,6 +504,55 @@ class Tests(unittest.TestCase):
         self.assertEqual(self.post(winner, f"appointments/{aid}/status", status="Cancelled").status_code, 200)
         self.assertEqual(self.post(loser, "appointments", slot_id=sid, type_id=1).status_code, 201)
 
+    def test_T64_one_patient_from_booking_to_the_overdue_call(self):
+        """One patient, one continuous journey, every role in turn: book, arrive, vital signs,
+        consultation with a prescription and a follow-up, pharmacy, then the follow-up falls
+        overdue, reception calls, and the clinician closes it. Each step reads what the last wrote."""
+        p, rec, nurse, doc, ph = (self.who(x) for x in ("patient", "reception", "clinician2", "clinician", "pharmacy"))
+        r = self.post(p, "appointments", type_id=1, slot_id=self.slot())                         # 1 book
+        self.assertEqual(r.status_code, 201); aid = r.json["appointment_id"]
+        self.assertEqual(self.post(rec, f"appointments/{aid}/status", status="Arrived").status_code, 200)   # 2 arrive
+        line = p.get("/api/line").json; self.assertEqual(line["stage"], "vitals")
+        q = next(x for x in nurse.get("/api/clinic").json["queues"]["vitals"] if x["token"] == line["token"])["queue_id"]
+        self.go(nurse, q, "call"); self.go(nurse, q, "vitals", temperature=37.1, systolic=128, diastolic=84, pulse=76)  # 3 vital signs
+        row = next(x for x in doc.get("/api/clinic").json["queues"]["consult"] if x["queue_id"] == q)
+        self.assertTrue(row["booked"]); self.assertEqual(row["vitals"]["systolic"], 128)          # the doctor sees what the nurse wrote
+        self.go(doc, q, "call")
+        due = str(self.today + timedelta(7))
+        bad = self.post(doc, f"queue/{q}/consult", medicines=[], due_date=str(self.today), instruction="x")
+        self.assertEqual(bad.status_code, 400)                                                    # a follow-up date must be after today
+        self.go(doc, q, "consult", medicines=[dict(medicine_id=2, directions="One, three times a day", repeats=0)],
+                due_date=due, instruction="Recheck blood pressure")                                # 4 consultation
+        mine = p.get("/api/my").json
+        self.assertEqual(mine["follow_ups"][0]["due_date"], due)                                  # the patient sees the follow-up
+        self.assertTrue(any("follow-up is due" in x["message"] for x in mine["messages"]))
+        self.go(ph, q, "ready"); self.go(ph, q, "collected")                                      # 5 pharmacy
+        self.assertIsNone(p.get("/api/line").json["ticket"])
+        self.assertIn(("Seen", aid), [(x["status"], x["appointment_id"]) for x in p.get("/api/my").json["appointments"]])
+        rec_day = lambda: rec.get(f"/api/day?date={m.now().date()}&clinic_id=1").json["follow_ups"]
+        self.assertFalse(any(f["patient"] == "Neo Patient" and f["due_date"] == due for f in rec_day()))
+        m.app.config["CLOCK_OFFSET"] += timedelta(8)                                              # 6 a week passes, nobody books
+        try:
+            fu = next(f for f in rec_day() if f["due_date"] == due)
+            self.assertNotIn("instruction", fu)                                                   # reception never sees why
+            self.assertEqual(self.post(rec, f"follow-ups/{fu['follow_up_id']}/contacted").status_code, 200)   # 7 reception calls
+            self.assertIsNotNone(next(f for f in rec_day() if f["follow_up_id"] == fu["follow_up_id"])["contacted_at"])
+            self.assertEqual(self.post(doc, f"follow-ups/{fu['follow_up_id']}/done").status_code, 200)        # 8 clinician closes it
+            self.assertFalse(any(f["follow_up_id"] == fu["follow_up_id"] for f in rec_day()))
+        finally:
+            m.app.config["CLOCK_OFFSET"] -= timedelta(8)
+
+    def test_T65_a_walk_in_cannot_be_given_a_follow_up_without_a_booking(self):
+        p, nurse, doc = self.who("patient"), self.who("clinician2"), self.who("clinician")
+        t = self.post(p, "line", clinic_id=1).json
+        q = next(x for x in nurse.get("/api/clinic").json["queues"]["vitals"] if x["token"] == t["token"])["queue_id"]
+        self.go(nurse, q, "call"); self.go(nurse, q, "vitals", temperature=36.6, systolic=118, diastolic=76, pulse=70)
+        self.assertFalse(next(x for x in doc.get("/api/clinic").json["queues"]["consult"] if x["queue_id"] == q)["booked"])
+        self.go(doc, q, "call")
+        r = self.post(doc, f"queue/{q}/consult", medicines=[], due_date=str(self.today + timedelta(7)), instruction="Recheck")
+        self.assertEqual(r.status_code, 409)
+        self.assertEqual(self.post(doc, f"queue/{q}/consult", medicines=[]).status_code, 200)   # nothing was half-written
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

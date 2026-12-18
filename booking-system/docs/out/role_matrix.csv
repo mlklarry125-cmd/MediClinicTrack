@@ -7,7 +7,7 @@ GET,/api/google,google_setup,Public,Public,Public,Public,Public,Public
 POST,/api/google,google_login,Public,Public,Public,Public,Public,Public
 POST,/api/google/finish,google_finish,Public,Public,Public,Public,Public,Public
 POST,/api/logout,logout,Public,Public,Public,Public,Public,Public
-GET,/api/me,me,-,-,-,-,-,-
+GET,/api/me,me,Yes,Yes,Yes,Yes,Yes,Yes
 POST,/api/register,register,Public,Public,Public,Public,Public,Public
 GET,/api/public/clinics,public_clinics,Public,Public,Public,Public,Public,Public
 GET,/api/public/medicines,public_medicines,Public,Public,Public,Public,Public,Public
@@ -30,7 +30,7 @@ GET,/api/pharmacy,pharmacy,-,-,-,Yes,-,-
 POST,/api/queue/<int:qid>/<act>,dispense,-,-,-,Yes,-,-
 POST,/api/pharmacy/stock/<int:mid>,set_stock,-,-,-,Yes,-,-
 POST,/api/my-register,sign_register,-,-,Yes,-,-,-
-GET,/api/options,options,-,-,-,-,-,-
+GET,/api/options,options,Yes,Yes,Yes,Yes,Yes,Yes
 GET,/api/slots,slots,Yes,Yes,-,-,Yes,-
 GET,/api/days,days,Yes,Yes,-,-,-,-
 POST,/api/appointments,book,Yes,Yes,-,-,-,-

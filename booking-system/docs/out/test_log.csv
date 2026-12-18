@@ -1,64 +1,66 @@
 test,checks,story,why,result,run
-T01,Full journey book checkin followup report,US3 US6 US9 US11,,Pass,17 Dec 2026 15:55
-T02,Twenty people book one slot at once,US3,,Pass,17 Dec 2026 15:55
-T03,Database itself refuses double booking,US3,,Pass,17 Dec 2026 15:55
-T04,Cancel frees the slot,US4,,Pass,17 Dec 2026 15:55
-T05,Late cancel refused for patient allowed for reception,US4,,Pass,17 Dec 2026 15:55
-T06,Procedure waits for approval,US15,,Pass,17 Dec 2026 15:55
-T07,Missed only after start time,US7,,Pass,17 Dec 2026 15:55
-T08,Check in only on the day,US6,,Pass,17 Dec 2026 15:55
-T09,Each role is kept to its own pages,US1,,Pass,17 Dec 2026 15:55
-T10,Patient cannot touch another patients booking,Quality: privacy,,Pass,17 Dec 2026 15:55
-T11,Clinician cannot finish another clinicians visit,US9,,Pass,17 Dec 2026 15:55
-T12,Reception and manager never receive clinical notes,Quality: privacy,,Pass,17 Dec 2026 15:55
-T13,Bad phone numbers refused,US5,,Pass,17 Dec 2026 15:55
-T14,Duplicate patient refused shared phone warned,US5,,Pass,17 Dec 2026 15:55
-T15,Account locks after five wrong passwords,US1,,Pass,17 Dec 2026 15:55
-T16,Passwords are hashed,Quality: security,,Pass,17 Dec 2026 15:55
-T17,Sql injection is treated as text,Quality: security,,Pass,17 Dec 2026 15:55
-T18,Forged cross site request refused,Quality: security,,Pass,17 Dec 2026 15:55
-T19,Audit log cannot be edited,US14,,Pass,17 Dec 2026 15:55
-T20,Deactivated staff lose access at once,US13,,Pass,17 Dec 2026 15:55
-T21,Past times and same time bookings refused,US3,,Pass,17 Dec 2026 15:55
-T22,Closing a day keeps booked times,US12,,Pass,17 Dec 2026 15:55
-T23,Google patient registers once then signs in,US26,,Pass,17 Dec 2026 15:55
-T24,Fake or replayed google answers refused,US26,,Pass,17 Dec 2026 15:55
-T25,Staff accounts cannot use google,US26,,Pass,17 Dec 2026 15:55
-T26,Google off until configured,US26,,Pass,17 Dec 2026 15:55
-T27,Older database is kept and replaced,Quality: data,,Pass,17 Dec 2026 15:55
-T28,Each stakeholder signs in on their own page,US1,,Pass,17 Dec 2026 15:55
-T29,Day list counts free times,US2,,Pass,17 Dec 2026 15:55
-T30,Every clinic shows rooms and free times without sign in,US2 US17,,Pass,17 Dec 2026 15:55
-T31,Need matches the right clinics,US24,,Pass,17 Dec 2026 15:55
-T32,Booked time leaves the public list,US2,,Pass,17 Dec 2026 15:55
-T33,Only reception changes rooms,US8,,Pass,17 Dec 2026 15:55
-T34,Nearest free ambulance comes first,US17,,Pass,17 Dec 2026 15:55
-T35,An ambulance is sent only once,US17,,Pass,17 Dec 2026 15:55
-T36,Whole visit through every queue,US21 US22 US23,,Pass,17 Dec 2026 15:55
-T37,Urgent goes first only when staff agree,US22,,Pass,17 Dec 2026 15:55
-T38,Distancing leaves every second seat empty,US21,,Pass,17 Dec 2026 15:55
-T39,Register changes the wait,US25,,Pass,17 Dec 2026 15:55
-T40,Public view names no one in the line,Quality: privacy,,Pass,17 Dec 2026 15:55
-T41,Medicine shortage shows to everyone,US23,,Pass,17 Dec 2026 15:55
-T42,Each queue belongs to its own staff,US22,,Pass,17 Dec 2026 15:55
-T43,Health details reach only those who need them,Quality: privacy,,Pass,17 Dec 2026 15:55
-T44,Repeat medicine skips to the pharmacy once each time,US23,,Pass,17 Dec 2026 15:55
-T45,Registering at home and extra desks save time,US25,,Pass,17 Dec 2026 15:55
-T46,Arriving for a booking starts at vital signs,US22,,Pass,17 Dec 2026 15:55
-T47,Quick lists the fastest clinics first,US24,,Pass,17 Dec 2026 15:55
-T48,Sprint board needs sign in and evidence,Quality: process,,Pass,17 Dec 2026 15:55
-T49,Staff tied to a clinic cannot open another,US13,"An administrator can tie a reception account to one clinic. After that the system refuses every other clinic, whatever the page asks for.",Pass,17 Dec 2026 15:55
-T50,The only administrator is never locked out,US13,Locking the last administrator would leave nobody able to unlock anyone. That account is slowed down instead. A second administrator is still locked.,Pass,17 Dec 2026 15:55
-T51,A patient may follow only so many services,US29,"Following a service is cheap to ask for, so it is capped.",Pass,17 Dec 2026 15:55
-T52,The activity record can be searched and paged,US14,Forty rows and no filter is not an audit trail. An administrator must be able to narrow it down and page through what is left.,Pass,17 Dec 2026 15:55
-T53,The activity record exports and the export is recorded,US14,An investigator needs a copy. Taking that copy is itself worth recording.,Pass,17 Dec 2026 15:55
-T54,Looking at patient names is recorded once not once per poll,US14,"Most abuse is reading, not changing. The live queue is polled every few seconds, so the record must catch the read without drowning in it.",Pass,17 Dec 2026 15:55
-T55,The activity record cannot be changed by anybody,US14,"The database refuses it, so no route through the program can get round it.",Pass,17 Dec 2026 15:55
-T56,A reminder goes out once before a confirmed visit,US18,"Missed appointments are the client's second problem. A reminder is the cheapest fix, and sending it twice is its commonest bug.",Pass,17 Dec 2026 15:55
-T57,One person cannot get two records by changing phone,US5,Duplicate patient records are on the client's list of problems. A new phone number is how they usually happen.,Pass,17 Dec 2026 15:55
-T58,Reception can pass a practical note to the clinician,US31,"Communication between reception and clinical staff is on the client's list. The note travels with the token; the record says a note changed, never what it says.",Pass,17 Dec 2026 15:55
-T59,Chasing an overdue follow up is recorded,US10 US32,"How follow-ups are monitored is one of the brief's open questions. Our answer: reception records the call, the clinician closes it once the patient is seen.",Pass,17 Dec 2026 15:55
-T60,A manager can say a service is back and waiting patients are told,US29,"Without this screen, a patient's alert could never fire through the system.",Pass,17 Dec 2026 15:55
-T61,The emergency message goes to the nearest clinic that can receive it,US28,"In an emergency the first clinic in a list is not good enough. The patient's own position decides, and a clinic with no WhatsApp number is skipped.",Pass,17 Dec 2026 15:55
-T62,A taken time is refused with the next free time offered,US33,"Two people choose the same time. The second is refused, and told the next free time, so the refusal is a step forward rather than a dead end.",Pass,17 Dec 2026 15:55
-T63,Two bookings at the same instant and a cancelled slot comes back,US3 US4,"Fired together from two threads, not one after the other. Exactly one wins, because the database's unique index decides, not the application. Cancelling frees the slot.",Pass,17 Dec 2026 15:55
+T01,Full journey book checkin followup report,US3 US6 US9 US11,,Pass,17 Dec 2026 16:23
+T02,Twenty people book one slot at once,US3,,Pass,17 Dec 2026 16:23
+T03,Database itself refuses double booking,US3,,Pass,17 Dec 2026 16:23
+T04,Cancel frees the slot,US4,,Pass,17 Dec 2026 16:23
+T05,Late cancel refused for patient allowed for reception,US4,,Pass,17 Dec 2026 16:23
+T06,Procedure waits for approval,US15,,Pass,17 Dec 2026 16:23
+T07,Missed only after start time,US7,,Pass,17 Dec 2026 16:23
+T08,Check in only on the day,US6,,Pass,17 Dec 2026 16:23
+T09,Each role is kept to its own pages,US1,,Pass,17 Dec 2026 16:23
+T10,Patient cannot touch another patients booking,Quality: privacy,,Pass,17 Dec 2026 16:23
+T11,Clinician cannot finish another clinicians visit,US9,,Pass,17 Dec 2026 16:23
+T12,Reception and manager never receive clinical notes,Quality: privacy,,Pass,17 Dec 2026 16:23
+T13,Bad phone numbers refused,US5,,Pass,17 Dec 2026 16:23
+T14,Duplicate patient refused shared phone warned,US5,,Pass,17 Dec 2026 16:23
+T15,Account locks after five wrong passwords,US1,,Pass,17 Dec 2026 16:23
+T16,Passwords are hashed,Quality: security,,Pass,17 Dec 2026 16:23
+T17,Sql injection is treated as text,Quality: security,,Pass,17 Dec 2026 16:23
+T18,Forged cross site request refused,Quality: security,,Pass,17 Dec 2026 16:23
+T19,Audit log cannot be edited,US14,,Pass,17 Dec 2026 16:23
+T20,Deactivated staff lose access at once,US13,,Pass,17 Dec 2026 16:23
+T21,Past times and same time bookings refused,US3,,Pass,17 Dec 2026 16:23
+T22,Closing a day keeps booked times,US12,,Pass,17 Dec 2026 16:23
+T23,Google patient registers once then signs in,US26,,Pass,17 Dec 2026 16:23
+T24,Fake or replayed google answers refused,US26,,Pass,17 Dec 2026 16:23
+T25,Staff accounts cannot use google,US26,,Pass,17 Dec 2026 16:23
+T26,Google off until configured,US26,,Pass,17 Dec 2026 16:23
+T27,Older database is kept and replaced,Quality: data,,Pass,17 Dec 2026 16:23
+T28,Each stakeholder signs in on their own page,US1,,Pass,17 Dec 2026 16:23
+T29,Day list counts free times,US2,,Pass,17 Dec 2026 16:23
+T30,Every clinic shows rooms and free times without sign in,US2 US17,,Pass,17 Dec 2026 16:23
+T31,Need matches the right clinics,US24,,Pass,17 Dec 2026 16:23
+T32,Booked time leaves the public list,US2,,Pass,17 Dec 2026 16:23
+T33,Only reception changes rooms,US8,,Pass,17 Dec 2026 16:23
+T34,Nearest free ambulance comes first,US17,,Pass,17 Dec 2026 16:23
+T35,An ambulance is sent only once,US17,,Pass,17 Dec 2026 16:23
+T36,Whole visit through every queue,US21 US22 US23,,Pass,17 Dec 2026 16:23
+T37,Urgent goes first only when staff agree,US22,,Pass,17 Dec 2026 16:23
+T38,Distancing leaves every second seat empty,US21,,Pass,17 Dec 2026 16:23
+T39,Register changes the wait,US25,,Pass,17 Dec 2026 16:23
+T40,Public view names no one in the line,Quality: privacy,,Pass,17 Dec 2026 16:23
+T41,Medicine shortage shows to everyone,US23,,Pass,17 Dec 2026 16:23
+T42,Each queue belongs to its own staff,US22,,Pass,17 Dec 2026 16:23
+T43,Health details reach only those who need them,Quality: privacy,,Pass,17 Dec 2026 16:23
+T44,Repeat medicine skips to the pharmacy once each time,US23,,Pass,17 Dec 2026 16:23
+T45,Registering at home and extra desks save time,US25,,Pass,17 Dec 2026 16:23
+T46,Arriving for a booking starts at vital signs,US22,,Pass,17 Dec 2026 16:23
+T47,Quick lists the fastest clinics first,US24,,Pass,17 Dec 2026 16:23
+T48,Sprint board needs sign in and evidence,Quality: process,,Pass,17 Dec 2026 16:23
+T49,Staff tied to a clinic cannot open another,US13,"An administrator can tie a reception account to one clinic. After that the system refuses every other clinic, whatever the page asks for.",Pass,17 Dec 2026 16:23
+T50,The only administrator is never locked out,US13,Locking the last administrator would leave nobody able to unlock anyone. That account is slowed down instead. A second administrator is still locked.,Pass,17 Dec 2026 16:23
+T51,A patient may follow only so many services,US29,"Following a service is cheap to ask for, so it is capped.",Pass,17 Dec 2026 16:23
+T52,The activity record can be searched and paged,US14,Forty rows and no filter is not an audit trail. An administrator must be able to narrow it down and page through what is left.,Pass,17 Dec 2026 16:23
+T53,The activity record exports and the export is recorded,US14,An investigator needs a copy. Taking that copy is itself worth recording.,Pass,17 Dec 2026 16:23
+T54,Looking at patient names is recorded once not once per poll,US14,"Most abuse is reading, not changing. The live queue is polled every few seconds, so the record must catch the read without drowning in it.",Pass,17 Dec 2026 16:23
+T55,The activity record cannot be changed by anybody,US14,"The database refuses it, so no route through the program can get round it.",Pass,17 Dec 2026 16:23
+T56,A reminder goes out once before a confirmed visit,US34,"Missed appointments are the client's second problem. A reminder is the cheapest fix, and sending it twice is its commonest bug.",Pass,17 Dec 2026 16:23
+T57,One person cannot get two records by changing phone,US5,Duplicate patient records are on the client's list of problems. A new phone number is how they usually happen.,Pass,17 Dec 2026 16:23
+T58,Reception can pass a practical note to the clinician,US31,"Communication between reception and clinical staff is on the client's list. The note travels with the token; the record says a note changed, never what it says.",Pass,17 Dec 2026 16:23
+T59,Chasing an overdue follow up is recorded,US10 US32,"How follow-ups are monitored is one of the brief's open questions. Our answer: reception records the call, the clinician closes it once the patient is seen.",Pass,17 Dec 2026 16:23
+T60,A manager can say a service is back and waiting patients are told,US29,"Without this screen, a patient's alert could never fire through the system.",Pass,17 Dec 2026 16:23
+T61,The emergency message goes to the nearest clinic that can receive it,US28,"In an emergency the first clinic in a list is not good enough. The patient's own position decides, and a clinic with no WhatsApp number is skipped.",Pass,17 Dec 2026 16:23
+T62,A taken time is refused with the next free time offered,US33,"Two people choose the same time. The second is refused, and told the next free time, so the refusal is a step forward rather than a dead end.",Pass,17 Dec 2026 16:23
+T63,Two bookings at the same instant and a cancelled slot comes back,US3 US4,"Fired together from two threads, not one after the other. Exactly one wins, because the database's unique index decides, not the application. Cancelling frees the slot.",Pass,17 Dec 2026 16:23
+T64,One patient from booking to the overdue call,US3 US6 US9 US10 US21 US22 US23 US32,"One patient, one continuous journey, every role in turn: book, arrive, vital signs, consultation with a prescription and a follow-up, pharmacy, then the follow-up falls overdue, reception calls, and the clinician closes it. Each step reads what the last wrote.",Pass,17 Dec 2026 16:23
+T65,A walk in cannot be given a follow up without a booking,US9,,Pass,17 Dec 2026 16:23
