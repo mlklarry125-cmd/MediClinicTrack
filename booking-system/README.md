@@ -137,6 +137,34 @@ with something again. The list only offers what that clinic does not currently d
 When a manager turns the service on, everyone waiting is told inside the system.
 One patient may follow ten services at a time.
 
+## How the client's problems are answered
+
+Section 3 of the brief lists eight problems with paper diaries, spreadsheets, phone calls
+and WhatsApp. Section 5 leaves nine workflows open. Every one now has a decision and a
+feature; the full record, with the reason for each decision, is the Requirements
+decisions document.
+
+| Problem | What the system does | Test |
+| --- | --- | --- |
+| Double-booked appointments | The database refuses a second booking on one time | `data_check.py` |
+| Missed appointments | A reminder 24 hours before each confirmed visit, sent once | T56 |
+| Hard to see free slots | A month calendar with free times per day | accessibility scan |
+| Inconsistent follow-ups | Due date and instruction on every follow-up; reception records each call | T59 |
+| Duplicate patients | One name and date of birth, one record, whatever the phone number | T57 |
+| Reception and clinicians talk badly | The queue hands patients on; reception adds a short practical note the clinician sees | T58 |
+| Little management information | Totals, missed rate, stage times, by clinician, live panel | manager screen |
+| Confidentiality | Least privilege per role, staff tied to a clinic, every change and every look recorded | T49, T52 to T55 |
+
+Reminders are in-system only. Email and SMS need a paid gateway and the patient's consent
+to that channel, so they are the next step rather than part of this release.
+
+The reception note is practical only, at most 120 characters: an interpreter, a wheelchair,
+a sleeping child. The activity record says a note changed, never what it says.
+
+Missed visits are marked by a person, never automatically, because a late arrival is not a
+missed visit. Duplicates are refused, never merged automatically, because merging on name and
+birthday would let anybody who knew those two facts take over another person's record.
+
 ## The activity record
 
 Every change an administrator makes is written to it, and so is every time a member of
