@@ -123,6 +123,46 @@ Open the site as http://localhost:5000. The first time, the patient adds a date 
 | `data_check.py` | Plain-language check of the database rules |
 | `security_check.py` | Plain-language check of roles and common attacks |
 
+## WhatsApp
+
+Two things use WhatsApp, and neither sends a message on anybody's behalf.
+
+**In an emergency.** A patient taps *Send my location on WhatsApp*. The browser asks
+for their location, and WhatsApp opens with the message already written. They press
+send themselves. The page says call 997 first, because the link does not call anyone.
+The clinic's WhatsApp number starts empty; an administrator sets it.
+
+**When a service comes back.** A patient asks once to be told when a clinic can help
+with something again. The list only offers what that clinic does not currently do.
+When a manager turns the service on, everyone waiting is told inside the system.
+One patient may follow ten services at a time.
+
+## Known limits
+
+Written down so nobody has to discover them in the demo.
+
+| Limit | Why it is still there |
+| --- | --- |
+| No password reset | Needs email or SMS, which we did not build |
+| No SMS reminders | Same reason |
+| No HTTPS or encryption at rest | Needs a production server |
+| Moving a visit takes two steps | Book the new time, then cancel the old one |
+| Managers see all 15 clinics | By design for the demo; see the row below |
+| `start-fresh.bat` untested on Windows | Nobody in the group runs Windows |
+
+Two limits from earlier versions are now fixed:
+
+- **Staff tied to one clinic.** An administrator can tie a reception, pharmacy or
+  manager account to one clinic with `POST /api/users/<id>/clinic`. The system then
+  refuses every other clinic, whatever the page asks for. The demo accounts are left
+  untied so one sign-in can show all 15 clinics. Proved by test T49 and by part 3 of
+  `security_check.py`.
+- **The only administrator can no longer be locked out.** Five wrong passwords lock any
+  account, except the last administrator who can still sign in. Locking that one would
+  leave nobody able to unlock anyone. Guessing is slowed down instead, and every attempt
+  is written to the audit log. Proved by test T50.
+
 ## Before any real use
 
-This is a prototype. A live system would also need HTTPS, a production server, encrypted backups, password reset, SMS reminders and a data protection review.
+This is a prototype. A live system would also need HTTPS, a production server, encrypted
+backups, password reset, SMS reminders and a data protection review.

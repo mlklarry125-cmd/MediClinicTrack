@@ -6,7 +6,8 @@ CREATE TABLE user (
   role          TEXT NOT NULL CHECK (role IN ('patient','reception','clinician','pharmacy','manager','admin')),
   active        INTEGER NOT NULL DEFAULT 1 CHECK (active IN (0,1)),
   failed_logins INTEGER NOT NULL DEFAULT 0,
-  google_sub    TEXT                                      -- Google's permanent account number; patients only
+  google_sub    TEXT,                                     -- Google's permanent account number; patients only
+  clinic_id     INTEGER REFERENCES clinic                 -- staff tied to one clinic; NULL means the whole network
 );
 CREATE UNIQUE INDEX one_account_per_google ON user(google_sub);
 CREATE TABLE clinic (

@@ -50,11 +50,24 @@ def main():
         public = m.app.test_client().get("/api/public/clinics/1").get_data(as_text=True)
         line("Patient names on the public page", "Sample Patient" not in public, "none found" if "Sample Patient" not in public else "a name was found")
 
-        print("\n3. Known weak point\n")
+        print("\n3. Tying staff to one clinic\n")
+        # Demo accounts cover the whole network so one sign-in can show all 15 clinics.
         r = people["pharmacy"].get("/api/pharmacy?clinic_id=15")
-        line("Pharmacy staff open another clinic's page", r.status_code == 403, f"{r.status_code}, they are not tied to one clinic yet")
+        line("Untied pharmacy account opens any clinic", r.status_code == 200,
+             f"{r.status_code}, as set up for the demo")
+
+        pid = next(u["user_id"] for u in people["admin"].get("/api/admin").json["users"]
+                   if u["username"] == "pharmacy")
+        people["admin"].post(f"/api/users/{pid}/clinic", json={"clinic_id": 1}, headers=H)
+        ph = sign_in("pharmacy")
+        ok = ph.get("/api/pharmacy?clinic_id=1")
+        no = ph.get("/api/pharmacy?clinic_id=15")
+        line("After tying it: its own clinic still opens", ok.status_code == 200, f"{ok.status_code}")
+        line("After tying it: another clinic is refused", no.status_code == 403,
+             f"{no.status_code}, {no.json.get('error','')}")
+        people["admin"].post(f"/api/users/{pid}/clinic", json={"clinic_id": None}, headers=H)
 
 if __name__ == "__main__":
     print("MediClinicTrack security check. Made-up data, temporary copy.")
     main()
-    print("\nFinished. LOOK in part 3 is expected: it is a limit we know about.")
+    print("\nFinished. Part 3 shows the clinic restriction working: the administrator\nturns it on per account, and the system then refuses every other clinic.")
