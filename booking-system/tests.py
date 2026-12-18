@@ -1,5 +1,5 @@
 """Run with:  python tests.py     Uses its own temporary database, never yours."""
-import os, sqlite3, tempfile, threading, unittest
+import os, sqlite3, tempfile, threading, time, unittest
 from datetime import datetime, timedelta
 import app as m
 
@@ -250,6 +250,63 @@ class Tests(unittest.TestCase):
         self.assertEqual(self.post(a, "team/task/S1-1", status="Done", member="Wetso", evidence="Board photo").json["state"]["S1-1"]["status"], "Done")
         self.post(a, "team/note", sprint=1, member="Wetso", kind="Check-in", text="Private note"); m.reset()
         self.assertEqual(m.app.test_client().get("/api/team").json["state"]["S1-1"]["evidence"], "Board photo"); self.assertNotIn("Private note", m.app.test_client().get("/api/team").text)
+
+    def test_T49_staff_tied_to_a_clinic_cannot_open_another(self):
+        """An administrator can tie a reception account to one clinic. After that the
+        system refuses every other clinic, whatever the page asks for."""
+        a = self.who("admin")
+        rid = next(u["user_id"] for u in a.get("/api/admin").json["users"] if u["username"] == "reception")
+        self.assertEqual(self.post(a, f"users/{rid}/clinic", clinic_id=2).json["clinic_id"], 2)
+
+        r = self.who("reception")
+        self.assertEqual(r.get("/api/rooms?clinic_id=2").status_code, 200)      # its own clinic
+        bad = r.get("/api/rooms?clinic_id=3")
+        self.assertEqual(bad.status_code, 403)                                  # any other clinic
+        self.assertIn("one clinic only", bad.json["error"])
+
+        # untying puts it back to covering the network
+        self.assertIsNone(self.post(a, f"users/{rid}/clinic", clinic_id=None).json["clinic_id"])
+        self.assertEqual(self.who("reception").get("/api/rooms?clinic_id=3").status_code, 200)
+
+    def test_T50_the_only_administrator_is_never_locked_out(self):
+        """Locking the last administrator would leave nobody able to unlock anyone.
+        That account is slowed down instead. A second administrator is still locked."""
+        c = m.app.test_client()
+        for _ in range(m.MAX_FAILED_LOGINS + 2):
+            c.post("/api/login", json={"username": "admin", "password": "wrong"}, headers=H)
+        start = time.time()
+        r = c.post("/api/login", json={"username": "admin", "password": m.DEMO_PASSWORD}, headers=H)
+        self.assertEqual(r.status_code, 200)                 # still able to sign in
+        self.assertGreater(time.time() - start, 1)           # but slowed, so guessing is not cheap
+
+        with m.app.app_context():                            # once a second administrator exists
+            d = m.connect()
+            d.execute("INSERT INTO user(user_id,username,password_hash,role) VALUES(99,'admin2',?,'admin')",
+                      (m.generate_password_hash(m.DEMO_PASSWORD),))
+            d.commit()
+        c2 = m.app.test_client()
+        for _ in range(m.MAX_FAILED_LOGINS + 1):
+            c2.post("/api/login", json={"username": "admin2", "password": "wrong"}, headers=H)
+        self.assertEqual(c2.post("/api/login", json={"username": "admin2", "password": m.DEMO_PASSWORD},
+                                 headers=H).status_code, 403)
+
+    def test_T51_a_patient_may_follow_only_so_many_services(self):
+        """Following a service is cheap to ask for, so it is capped."""
+        p = self.who("patient")
+        added = 0
+        for cid in range(2, 16):
+            for sid in range(1, 11):
+                if self.post(p, "watch", clinic_id=cid, service_id=sid).status_code == 200:
+                    added += 1
+                if added >= m.WATCH_LIMIT:
+                    break
+            if added >= m.WATCH_LIMIT:
+                break
+        self.assertEqual(added, m.WATCH_LIMIT)
+        over = self.post(p, "watch", clinic_id=15, service_id=9)
+        self.assertEqual(over.status_code, 400)
+        self.assertIn("at a time", over.json["error"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

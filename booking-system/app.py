@@ -5,7 +5,7 @@ Later runs:  python app.py --demo          (keeps everything you saved)
 --reset  deletes the database and loads made-up sample data
 --demo   starts the system clock at 07:45 so a whole clinic day can be shown at any hour
 """
-import json, math, os, re, secrets, sqlite3, sys
+import json, math, os, re, secrets, sqlite3, sys, time
 from datetime import date, datetime, timedelta
 from functools import wraps
 from flask import Flask, g, jsonify, request, send_from_directory, session
@@ -13,6 +13,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CANCEL_HOURS = 24          # patients can cancel online up to this long before the appointment
+WATCH_LIMIT = 10          # one patient may follow this many services at once
 MAX_FAILED_LOGINS = 5
 DEMO_PASSWORD = "Clinic-demo-1"
 
@@ -105,7 +106,7 @@ def role(*allowed):
     def wrap(f):
         @wraps(f)
         def inner(*a, **k):
-            u = one("SELECT user_id, username, role FROM user WHERE user_id=? AND active=1", session.get("uid"))
+            u = one("SELECT user_id, username, role, clinic_id FROM user WHERE user_id=? AND active=1", session.get("uid"))
             if not u:
                 session.clear()
                 raise Problem("Sign in to continue.", 401)
@@ -233,12 +234,25 @@ def team_note():
 # ---------- accounts ----------
 ROLE_NAMES = {"patient": "Patient", "reception": "Reception", "clinician": "Clinician", "pharmacy": "Pharmacy", "manager": "Clinic manager", "admin": "Administrator"}
 
+
+def last_admin(u):
+    """True when this is the only administrator who can still sign in."""
+    if u["role"] != "admin":
+        return False
+    n = one("""SELECT COUNT(*) AS n FROM user
+               WHERE role='admin' AND active=1 AND failed_logins < ?""", MAX_FAILED_LOGINS)["n"]
+    return n == 0
+
 @app.post("/api/login")
 def login():
     name, pw = field("username", "your username"), field("password", "your password", 200)
     u = one("SELECT * FROM user WHERE username=?", name)
-    if u and u["failed_logins"] >= MAX_FAILED_LOGINS:
+    if u and u["failed_logins"] >= MAX_FAILED_LOGINS and not last_admin(u):
         raise Problem("This account is locked. Ask the administrator to unlock it.", 403)
+    if u and u["failed_logins"] >= MAX_FAILED_LOGINS and last_admin(u):
+        # Locking the only administrator would leave nobody able to unlock anyone.
+        # Slow the guessing down instead, and leave the attempt in the audit log.
+        time.sleep(min(8, u["failed_logins"] - MAX_FAILED_LOGINS + 2))
     if not u or not u["active"] or not check_password_hash(u["password_hash"], pw):
         if u:
             db().execute("UPDATE user SET failed_logins=failed_logins+1 WHERE user_id=?", (u["user_id"],))
@@ -661,7 +675,7 @@ def points():
 @app.post("/api/desk/distancing")
 @role("reception")
 def distancing():
-    cid, on = number("clinic_id", "a clinic"), int(bool((request.get_json(silent=True) or {}).get("on")))
+    cid, on = allowed_clinic(number("clinic_id", "a clinic")), int(bool((request.get_json(silent=True) or {}).get("on")))
     db().execute("UPDATE clinic SET distancing=? WHERE clinic_id=?", (on, cid)); audit(f"distancing {'on' if on else 'off'} at clinic {cid}"); db().commit()
     return jsonify(ok=True)
 
@@ -736,7 +750,7 @@ def shelf(cid):
 @app.post("/api/pharmacy/stock/<int:mid>")
 @role("pharmacy")
 def set_stock(mid):
-    cid, level = number("clinic_id", "a clinic"), field("level", "a stock level")
+    cid, level = allowed_clinic(number("clinic_id", "a clinic")), field("level", "a stock level")
     if level not in ("in stock", "low", "out"):
         raise Problem("Choose in stock, low or out.")
     db().execute("UPDATE medicine_stock SET level=? WHERE clinic_id=? AND medicine_id=?", (level, cid, mid)); audit(f"medicine {mid} at clinic {cid}: {level}"); db().commit()
@@ -887,9 +901,24 @@ def change_status(aid):
 
 
 # ---------- reception ----------
+def my_clinic():
+    """The clinic this staff account belongs to, or None when they cover the whole network."""
+    return (g.user or {}).get("clinic_id")
+
+def allowed_clinic(cid):
+    """Staff tied to one clinic may only read and change that clinic."""
+    mine = my_clinic()
+    if mine is None:
+        return cid
+    if cid is None:
+        return mine
+    if int(cid) != int(mine):
+        raise Problem("Your account works at one clinic only. Ask the administrator to move it.", 403)
+    return mine
+
 def clinic_filter():
-    """Reception and managers work across the network and choose one clinic at a time."""
-    return request.args.get("clinic_id", type=int)
+    """Reception and managers choose a clinic; staff tied to one clinic get only theirs."""
+    return allowed_clinic(request.args.get("clinic_id", type=int))
 
 @app.get("/api/rooms")
 @role("reception")
@@ -1065,7 +1094,7 @@ def schedule():
 @app.get("/api/admin")
 @role("admin")
 def admin():
-    return jsonify(users=rows("""SELECT user_id, username, role, active, failed_logins>=? AS locked FROM user
+    return jsonify(users=rows("""SELECT user_id, username, role, active, clinic_id, failed_logins>=? AS locked FROM user
                                  WHERE role<>'patient' ORDER BY role, username""", MAX_FAILED_LOGINS),
         locked_patients=rows("SELECT user_id, username FROM user WHERE role='patient' AND failed_logins>=?", MAX_FAILED_LOGINS),
         types=rows("SELECT * FROM appointment_type ORDER BY type_id"),
@@ -1131,6 +1160,9 @@ def reset():
         for r, (title, job) in enumerate([("Dr Sample", "Doctor"), ("Nurse Sample", "Nurse")]):
             n = (k - 1) * 2 + r + 1
             con.execute("INSERT INTO clinician VALUES(?,?,?,?,?,?)", (n, n + 2 if n < 3 else None, k, (k - 1) * 8 + r + 2, f"{title} {chr(64 + n) if n < 27 else 'A' + chr(38 + n)}", job))
+    # Demo accounts are left covering the whole network so one sign-in can show all 15 clinics.
+    # In real use the administrator ties each reception and pharmacy account to its own clinic
+    # with /api/users/<id>/clinic, and the system then refuses every other clinic.
     con.executemany("INSERT INTO medicine VALUES(?,?)", enumerate(net["medicines"], 1))
     for k, c in enumerate(net["clinics"], 1):
         con.executemany("INSERT INTO medicine_stock VALUES(?,?,?)", [(k, i, lv) for i, lv in enumerate(c["stock"], 1)])
@@ -1201,11 +1233,10 @@ def demo_clock():
 # ---- WhatsApp: emergency location, and "tell me when this service is back"
 # The system never sends a WhatsApp message itself. It builds a wa.me link the
 # person taps, so the message leaves from their own WhatsApp, with their consent.
-import re as _re
 
 def wa_clean(v):
     """Keep digits only. WhatsApp links use the country code with no plus sign."""
-    d = _re.sub(r"\D", "", v or "")
+    d = re.sub(r"\D", "", v or "")
     if d and not (8 <= len(d) <= 15):
         raise Problem("A WhatsApp number is 8 to 15 digits, including the country code.")
     return d
@@ -1264,6 +1295,8 @@ def watch_add():
         raise Problem("You already asked to be told about this one.")
     if one("SELECT 1 FROM clinic_service WHERE clinic_id=? AND service_id=?", cid, sid):
         raise Problem("This clinic can already help with that. You can book now.")
+    if one("SELECT COUNT(*) AS n FROM service_watch WHERE patient_id=?", pid)["n"] >= WATCH_LIMIT:
+        raise Problem(f"You can follow {WATCH_LIMIT} services at a time. Stop one first.")
     db().execute("INSERT INTO service_watch(patient_id,clinic_id,service_id,created_at) VALUES(?,?,?,?)",
                  (pid, cid, sid, stamp()))
     audit(f"patient asked to be told when clinic {cid} can help with service {sid}")
@@ -1308,7 +1341,7 @@ def service_on(cid):
 @role("manager", "admin")
 def flow():
     """How many people joined the line in each hour of one day, and how full the clinic is now."""
-    cid = int(request.args.get("clinic_id") or 1)
+    cid = allowed_clinic(request.args.get("clinic_id", type=int)) or 1
     day = (request.args.get("date") or now().date().isoformat())[:10]
     k = one("SELECT name, seats FROM clinic WHERE clinic_id=?", cid)
     if not k:
@@ -1327,6 +1360,28 @@ def flow():
                    waiting={w["stage"]: w["n"] for w in waiting},
                    rooms=rms,
                    rooms_open=sum(1 for r in rms if r["state"] == "open"), rooms_total=len(rms))
+
+
+@app.post("/api/users/<int:uid>/clinic")
+@role("admin")
+def tie_user(uid):
+    """Tie a reception or pharmacy account to one clinic, or untie it with null."""
+    u = one("SELECT user_id, username, role FROM user WHERE user_id=?", uid)
+    if not u:
+        raise Problem("No such account.", 404)
+    if u["role"] not in ("reception", "pharmacy", "manager"):
+        raise Problem("Only reception, pharmacy and manager accounts belong to one clinic.")
+    v = (request.get_json(silent=True) or {}).get("clinic_id")
+    if v in (None, "", 0):
+        cid = None
+    else:
+        cid = int(v)
+        if not one("SELECT 1 FROM clinic WHERE clinic_id=?", cid):
+            raise Problem("No such clinic.", 404)
+    db().execute("UPDATE user SET clinic_id=? WHERE user_id=?", (cid, uid))
+    audit(f"tied {u['username']} to clinic {cid}" if cid else f"untied {u['username']} from any clinic")
+    db().commit()
+    return jsonify(username=u["username"], clinic_id=cid)
 
 if __name__ == "__main__":
     if "--demo" in sys.argv:
