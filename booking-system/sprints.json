@@ -59,7 +59,7 @@
       "Reba",
       "All"
      ],
-     "web": "34 stories are in Backlog version 4, in the Project Documentation Report."
+     "web": "27 stories are drafted in the portfolio."
     },
     {
      "id": "S1-3",
@@ -182,7 +182,7 @@
      "owners": [
       "Siska"
      ],
-     "web": "34 functional requirements, 31 of them built, and 9 non-functional ones with a measure each."
+     "web": "26 requirements are listed, 23 of them built."
     },
     {
      "id": "S2-5",
@@ -316,7 +316,7 @@
       "T-Man",
       "Larry"
      ],
-     "web": "69 screen states scanned with no faults, and 17 screens pass at 200% zoom. A screen reader test is still needed."
+     "web": "66 screens scanned with no faults. A screen reader test is still needed."
     },
     {
      "id": "S4-2",
@@ -368,7 +368,7 @@
      "owners": [
       "Reba"
      ],
-     "web": "The report compares versions 1 to 4, with before-and-after images."
+     "web": "The report compares versions 1, 2 and 3."
     },
     {
      "id": "S4-7",
@@ -409,7 +409,7 @@
      "owners": [
       "Bruce"
      ],
-     "web": "24 tables, each traced to a need, with the candidates kept, merged or rejected."
+     "web": "22 tables, each traced to a need."
     },
     {
      "id": "S5-2",
@@ -420,7 +420,7 @@
       "Bruce",
       "All"
      ],
-     "web": "One ER diagram of all 24 tables, drawn from the schema itself."
+     "web": "Two diagrams: bookings, and the live visit."
     },
     {
      "id": "S5-3",
@@ -523,7 +523,7 @@
      "owners": [
       "Bruce"
      ],
-     "web": "20 requests for one time were sent at once: 1 was accepted. Two at the same instant: 1 accepted (T63)."
+     "web": "20 requests for one time were sent at once: 1 was accepted."
     },
     {
      "id": "S6-4",
@@ -554,7 +554,7 @@
      "owners": [
       "T-Man"
      ],
-     "web": "65 automated tests pass, each linked to a user story."
+     "web": "48 automated tests pass."
     },
     {
      "id": "S6-7",
@@ -607,7 +607,7 @@
      "owners": [
       "Larry"
      ],
-     "web": "The screencast script: 10 minutes for the leader, then 1.5 minutes for each member."
+     "web": "Two scripts: a booked visit, and one token through four queues."
     },
     {
      "id": "S7-4",
@@ -617,7 +617,7 @@
      "owners": [
       "All"
      ],
-     "web": "The screencast running order is in section 11 of the report."
+     "web": "20 slides are drafted, with a suggested presenter for each."
     },
     {
      "id": "S7-5",
@@ -627,7 +627,7 @@
      "owners": [
       "Reba"
      ],
-     "web": "The Project Documentation Report is drafted. It has no page limit."
+     "web": "The portfolio is drafted but must be cut to the page limit."
     },
     {
      "id": "S7-6",

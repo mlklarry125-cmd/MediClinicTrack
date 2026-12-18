@@ -34,7 +34,3 @@ The 22 tests cover booking rules, role access and security, including 20 people 
 ## Why two backends
 
 The prototype uses SQLite because it needs no setup, runs offline and enforces the booking rule in the database. SQLite allows one writer at a time, so PostgreSQL through Supabase is a possible next step for several clinics. See [docs/SUPABASE_BACKEND.md](docs/SUPABASE_BACKEND.md).
-
-## Working on the code
-
-Team members: read [CONTRIBUTING.md](CONTRIBUTING.md) for how to set up, make a change and send it for review.

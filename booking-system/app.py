@@ -5,37 +5,27 @@ Later runs:  python app.py --demo          (keeps everything you saved)
 --reset  deletes the database and loads made-up sample data
 --demo   starts the system clock at 07:45 so a whole clinic day can be shown at any hour
 """
-import json, math, os, re, secrets, sqlite3, sys, time
+import json, math, os, re, secrets, sqlite3, sys
 from datetime import date, datetime, timedelta
 from functools import wraps
-import csv
-import io
-from flask import Flask, Response, g, jsonify, request, send_from_directory, session
+from flask import Flask, g, jsonify, request, send_from_directory, session
 from werkzeug.security import check_password_hash, generate_password_hash
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CANCEL_HOURS = 24          # patients can cancel online up to this long before the appointment
-SEEN_READS = set()        # read entries already written today, so polling does not flood the record
-# The activity record is append-only: two database triggers refuse any UPDATE or DELETE,
-# so neither this program nor an administrator can change or remove an entry. Nothing is
-# purged on a timer. The record holds codes and reference numbers, never patient names.
-WATCH_LIMIT = 10          # one patient may follow this many services at once
 MAX_FAILED_LOGINS = 5
 DEMO_PASSWORD = "Clinic-demo-1"
 
 app = Flask(__name__, static_folder=None)
-# A host sets DATA_DIR to a folder that survives a restart. Locally it is just this folder.
-DATA = os.environ.get("DATA_DIR") or HERE
-os.makedirs(DATA, exist_ok=True)
-app.config.update(DATABASE=os.path.join(DATA, "mediclinictrack.db"), CLOCK_OFFSET=timedelta(0),
+app.config.update(DATABASE=os.path.join(HERE, "mediclinictrack.db"), CLOCK_OFFSET=timedelta(0),
                   SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Strict",
                   PERMANENT_SESSION_LIFETIME=timedelta(minutes=20), MAX_CONTENT_LENGTH=64 * 1024)
 
 
 # ---------- helpers ----------
 class Problem(Exception):
-    def __init__(self, message, code=400, **extra):
-        self.message, self.code, self.extra = message, code, extra
+    def __init__(self, message, code=400):
+        self.message, self.code = message, code
 
 def now():
     return datetime.now() + app.config["CLOCK_OFFSET"]
@@ -69,42 +59,6 @@ def one(sql, *args):
 def audit(action, user_id=None):
     db().execute("INSERT INTO audit_log(user_id,action,created_at) VALUES(?,?,?)",
                  (user_id or session.get("uid"), action, stamp()))
-
-def audit_read(what):
-    """Record that somebody looked at patient names. Once per person per day per thing."""
-    key = f"{session.get('uid')}:{what}:{now().date().isoformat()}"
-    if key in SEEN_READS:
-        return
-    SEEN_READS.add(key)
-    if len(SEEN_READS) > 5000:            # a long-running server should not grow forever
-        SEEN_READS.clear()
-    audit(f"read {what}")
-    db().commit()
-
-
-REMIND_HOURS = 24          # a reminder goes out this long before a confirmed visit
-
-def send_reminders():
-    """In-system reminders for confirmed visits in the next REMIND_HOURS, each sent once.
-    Run whenever a patient or reception looks, so there is no worker to keep alive."""
-    start, end = stamp(), stamp(now() + timedelta(hours=REMIND_HOURS))
-    due = rows("""SELECT a.appointment_id, a.patient_id, s.starts_at, k.name AS clinic
-                  FROM appointment a JOIN slot s USING(slot_id) JOIN clinician c USING(clinician_id)
-                  JOIN clinic k USING(clinic_id)
-                  WHERE a.status='Confirmed' AND s.starts_at > ? AND s.starts_at <= ?
-                    AND a.appointment_id NOT IN (SELECT appointment_id FROM reminder)""", start, end)
-    for a in due:
-        when = datetime.fromisoformat(a["starts_at"]).strftime("%a %d %b at %H:%M")
-        notify(a["patient_id"],
-               f"Reminder: MCT-{a['appointment_id']} is on {when} at {a['clinic']}. "
-               f"If you cannot come, please call reception so somebody else can have the time.")
-        db().execute("INSERT INTO reminder VALUES(?,?)", (a["appointment_id"], stamp()))
-    if due:
-        # written by the system, not by whoever happened to trigger the sweep
-        db().execute("INSERT INTO audit_log(user_id,action,created_at) VALUES(NULL,?,?)",
-                     (f"{len(due)} reminder{'s' if len(due) != 1 else ''} sent", stamp()))
-        db().commit()
-    return len(due)
 
 def notify(patient_id, message):
     db().execute("INSERT INTO notification(patient_id,message,created_at) VALUES(?,?,?)", (patient_id, message, stamp()))
@@ -151,7 +105,7 @@ def role(*allowed):
     def wrap(f):
         @wraps(f)
         def inner(*a, **k):
-            u = one("SELECT user_id, username, role, clinic_id FROM user WHERE user_id=? AND active=1", session.get("uid"))
+            u = one("SELECT user_id, username, role FROM user WHERE user_id=? AND active=1", session.get("uid"))
             if not u:
                 session.clear()
                 raise Problem("Sign in to continue.", 401)
@@ -183,7 +137,7 @@ def headers(r):
 def show_problem(e):
     if "db" in g:
         g.db.rollback()
-    return jsonify(error=e.message, **e.extra), e.code
+    return jsonify(error=e.message), e.code
 
 
 # ---------- pages ----------
@@ -193,14 +147,6 @@ def home():
 
 @app.get("/app")
 def booking_app():
-    return send_from_directory(os.path.join(HERE, "site"), "app.html")
-
-@app.get("/user")
-@app.get("/user/<role_name>")
-def user_portal(role_name=None):
-    """Unified sign-in entry point; the authenticated account determines its workspace."""
-    if role_name is not None and role_name not in {"patient", "reception", "clinician", "pharmacy", "manager", "admin"}:
-        return jsonify(error="Unknown user role."), 404
     return send_from_directory(os.path.join(HERE, "site"), "app.html")
 
 @app.get("/guide.js")
@@ -227,7 +173,7 @@ TEAM_NOTES = ("Check-in", "Impediment", "Decision", "Review", "Retro")
 
 def team_db():
     if "team" not in g:
-        g.team = sqlite3.connect(app.config.get("TEAM_DATABASE") or os.path.join(DATA, "team.db"), timeout=10)
+        g.team = sqlite3.connect(app.config.get("TEAM_DATABASE") or os.path.join(HERE, "team.db"), timeout=10)
         g.team.row_factory = sqlite3.Row
         g.team.executescript("""
             CREATE TABLE IF NOT EXISTS task_state (task_id TEXT PRIMARY KEY, status TEXT NOT NULL CHECK (status IN ('To do','Doing','Done')),
@@ -287,25 +233,12 @@ def team_note():
 # ---------- accounts ----------
 ROLE_NAMES = {"patient": "Patient", "reception": "Reception", "clinician": "Clinician", "pharmacy": "Pharmacy", "manager": "Clinic manager", "admin": "Administrator"}
 
-
-def last_admin(u):
-    """True when this is the only administrator who can still sign in."""
-    if u["role"] != "admin":
-        return False
-    n = one("""SELECT COUNT(*) AS n FROM user
-               WHERE role='admin' AND active=1 AND failed_logins < ?""", MAX_FAILED_LOGINS)["n"]
-    return n == 0
-
 @app.post("/api/login")
 def login():
     name, pw = field("username", "your username"), field("password", "your password", 200)
     u = one("SELECT * FROM user WHERE username=?", name)
-    if u and u["failed_logins"] >= MAX_FAILED_LOGINS and not last_admin(u):
+    if u and u["failed_logins"] >= MAX_FAILED_LOGINS:
         raise Problem("This account is locked. Ask the administrator to unlock it.", 403)
-    if u and u["failed_logins"] >= MAX_FAILED_LOGINS and last_admin(u):
-        # Locking the only administrator would leave nobody able to unlock anyone.
-        # Slow the guessing down instead, and leave the attempt in the audit log.
-        time.sleep(min(8, u["failed_logins"] - MAX_FAILED_LOGINS + 2))
     if not u or not u["active"] or not check_password_hash(u["password_hash"], pw):
         if u:
             db().execute("UPDATE user SET failed_logins=failed_logins+1 WHERE user_id=?", (u["user_id"],))
@@ -402,11 +335,6 @@ def add_patient(user_id=None):
     dob = a_date(field("date_of_birth", "the date of birth"), "the date of birth")
     if not date(1900, 1, 1) <= dob <= now().date():
         raise Problem("Check the date of birth.")
-    # A new phone number is the commonest way one person ends up with two records.
-    # Name and date of birth together decide it; reception can check and join records.
-    if one("SELECT 1 FROM patient WHERE full_name=? AND date_of_birth=?", name, dob.isoformat()):
-        raise Problem("A patient with this name and date of birth is already registered. "
-                      "Reception can check it is you and update the phone number.", 409)
     try:
         return db().execute("INSERT INTO patient(user_id,full_name,date_of_birth,phone) VALUES(?,?,?,?)",
                             (user_id, name, dob.isoformat(), phone)).lastrowid
@@ -487,8 +415,6 @@ def token(cid, ticket):
 
 def board(cid):
     """Who is at each stage of one clinic, and how many people can be served there at once."""
-    if g.get("user") and g.user["role"] in ("reception", "clinician"):
-        audit_read(f"patient names at clinic {cid}")
     people, b = staff(cid), {}
     active = rows(f"SELECT q.*, p.full_name AS patient FROM queue_entry q LEFT JOIN patient p USING(patient_id) WHERE q.clinic_id=? AND q.status IN ('waiting','called') {ORDER}", cid)
     desks = {r["stage"]: r["points"] for r in rows("SELECT stage, points FROM service_point WHERE clinic_id=?", cid)}
@@ -678,7 +604,7 @@ def in_line(qid):
     return q
 
 def tags(cid, l):
-    return [dict(queue_id=q["queue_id"], token=token(cid, q["ticket"]), patient=q["patient"] or "Walk-in", priority=q["priority"], place=q["place"], seat=q["seat"], status=q["status"], note=q["note"]) for q in l]
+    return [dict(queue_id=q["queue_id"], token=token(cid, q["ticket"]), patient=q["patient"] or "Walk-in", priority=q["priority"], place=q["place"], seat=q["seat"], status=q["status"]) for q in l]
 
 @app.get("/api/desk/line")
 @role("reception")
@@ -716,23 +642,6 @@ def desk_move(qid):
     db().commit()
     return jsonify(ok=True)
 
-@app.post("/api/desk/line/<int:qid>/note")
-@role("reception")
-def desk_note(qid):
-    """A practical note for the next person who calls this token: an interpreter, a wheelchair,
-    a parent with a sleeping child. Never clinical: that belongs to the clinician."""
-    q = one("SELECT * FROM queue_entry WHERE queue_id=? AND status IN ('waiting','called')", qid)
-    if not q:
-        raise Problem("That token is no longer in the line.", 404)
-    text = str((request.get_json(silent=True) or {}).get("note") or "").strip()
-    if len(text) > 120:
-        raise Problem("Keep the note to 120 characters.")
-    db().execute("UPDATE queue_entry SET note=? WHERE queue_id=?", (text or None, qid))
-    # the record says a note changed, never what it says: notes can name a person's needs
-    audit(f"note {'set' if text else 'cleared'} on token {token(q['clinic_id'], q['ticket'])}")
-    db().commit()
-    return jsonify(note=text or None)
-
 @app.post("/api/desk/walk-in")
 @role("reception")
 def walk_in():
@@ -752,7 +661,7 @@ def points():
 @app.post("/api/desk/distancing")
 @role("reception")
 def distancing():
-    cid, on = allowed_clinic(number("clinic_id", "a clinic")), int(bool((request.get_json(silent=True) or {}).get("on")))
+    cid, on = number("clinic_id", "a clinic"), int(bool((request.get_json(silent=True) or {}).get("on")))
     db().execute("UPDATE clinic SET distancing=? WHERE clinic_id=?", (on, cid)); audit(f"distancing {'on' if on else 'off'} at clinic {cid}"); db().commit()
     return jsonify(ok=True)
 
@@ -782,20 +691,7 @@ def finish_consult(qid):
     q = in_line(qid)
     if q["stage"] != "consult" or q["status"] != "called":
         raise Problem("Call this token first.", 409)
-    body = request.get_json(silent=True) or {}
-    meds = body.get("medicines") or []
-    due = None
-    if body.get("due_date"):
-        # a follow-up hangs on a booking; a walk-in gets one by booking a visit first
-        if not q["appointment_id"]:
-            raise Problem("A follow-up needs a booking. Finish without one, then ask reception to book the patient's next visit.", 409)
-        due = a_date(field("due_date", "the follow-up date"), "the follow-up date")
-        if due <= now().date():
-            raise Problem("Choose a follow-up date after today.")
-        note = field("instruction", "what the follow-up is for", 200)
-    for x in meds:
-        if not one("SELECT 1 FROM medicine WHERE medicine_id=?", x.get("medicine_id")) or not str(x.get("directions") or "").strip():
-            raise Problem("Add directions for each medicine.")
+    meds = (request.get_json(silent=True) or {}).get("medicines") or []
     for x in meds:
         if not one("SELECT 1 FROM medicine WHERE medicine_id=?", x.get("medicine_id")) or not str(x.get("directions") or "").strip():
             raise Problem("Add directions for each medicine.")
@@ -804,11 +700,6 @@ def finish_consult(qid):
     advance(q, None if meds else "done")
     if q["appointment_id"]:
         db().execute("UPDATE appointment SET status='Seen' WHERE appointment_id=? AND status='Arrived'", (q["appointment_id"],))
-        if due:
-            pid = one("SELECT patient_id FROM appointment WHERE appointment_id=?", q["appointment_id"])["patient_id"]
-            db().execute("INSERT INTO follow_up(appointment_id,due_date,instruction) VALUES(?,?,?)", (q["appointment_id"], due.isoformat(), note))
-            notify(pid, f"A follow-up is due by {due.isoformat()}. Book a follow-up visit before then.")
-            audit(f"MCT-{q['appointment_id']} follow-up set")
     db().commit()
     return jsonify(ok=True)
 
@@ -845,7 +736,7 @@ def shelf(cid):
 @app.post("/api/pharmacy/stock/<int:mid>")
 @role("pharmacy")
 def set_stock(mid):
-    cid, level = allowed_clinic(number("clinic_id", "a clinic")), field("level", "a stock level")
+    cid, level = number("clinic_id", "a clinic"), field("level", "a stock level")
     if level not in ("in stock", "low", "out"):
         raise Problem("Choose in stock, low or out.")
     db().execute("UPDATE medicine_stock SET level=? WHERE clinic_id=? AND medicine_id=?", (level, cid, mid)); audit(f"medicine {mid} at clinic {cid}: {level}"); db().commit()
@@ -937,26 +828,11 @@ def book():
                            (p["patient_id"], s["slot_id"], t["type_id"], status, g.user["user_id"], stamp())).lastrowid
     except sqlite3.IntegrityError:      # the unique index refused a second live booking
         db().rollback(); audit(f"double booking refused for slot {s['slot_id']}"); db().commit()
-        alt = next_free(s)
-        if alt:
-            when = datetime.fromisoformat(alt["starts_at"]).strftime("%a %d %b at %H:%M")
-            raise Problem(f"Sorry, that time has just been taken. The next free time with {alt['full_name']} is {when}.",
-                          409, suggest=dict(slot_id=alt["slot_id"], starts_at=alt["starts_at"], clinician=alt["full_name"]))
-        raise Problem("Sorry, that time has just been taken, and this clinician has no free time in the next four weeks. "
-                      "Choose another clinician.", 409)
+        raise Problem("Sorry, that time has just been taken. Choose another.", 409)
     notify(p["patient_id"], f"MCT-{aid}: {t['name']} with {s['full_name']} on {s['starts_at']} is " +
            ("waiting for reception to confirm." if status == "Pending" else "confirmed."))
     audit(f"MCT-{aid} booked as {status}"); db().commit()
     return jsonify(appointment_id=aid, status=status, starts_at=s["starts_at"]), 201
-
-def next_free(s):
-    """The first free time after a taken one: the same clinician first, then anyone at that clinic."""
-    after, until = max(s["starts_at"], stamp()), stamp(now() + timedelta(28))
-    q = f"""SELECT s.slot_id, s.starts_at, c.full_name FROM slot s JOIN clinician c USING(clinician_id)
-              WHERE {FREE} AND s.starts_at > ? AND s.starts_at <= ? AND {{who}} ORDER BY s.starts_at LIMIT 1"""
-    return (one(q.format(who="s.clinician_id=?"), stamp(), after, until, s["clinician_id"])
-            or one(q.format(who="c.clinic_id=(SELECT clinic_id FROM clinician WHERE clinician_id=?)"),
-                   stamp(), after, until, s["clinician_id"]))
 
 LIST = """SELECT a.appointment_id, a.status, s.starts_at, t.name AS type, c.full_name AS clinician, k.name AS clinic {extra}
           FROM appointment a JOIN slot s USING(slot_id) JOIN appointment_type t USING(type_id)
@@ -965,7 +841,6 @@ LIST = """SELECT a.appointment_id, a.status, s.starts_at, t.name AS type, c.full
 @app.get("/api/my")
 @role("patient")
 def my():
-    send_reminders()
     pid = one("SELECT patient_id FROM patient WHERE user_id=?", g.user["user_id"])["patient_id"]
     cutoff = stamp(now() + timedelta(hours=CANCEL_HOURS))
     appts = rows(LIST.format(extra="", join="", where="a.patient_id=?"), pid)
@@ -1012,24 +887,9 @@ def change_status(aid):
 
 
 # ---------- reception ----------
-def my_clinic():
-    """The clinic this staff account belongs to, or None when they cover the whole network."""
-    return (g.user or {}).get("clinic_id")
-
-def allowed_clinic(cid):
-    """Staff tied to one clinic may only read and change that clinic."""
-    mine = my_clinic()
-    if mine is None:
-        return cid
-    if cid is None:
-        return mine
-    if int(cid) != int(mine):
-        raise Problem("Your account works at one clinic only. Ask the administrator to move it.", 403)
-    return mine
-
 def clinic_filter():
-    """Reception and managers choose a clinic; staff tied to one clinic get only theirs."""
-    return allowed_clinic(request.args.get("clinic_id", type=int))
+    """Reception and managers work across the network and choose one clinic at a time."""
+    return request.args.get("clinic_id", type=int)
 
 @app.get("/api/rooms")
 @role("reception")
@@ -1071,11 +931,10 @@ def move_ambulance(aid):
 @app.get("/api/day")
 @role("reception")
 def day():
-    send_reminders()
     d, k = a_date(request.args.get("date"), "the day").isoformat(), clinic_filter()
     return jsonify(appointments=rows(LIST.format(extra=", p.full_name AS patient, p.date_of_birth, p.phone", join="", where="date(s.starts_at)=? AND (? IS NULL OR c.clinic_id=?)"), d, k, k),
         unresolved=rows(LIST.format(extra=", p.full_name AS patient, p.phone", join="", where="a.status='Confirmed' AND date(s.starts_at)<? AND (? IS NULL OR c.clinic_id=?)"), now().date().isoformat(), k, k),
-        follow_ups=rows("""SELECT f.follow_up_id, f.due_date, f.contacted_at, p.full_name AS patient, p.phone, c.full_name AS clinician
+        follow_ups=rows("""SELECT f.due_date, p.full_name AS patient, p.phone, c.full_name AS clinician
                            FROM follow_up f JOIN appointment a USING(appointment_id) JOIN patient p USING(patient_id)
                            JOIN slot USING(slot_id) JOIN clinician c USING(clinician_id)
                            WHERE f.status='Open' AND f.due_date < ? AND (? IS NULL OR c.clinic_id=?) ORDER BY f.due_date""", now().date().isoformat(), k, k))   # no instruction: that is clinical
@@ -1116,7 +975,6 @@ def clinic_list():
     queues = {st: tags(home, b[st]["called"] + b[st]["waiting"]) for st in ("vitals", "consult")}
     for q in queues["consult"]:
         q["vitals"] = one("SELECT temperature, systolic, diastolic, pulse FROM vitals WHERE queue_id=?", q["queue_id"])
-        q["booked"] = bool(one("SELECT appointment_id FROM queue_entry WHERE queue_id=?", q["queue_id"])["appointment_id"])
     return jsonify(queues=queues, stock=shelf(home), line=line_now(home), register=next(p for p in staff(one("SELECT clinic_id FROM clinician WHERE clinician_id=?", cid)["clinic_id"]) if p["clinician_id"] == cid),
         today=rows(LIST.format(extra=", p.full_name AS patient, p.date_of_birth", join="", where="c.clinician_id=? AND date(s.starts_at)=? AND a.status IN ('Confirmed','Arrived','Seen')"), cid, today),
         follow_ups=rows("""SELECT f.follow_up_id, f.due_date, f.instruction, p.full_name AS patient, f.due_date < ? AS overdue
@@ -1153,23 +1011,6 @@ def follow_up_done(fid):
         raise Problem("Follow-up not found.", 404)
     audit(f"follow-up {fid} done"); db().commit()
     return jsonify(ok=True)
-
-
-@app.post("/api/follow-ups/<int:fid>/contacted")
-@role("reception")
-def follow_contacted(fid):
-    """Reception chased an overdue follow-up. The clinician still closes it once the patient is seen."""
-    f = one("""SELECT f.follow_up_id FROM follow_up f JOIN appointment a USING(appointment_id)
-               JOIN slot USING(slot_id) JOIN clinician c USING(clinician_id)
-               WHERE f.follow_up_id=? AND f.status='Open' AND (? IS NULL OR c.clinic_id=?)""",
-            fid, my_clinic(), my_clinic())
-    if not f:
-        raise Problem("Follow-up not found.", 404)
-    db().execute("UPDATE follow_up SET contacted_at=?, contacted_by=? WHERE follow_up_id=?",
-                 (stamp(), g.user["user_id"], fid))
-    audit(f"follow-up {fid}: patient contacted")
-    db().commit()
-    return jsonify(contacted_at=stamp())
 
 
 # ---------- manager: totals and schedule, no patient details ----------
@@ -1224,8 +1065,7 @@ def schedule():
 @app.get("/api/admin")
 @role("admin")
 def admin():
-    return jsonify(clinics=rows("SELECT clinic_id, name, whatsapp FROM clinic ORDER BY clinic_id"),
-        users=rows("""SELECT user_id, username, role, active, clinic_id, failed_logins>=? AS locked FROM user
+    return jsonify(users=rows("""SELECT user_id, username, role, active, failed_logins>=? AS locked FROM user
                                  WHERE role<>'patient' ORDER BY role, username""", MAX_FAILED_LOGINS),
         locked_patients=rows("SELECT user_id, username FROM user WHERE role='patient' AND failed_logins>=?", MAX_FAILED_LOGINS),
         types=rows("SELECT * FROM appointment_type ORDER BY type_id"),
@@ -1291,9 +1131,6 @@ def reset():
         for r, (title, job) in enumerate([("Dr Sample", "Doctor"), ("Nurse Sample", "Nurse")]):
             n = (k - 1) * 2 + r + 1
             con.execute("INSERT INTO clinician VALUES(?,?,?,?,?,?)", (n, n + 2 if n < 3 else None, k, (k - 1) * 8 + r + 2, f"{title} {chr(64 + n) if n < 27 else 'A' + chr(38 + n)}", job))
-    # Demo accounts are left covering the whole network so one sign-in can show all 15 clinics.
-    # In real use the administrator ties each reception and pharmacy account to its own clinic
-    # with /api/users/<id>/clinic, and the system then refuses every other clinic.
     con.executemany("INSERT INTO medicine VALUES(?,?)", enumerate(net["medicines"], 1))
     for k, c in enumerate(net["clinics"], 1):
         con.executemany("INSERT INTO medicine_stock VALUES(?,?,?)", [(k, i, lv) for i, lv in enumerate(c["stock"], 1)])
@@ -1334,8 +1171,8 @@ def reset():
               (104, 4, 1, -1, "10:00", 1, "Confirmed"), (105, 2, 1, 0, "08:00", 1, "Confirmed"), (106, 3, 1, 0, "08:30", 2, "Arrived"),
               (107, 5, 2, 0, "09:00", 4, "Pending")]:
         put(*a)
-    con.execute("INSERT INTO follow_up(follow_up_id,appointment_id,due_date,instruction,status) VALUES(1,101,?,'Blood pressure check','Open')", (str(today + timedelta(14)),))
-    con.execute("INSERT INTO follow_up(follow_up_id,appointment_id,due_date,instruction,status) VALUES(2,103,?,'Repeat weight check','Open')", (str(today - timedelta(2)),))
+    con.execute("INSERT INTO follow_up VALUES(1,101,?,'Blood pressure check','Open')", (str(today + timedelta(14)),))
+    con.execute("INSERT INTO follow_up VALUES(2,103,?,'Repeat weight check','Open')", (str(today - timedelta(2)),))
     con.commit(); con.close()
 
 def upgrade():
@@ -1347,23 +1184,6 @@ def upgrade():
         os.replace(app.config["DATABASE"], app.config["DATABASE"] + ".old")
         reset()
         print("Your older data is kept in mediclinictrack.db.old. Fresh sample data has been loaded.")
-        return
-    con = connect()
-    have = lambda t: {r[1] for r in con.execute(f"PRAGMA table_info({t})")}
-    if "note" not in have("queue_entry"):
-        con.execute("ALTER TABLE queue_entry ADD COLUMN note TEXT")
-    if "contacted_at" not in have("follow_up"):
-        con.execute("ALTER TABLE follow_up ADD COLUMN contacted_at TEXT")
-        con.execute("ALTER TABLE follow_up ADD COLUMN contacted_by INTEGER REFERENCES user")
-    con.execute("CREATE TABLE IF NOT EXISTS reminder (appointment_id INTEGER PRIMARY KEY REFERENCES appointment, sent_at TEXT NOT NULL)")
-    # Databases made before 17 Dec 2026 allowed one person twice with a new phone number.
-    # SQLite cannot change a table's UNIQUE rule in place, so the rule is added as an index.
-    try:
-        con.execute("CREATE UNIQUE INDEX IF NOT EXISTS one_record_per_person ON patient(full_name COLLATE NOCASE, date_of_birth)")
-    except sqlite3.IntegrityError:
-        print("Warning: some patients are registered twice under one name and date of birth. "
-              "Reception should merge them by hand; the app keeps refusing new duplicates.")
-    con.commit(); con.close()
 
 def secret_key():
     p = os.path.join(HERE, "secret.key")
@@ -1381,10 +1201,11 @@ def demo_clock():
 # ---- WhatsApp: emergency location, and "tell me when this service is back"
 # The system never sends a WhatsApp message itself. It builds a wa.me link the
 # person taps, so the message leaves from their own WhatsApp, with their consent.
+import re as _re
 
 def wa_clean(v):
     """Keep digits only. WhatsApp links use the country code with no plus sign."""
-    d = re.sub(r"\D", "", v or "")
+    d = _re.sub(r"\D", "", v or "")
     if d and not (8 <= len(d) <= 15):
         raise Problem("A WhatsApp number is 8 to 15 digits, including the country code.")
     return d
@@ -1401,29 +1222,6 @@ def emergency(cid):
     return jsonify(clinic=c["name"], whatsapp=c["whatsapp"], lat=c["lat"], lon=c["lon"],
                    call_first="997",
                    note="Call 997 first. The WhatsApp link only opens a message for you to send; it does not call anyone.")
-
-@app.get("/api/emergency/nearest")
-def emergency_nearest():
-    """The nearest clinic that has given a WhatsApp number, from the patient's own position.
-    The position is used for this one answer and never stored."""
-    try:
-        lat, lon = float(request.args["lat"]), float(request.args["lon"])
-    except (KeyError, ValueError):
-        raise Problem("Send a position.")
-    if not (-90 <= lat <= 90 and -180 <= lon <= 180):
-        raise Problem("Send a real position.")
-    def km(c):                       # flat-earth distance is accurate enough inside one city
-        dy = (c["lat"] - lat) * 111.32
-        dx = (c["lon"] - lon) * 111.32 * math.cos(math.radians(lat))
-        return math.hypot(dx, dy)
-    all_ = rows("SELECT clinic_id, name, whatsapp, lat, lon FROM clinic")
-    reach = [c for c in all_ if c["whatsapp"]]
-    near = min(all_, key=km)
-    best = min(reach, key=km) if reach else None
-    return jsonify(call_first="997",
-                   nearest=dict(clinic=near["name"], km=round(km(near), 1)),
-                   whatsapp=(dict(clinic=best["name"], whatsapp=best["whatsapp"], km=round(km(best), 1)) if best else None))
-
 
 @app.post("/api/clinics/<int:cid>/whatsapp")
 @role("admin")
@@ -1466,8 +1264,6 @@ def watch_add():
         raise Problem("You already asked to be told about this one.")
     if one("SELECT 1 FROM clinic_service WHERE clinic_id=? AND service_id=?", cid, sid):
         raise Problem("This clinic can already help with that. You can book now.")
-    if one("SELECT COUNT(*) AS n FROM service_watch WHERE patient_id=?", pid)["n"] >= WATCH_LIMIT:
-        raise Problem(f"You can follow {WATCH_LIMIT} services at a time. Stop one first.")
     db().execute("INSERT INTO service_watch(patient_id,clinic_id,service_id,created_at) VALUES(?,?,?,?)",
                  (pid, cid, sid, stamp()))
     audit(f"patient asked to be told when clinic {cid} can help with service {sid}")
@@ -1484,24 +1280,10 @@ def watch_stop(wid):
     db().commit()
     return jsonify(ok=True)
 
-@app.get("/api/clinics/<int:cid>/services")
-@role("manager", "admin")
-def clinic_services(cid):
-    """Every service, whether this clinic offers it, and how many patients asked to be told."""
-    cid = allowed_clinic(cid)
-    if not one("SELECT 1 FROM clinic WHERE clinic_id=?", cid):
-        raise Problem("No such clinic.", 404)
-    return jsonify(services=rows("""SELECT s.service_id, s.name,
-              EXISTS(SELECT 1 FROM clinic_service cs WHERE cs.clinic_id=? AND cs.service_id=s.service_id) AS offered,
-              (SELECT COUNT(*) FROM service_watch w WHERE w.clinic_id=? AND w.service_id=s.service_id AND w.notified_at IS NULL) AS waiting
-            FROM service s ORDER BY s.name""", cid, cid))
-
-
 @app.post("/api/clinics/<int:cid>/services")
 @role("manager", "admin")
 def service_on(cid):
     """A manager says the clinic can help with something again. Everyone waiting is told."""
-    cid = allowed_clinic(cid)
     d = request.get_json(silent=True) or {}
     sid = int(d.get("service_id") or 0)
     s = one("SELECT name FROM service WHERE service_id=?", sid)
@@ -1522,66 +1304,11 @@ def service_on(cid):
     return jsonify(told=len(told))
 
 
-def audit_where():
-    """Build the filter the administrator asked for. Returns the SQL and its values."""
-    who = (request.args.get("who") or "").strip()
-    frm = (request.args.get("from") or "").strip()[:10]
-    to = (request.args.get("to") or "").strip()[:10]
-    text = (request.args.get("text") or "").strip()[:60]
-    sql, vals = [], []
-    if who:
-        sql.append("u.username = ?"); vals.append(who)
-    if frm:
-        sql.append("a.created_at >= ?"); vals.append(frm + " 00:00")
-    if to:
-        sql.append("a.created_at <= ?"); vals.append(to + " 23:59")
-    if text:
-        sql.append("a.action LIKE ?"); vals.append(f"%{text}%")
-    return (" WHERE " + " AND ".join(sql)) if sql else "", vals
-
-
-AUDIT_SELECT = """SELECT a.created_at, COALESCE(u.username,'system') AS username, a.action
-                  FROM audit_log a LEFT JOIN user u USING(user_id)"""
-
-
-@app.get("/api/audit")
-@role("admin")
-def audit_list():
-    """The activity record, filtered and paged. The administrator reading it is recorded too."""
-    where, vals = audit_where()
-    page = max(1, request.args.get("page", type=int) or 1)
-    size = min(200, max(10, request.args.get("size", type=int) or 40))
-    total = one(f"SELECT COUNT(*) AS n FROM audit_log a LEFT JOIN user u USING(user_id){where}", *vals)["n"]
-    entries = rows(f"{AUDIT_SELECT}{where} ORDER BY a.audit_id DESC LIMIT ? OFFSET ?", *vals, size, (page - 1) * size)
-    oldest = one("SELECT MIN(created_at) AS d FROM audit_log")["d"]
-    return jsonify(entries=entries, total=total, page=page, size=size,
-                   pages=max(1, -(-total // size)), append_only=True, kept_since=oldest,
-                   people=[r["username"] for r in rows(
-                       "SELECT DISTINCT COALESCE(u.username,'system') AS username FROM audit_log a "
-                       "LEFT JOIN user u USING(user_id) ORDER BY username")])
-
-
-@app.get("/api/audit.csv")
-@role("admin")
-def audit_csv():
-    """The same filter, as a file an investigator or an auditor can keep."""
-    where, vals = audit_where()
-    out = io.StringIO()
-    w = csv.writer(out)
-    w.writerow(["when", "who", "what"])
-    for r in rows(f"{AUDIT_SELECT}{where} ORDER BY a.audit_id DESC LIMIT 5000", *vals):
-        w.writerow([r["created_at"], r["username"], r["action"]])
-    audit(f"exported the activity record ({out.getvalue().count(chr(10)) - 1} entries)")
-    db().commit()
-    return Response(out.getvalue(), mimetype="text/csv",
-                    headers={"Content-Disposition": "attachment; filename=activity-record.csv"})
-
-
 @app.get("/api/flow")
 @role("manager", "admin")
 def flow():
     """How many people joined the line in each hour of one day, and how full the clinic is now."""
-    cid = allowed_clinic(request.args.get("clinic_id", type=int)) or 1
+    cid = int(request.args.get("clinic_id") or 1)
     day = (request.args.get("date") or now().date().isoformat())[:10]
     k = one("SELECT name, seats FROM clinic WHERE clinic_id=?", cid)
     if not k:
@@ -1601,43 +1328,6 @@ def flow():
                    rooms=rms,
                    rooms_open=sum(1 for r in rms if r["state"] == "open"), rooms_total=len(rms))
 
-
-@app.post("/api/users/<int:uid>/clinic")
-@role("admin")
-def tie_user(uid):
-    """Tie a reception or pharmacy account to one clinic, or untie it with null."""
-    u = one("SELECT user_id, username, role FROM user WHERE user_id=?", uid)
-    if not u:
-        raise Problem("No such account.", 404)
-    if u["role"] not in ("reception", "pharmacy", "manager"):
-        raise Problem("Only reception, pharmacy and manager accounts belong to one clinic.")
-    v = (request.get_json(silent=True) or {}).get("clinic_id")
-    if v in (None, "", 0):
-        cid = None
-    else:
-        cid = int(v)
-        if not one("SELECT 1 FROM clinic WHERE clinic_id=?", cid):
-            raise Problem("No such clinic.", 404)
-    db().execute("UPDATE user SET clinic_id=? WHERE user_id=?", (cid, uid))
-    audit(f"tied {u['username']} to clinic {cid}" if cid else f"untied {u['username']} from any clinic")
-    db().commit()
-    return jsonify(username=u["username"], clinic_id=cid)
-
-def boot(demo=True):
-    """Set the database up once, for a production server that never runs __main__."""
-    if demo:
-        demo_clock()
-    if not os.path.exists(app.config["DATABASE"]):
-        reset()
-    upgrade()
-    app.secret_key = secret_key()
-    return app
-
-
-if os.environ.get("MCT_SERVER"):      # set by the host's start command
-    boot(demo=os.environ.get("MCT_DEMO", "1") != "0")
-
-
 if __name__ == "__main__":
     if "--demo" in sys.argv:
         demo_clock()
@@ -1645,9 +1335,5 @@ if __name__ == "__main__":
         reset()
     upgrade()
     app.secret_key = secret_key()
-    # A host gives us PORT and expects us on every interface. On your own machine
-    # neither is set, so it stays on localhost:5000 exactly as before.
-    port = int(os.environ.get("PORT") or 5000)
-    host = os.environ.get("HOST") or ("0.0.0.0" if os.environ.get("PORT") else "127.0.0.1")
-    print(f"\nMediClinicTrack is running. Open http://localhost:{port} in your browser. Press Ctrl+C to stop.\n")
-    app.run(host=host, port=port, debug=False, threaded=True)
+    print("\nMediClinicTrack is running. Open http://localhost:5000 in your browser. Press Ctrl+C to stop.\n")
+    app.run(host="127.0.0.1", port=5000, debug=False, threaded=True)

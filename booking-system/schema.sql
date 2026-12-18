@@ -6,8 +6,7 @@ CREATE TABLE user (
   role          TEXT NOT NULL CHECK (role IN ('patient','reception','clinician','pharmacy','manager','admin')),
   active        INTEGER NOT NULL DEFAULT 1 CHECK (active IN (0,1)),
   failed_logins INTEGER NOT NULL DEFAULT 0,
-  google_sub    TEXT,                                     -- Google's permanent account number; patients only
-  clinic_id     INTEGER REFERENCES clinic                 -- staff tied to one clinic; NULL means the whole network
+  google_sub    TEXT                                      -- Google's permanent account number; patients only
 );
 CREATE UNIQUE INDEX one_account_per_google ON user(google_sub);
 CREATE TABLE clinic (
@@ -47,7 +46,7 @@ CREATE TABLE patient (
   full_name     TEXT NOT NULL COLLATE NOCASE,
   date_of_birth TEXT NOT NULL,
   phone         TEXT NOT NULL,
-  UNIQUE (full_name, date_of_birth)                       -- one person, one record: a new phone number is not a new person
+  UNIQUE (full_name, date_of_birth, phone)                -- blocks duplicate patient records
 );
 CREATE TABLE clinician (
   clinician_id INTEGER PRIMARY KEY,
@@ -128,7 +127,6 @@ CREATE TABLE queue_entry (                                -- one visit, from tok
   status     TEXT NOT NULL DEFAULT 'waiting' CHECK (status IN ('waiting','called','done','left')),
   joined_at  TEXT NOT NULL,
   called_at  TEXT,
-  note       TEXT CHECK (note IS NULL OR length(note) <= 120),   -- practical only, from reception: never clinical
   UNIQUE (clinic_id, joined_at, ticket)
 );
 CREATE TABLE visit_step (                                 -- when each stage began and ended, to find the slow ones
@@ -162,14 +160,7 @@ CREATE TABLE follow_up (
   appointment_id INTEGER NOT NULL UNIQUE REFERENCES appointment,
   due_date       TEXT NOT NULL,
   instruction    TEXT NOT NULL,                           -- seen by the clinician and the patient only
-  status         TEXT NOT NULL DEFAULT 'Open' CHECK (status IN ('Open','Done')),
-  contacted_at   TEXT,                                    -- when reception last chased an overdue follow-up
-  contacted_by   INTEGER REFERENCES user
-);
-
-CREATE TABLE reminder (                                   -- one reminder per visit, so nobody is told twice
-  appointment_id INTEGER PRIMARY KEY REFERENCES appointment,
-  sent_at        TEXT NOT NULL
+  status         TEXT NOT NULL DEFAULT 'Open' CHECK (status IN ('Open','Done'))
 );
 CREATE TABLE notification (
   notification_id INTEGER PRIMARY KEY,

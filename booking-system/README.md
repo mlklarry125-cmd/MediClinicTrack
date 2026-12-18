@@ -101,11 +101,7 @@ Open the site as http://localhost:5000. The first time, the patient adds a date 
 
 ## Run the tests
 
-`python tests.py` runs 65 tests on a temporary database. T64 follows one patient from booking to the overdue follow-up call.
-
-`python docs/gen_db.py` draws the ER diagram and writes the data dictionary from `schema.sql` (needs Graphviz). It refuses to run if a column has no meaning written in `docs/meanings.py`.
-
-`python docs/gen_evidence.py` runs every test and logs it against its story, reads the role checks into a route table, and proves the data survives a restart. Results go to `docs/out/`.
+`python tests.py` runs 48 tests on a temporary database.
 
 `python data_check.py` shows the main database rules working, one by one, in plain words. It also uses a temporary database.
 
@@ -126,136 +122,7 @@ Open the site as http://localhost:5000. The first time, the patient adds a date 
 | `tests.py` | Automated tests |
 | `data_check.py` | Plain-language check of the database rules |
 | `security_check.py` | Plain-language check of roles and common attacks |
-| `docs/gen_db.py`, `docs/meanings.py` | ER diagram and data dictionary, generated from the schema |
-| `docs/gen_evidence.py` | Test log, route table and restart proof |
-| `docs/out/` | The generated evidence: `erd.svg`, `data_dictionary.csv`, `test_log.csv`, `role_matrix.csv`, `restart_proof.txt`, `screens_200pct.csv` |
-
-## WhatsApp
-
-Two things use WhatsApp, and neither sends a message on anybody's behalf.
-
-**In an emergency.** A patient taps *Send my location on WhatsApp*. The browser asks
-for their location, and WhatsApp opens with the message already written. They press
-send themselves. The page says call 997 first, because the link does not call anyone.
-The clinic's WhatsApp number starts empty; an administrator sets it.
-
-**When a service comes back.** A patient asks once to be told when a clinic can help
-with something again. The list only offers what that clinic does not currently do.
-When a manager turns the service on, everyone waiting is told inside the system.
-One patient may follow ten services at a time.
-
-## How the client's problems are answered
-
-Section 3 of the brief lists eight problems with paper diaries, spreadsheets, phone calls
-and WhatsApp. Section 5 leaves nine workflows open. Every one now has a decision and a
-feature; the full record, with the reason for each decision, is the Requirements
-decisions document.
-
-| Problem | What the system does | Test |
-| --- | --- | --- |
-| Double-booked appointments | The database refuses a second booking on one time | `data_check.py` |
-| Missed appointments | A reminder 24 hours before each confirmed visit, sent once | T56 |
-| Hard to see free slots | A month calendar with free times per day | accessibility scan |
-| Inconsistent follow-ups | Due date and instruction on every follow-up; reception records each call | T59 |
-| Duplicate patients | One name and date of birth, one record, whatever the phone number | T57 |
-| Reception and clinicians talk badly | The queue hands patients on; reception adds a short practical note the clinician sees | T58 |
-| Little management information | Totals, missed rate, stage times, by clinician, live panel | manager screen |
-| Confidentiality | Least privilege per role, staff tied to a clinic, every change and every look recorded | T49, T52 to T55 |
-
-Reminders are in-system only. Email and SMS need a paid gateway and the patient's consent
-to that channel, so they are the next step rather than part of this release.
-
-The reception note is practical only, at most 120 characters: an interpreter, a wheelchair,
-a sleeping child. The activity record says a note changed, never what it says.
-
-Missed visits are marked by a person, never automatically, because a late arrival is not a
-missed visit. Duplicates are refused, never merged automatically, because merging on name and
-birthday would let anybody who knew those two facts take over another person's record.
-
-## The activity record
-
-Every change an administrator makes is written to it, and so is every time a member of
-staff opens a screen showing patient names. Reads are recorded once per person, per
-clinic, per day, because the queue is polled every few seconds and logging every poll
-would bury everything else.
-
-An administrator can filter it by account, by date range or by any words, page through
-the result 25 at a time, and download the matching entries as a CSV file. Taking that
-copy is itself recorded.
-
-The record holds codes and reference numbers only, never a patient's name. Two database
-triggers refuse any UPDATE or DELETE on it, so nothing in this program and nobody using
-it can change or remove an entry. That means nothing is purged on a timer either: the
-record grows without end, and in exchange nobody can quietly tidy away what they did.
-A retention decision would be made by the data controller, on the database, not silently
-by the program.
-
-    GET /api/audit?who=&from=&to=&text=&page=&size=     the record, filtered and paged
-    GET /api/audit.csv?who=&from=&to=&text=             the same filter, as a file
-
-Proved by tests T52 to T55.
-
-## Known limits
-
-Written down so nobody has to discover them in the demo.
-
-| Limit | Why it is still there |
-| --- | --- |
-| No password reset | Needs email or SMS, which we did not build |
-| No SMS reminders | Same reason |
-| No HTTPS or encryption at rest | Needs a production server |
-| Moving a visit takes two steps | Book the new time, then cancel the old one |
-| Managers see all 15 clinics | By design for the demo; see the row below |
-| `start-fresh.bat` untested on Windows | Nobody in the group runs Windows |
-
-Two limits from earlier versions are now fixed:
-
-- **Staff tied to one clinic.** An administrator can tie a reception, pharmacy or
-  manager account to one clinic with `POST /api/users/<id>/clinic`. The system then
-  refuses every other clinic, whatever the page asks for. The demo accounts are left
-  untied so one sign-in can show all 15 clinics. Proved by test T49 and by part 3 of
-  `security_check.py`.
-- **The only administrator can no longer be locked out.** Five wrong passwords lock any
-  account, except the last administrator who can still sign in. Locking that one would
-  leave nobody able to unlock anyone. Guessing is slowed down instead, and every attempt
-  is written to the audit log. Proved by test T50.
-
-## Putting it online
-
-The site runs two ways.
-
-**The real system, with the database.** This is the one to show. It needs Python,
-so it needs a host that runs Python; it will not run on GitHub Pages.
-
-On your own machine:
-
-    python app.py --reset --demo
-
-Then open http://localhost:5000
-
-On a host, free tier, about three minutes. `render.yaml` in this repository already
-has the settings, so there is nothing to type:
-
-1. Sign in at render.com with the GitHub account that owns this repository.
-2. New > Blueprint, and choose this repository.
-3. Apply. Render reads `render.yaml`, installs the three packages, builds the
-   database on first start and gives you a web address.
-
-It works because `app.py` now reads three things from the host: `PORT` for the port,
-`DATA_DIR` for a folder the database can live in, and `MCT_SERVER=1` to tell it to
-build the database at start-up instead of waiting for `__main__`. Locally none of
-them are set, so nothing changes.
-
-On a free tier the service sleeps when nobody uses it, so the first visit after a
-quiet spell takes about thirty seconds to wake.
-
-**The browser-only copy.** `live/` is the same pages with `demo-api.js` standing in
-for `app.py`. There is no server and no database: the data lives in the browser tab
-and resets when you reload. Good for a quick look on any device, and it is what is
-behind the shared link. To publish it on GitHub Pages: Settings > Pages > Source:
-main, folder /live.
 
 ## Before any real use
 
-This is a prototype. A live system would also need HTTPS, a production server, encrypted
-backups, password reset, SMS reminders and a data protection review.
+This is a prototype. A live system would also need HTTPS, a production server, encrypted backups, password reset, SMS reminders and a data protection review.
