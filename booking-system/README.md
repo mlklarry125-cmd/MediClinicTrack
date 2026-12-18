@@ -162,6 +162,41 @@ Two limits from earlier versions are now fixed:
   leave nobody able to unlock anyone. Guessing is slowed down instead, and every attempt
   is written to the audit log. Proved by test T50.
 
+## Putting it online
+
+The site runs two ways.
+
+**The real system, with the database.** This is the one to show. It needs Python,
+so it needs a host that runs Python; it will not run on GitHub Pages.
+
+On your own machine:
+
+    python app.py --reset --demo
+
+Then open http://localhost:5000
+
+On a host, free tier, about three minutes. `render.yaml` in this repository already
+has the settings, so there is nothing to type:
+
+1. Sign in at render.com with the GitHub account that owns this repository.
+2. New > Blueprint, and choose this repository.
+3. Apply. Render reads `render.yaml`, installs the three packages, builds the
+   database on first start and gives you a web address.
+
+It works because `app.py` now reads three things from the host: `PORT` for the port,
+`DATA_DIR` for a folder the database can live in, and `MCT_SERVER=1` to tell it to
+build the database at start-up instead of waiting for `__main__`. Locally none of
+them are set, so nothing changes.
+
+On a free tier the service sleeps when nobody uses it, so the first visit after a
+quiet spell takes about thirty seconds to wake.
+
+**The browser-only copy.** `live/` is the same pages with `demo-api.js` standing in
+for `app.py`. There is no server and no database: the data lives in the browser tab
+and resets when you reload. Good for a quick look on any device, and it is what is
+behind the shared link. To publish it on GitHub Pages: Settings > Pages > Source:
+main, folder /live.
+
 ## Before any real use
 
 This is a prototype. A live system would also need HTTPS, a production server, encrypted
