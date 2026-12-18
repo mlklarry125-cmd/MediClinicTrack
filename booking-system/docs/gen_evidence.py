@@ -28,6 +28,7 @@ STORY = {
  "T51": "US29", "T52": "US14", "T53": "US14", "T54": "US14", "T55": "US14", "T56": "US34",
  "T57": "US5", "T58": "US31", "T59": "US10 US32", "T60": "US29", "T61": "US28", "T62": "US33",
  "T63": "US3 US4", "T64": "US3 US6 US9 US10 US21 US22 US23 US32", "T65": "US9",
+ "T66": "US21 US22",
 }
 
 # ---------- 1. run every test and keep each result ----------
