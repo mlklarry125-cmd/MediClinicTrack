@@ -11,7 +11,7 @@ async def main():
         global n
         await g.wait_for_timeout(500);await g.evaluate(AX);r=await g.evaluate("axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21aa','wcag22aa']}).then(r=>r.violations.map(v=>v.id+' '+v.nodes[0].html.slice(0,110)))");o=await g.evaluate("document.documentElement.scrollWidth-innerWidth");n+=1;seen.append(f"{w}px {cs}: {t}")
         if r or o>0:bad.append((w,cs,t,r,o))
-      await g.goto(U);await ax("doors")
+      await g.goto(U);await ax("sign-in page")
       for r,tabs in(("patient",5),("reception",6),("clinician",0),("pharmacy",0),("manager",0),("admin",0)):
         await g.goto(U);await g.reload();await g.wait_for_selector("#f");await ax("in "+r);await g.fill("#username",r);await g.fill("#password","Clinic-demo-1");await g.click("#f button:not(.alt)");await g.wait_for_selector("#out:not([hidden])");await ax(r+" 0")
         for i in range(1,tabs):
