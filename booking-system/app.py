@@ -8,11 +8,17 @@ Later runs:  python app.py --demo          (keeps everything you saved)
 import json, math, os, re, secrets, sqlite3, sys, time
 from datetime import date, datetime, timedelta
 from functools import wraps
-from flask import Flask, g, jsonify, request, send_from_directory, session
+import csv
+import io
+from flask import Flask, Response, g, jsonify, request, send_from_directory, session
 from werkzeug.security import check_password_hash, generate_password_hash
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CANCEL_HOURS = 24          # patients can cancel online up to this long before the appointment
+SEEN_READS = set()        # read entries already written today, so polling does not flood the record
+# The activity record is append-only: two database triggers refuse any UPDATE or DELETE,
+# so neither this program nor an administrator can change or remove an entry. Nothing is
+# purged on a timer. The record holds codes and reference numbers, never patient names.
 WATCH_LIMIT = 10          # one patient may follow this many services at once
 MAX_FAILED_LOGINS = 5
 DEMO_PASSWORD = "Clinic-demo-1"
@@ -63,6 +69,18 @@ def one(sql, *args):
 def audit(action, user_id=None):
     db().execute("INSERT INTO audit_log(user_id,action,created_at) VALUES(?,?,?)",
                  (user_id or session.get("uid"), action, stamp()))
+
+def audit_read(what):
+    """Record that somebody looked at patient names. Once per person per day per thing."""
+    key = f"{session.get('uid')}:{what}:{now().date().isoformat()}"
+    if key in SEEN_READS:
+        return
+    SEEN_READS.add(key)
+    if len(SEEN_READS) > 5000:            # a long-running server should not grow forever
+        SEEN_READS.clear()
+    audit(f"read {what}")
+    db().commit()
+
 
 def notify(patient_id, message):
     db().execute("INSERT INTO notification(patient_id,message,created_at) VALUES(?,?,?)", (patient_id, message, stamp()))
@@ -432,6 +450,8 @@ def token(cid, ticket):
 
 def board(cid):
     """Who is at each stage of one clinic, and how many people can be served there at once."""
+    if g.get("user") and g.user["role"] in ("reception", "clinician"):
+        audit_read(f"patient names at clinic {cid}")
     people, b = staff(cid), {}
     active = rows(f"SELECT q.*, p.full_name AS patient FROM queue_entry q LEFT JOIN patient p USING(patient_id) WHERE q.clinic_id=? AND q.status IN ('waiting','called') {ORDER}", cid)
     desks = {r["stage"]: r["points"] for r in rows("SELECT stage, points FROM service_point WHERE clinic_id=?", cid)}
@@ -1219,6 +1239,7 @@ def upgrade():
         os.replace(app.config["DATABASE"], app.config["DATABASE"] + ".old")
         reset()
         print("Your older data is kept in mediclinictrack.db.old. Fresh sample data has been loaded.")
+        return
 
 def secret_key():
     p = os.path.join(HERE, "secret.key")
@@ -1338,6 +1359,61 @@ def service_on(cid):
     audit(f"clinic {cid} can help with service {sid} again; {len(told)} patients told")
     db().commit()
     return jsonify(told=len(told))
+
+
+def audit_where():
+    """Build the filter the administrator asked for. Returns the SQL and its values."""
+    who = (request.args.get("who") or "").strip()
+    frm = (request.args.get("from") or "").strip()[:10]
+    to = (request.args.get("to") or "").strip()[:10]
+    text = (request.args.get("text") or "").strip()[:60]
+    sql, vals = [], []
+    if who:
+        sql.append("u.username = ?"); vals.append(who)
+    if frm:
+        sql.append("a.created_at >= ?"); vals.append(frm + " 00:00")
+    if to:
+        sql.append("a.created_at <= ?"); vals.append(to + " 23:59")
+    if text:
+        sql.append("a.action LIKE ?"); vals.append(f"%{text}%")
+    return (" WHERE " + " AND ".join(sql)) if sql else "", vals
+
+
+AUDIT_SELECT = """SELECT a.created_at, COALESCE(u.username,'system') AS username, a.action
+                  FROM audit_log a LEFT JOIN user u USING(user_id)"""
+
+
+@app.get("/api/audit")
+@role("admin")
+def audit_list():
+    """The activity record, filtered and paged. The administrator reading it is recorded too."""
+    where, vals = audit_where()
+    page = max(1, request.args.get("page", type=int) or 1)
+    size = min(200, max(10, request.args.get("size", type=int) or 40))
+    total = one(f"SELECT COUNT(*) AS n FROM audit_log a LEFT JOIN user u USING(user_id){where}", *vals)["n"]
+    entries = rows(f"{AUDIT_SELECT}{where} ORDER BY a.audit_id DESC LIMIT ? OFFSET ?", *vals, size, (page - 1) * size)
+    oldest = one("SELECT MIN(created_at) AS d FROM audit_log")["d"]
+    return jsonify(entries=entries, total=total, page=page, size=size,
+                   pages=max(1, -(-total // size)), append_only=True, kept_since=oldest,
+                   people=[r["username"] for r in rows(
+                       "SELECT DISTINCT COALESCE(u.username,'system') AS username FROM audit_log a "
+                       "LEFT JOIN user u USING(user_id) ORDER BY username")])
+
+
+@app.get("/api/audit.csv")
+@role("admin")
+def audit_csv():
+    """The same filter, as a file an investigator or an auditor can keep."""
+    where, vals = audit_where()
+    out = io.StringIO()
+    w = csv.writer(out)
+    w.writerow(["when", "who", "what"])
+    for r in rows(f"{AUDIT_SELECT}{where} ORDER BY a.audit_id DESC LIMIT 5000", *vals):
+        w.writerow([r["created_at"], r["username"], r["action"]])
+    audit(f"exported the activity record ({out.getvalue().count(chr(10)) - 1} entries)")
+    db().commit()
+    return Response(out.getvalue(), mimetype="text/csv",
+                    headers={"Content-Disposition": "attachment; filename=activity-record.csv"})
 
 
 @app.get("/api/flow")

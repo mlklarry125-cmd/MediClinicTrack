@@ -22,7 +22,7 @@ form,.g{display:grid;gap:16px}.f2{display:grid;grid-template-columns:repeat(auto
 #msg{padding:12px 16px;border-radius:6px;background:var(--soft);font-weight:600}#msg:empty{display:none}#msg.bad{background:#f64800;color:#160b05}
 .ap{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center}.ap small{font-size:15px;display:block}.ap .row{justify-content:flex-end}
 .st{display:inline-block;border:1.5px solid currentColor;border-radius:4px;padding:0 7px;font-size:14px;font-weight:600;margin-left:6px}
-.ops h2{margin-bottom:12px}
+.afilt{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));align-items:end;margin:14px 0}.aback{justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:10px}.aback p{margin:0;font-size:14px;color:light-dark(#4e625e,#a9c4bd)}a.btn.alt{text-decoration:none;display:inline-flex;align-items:center}.apg{align-items:center;gap:14px;margin-top:12px}.apg span{font-size:14px;color:light-dark(#4e625e,#a9c4bd)}.ops h2{margin-bottom:12px}
 .opg{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .opc{background:var(--soft);border:1px solid light-dark(#dbe5e2,#27463f);border-radius:16px;padding:16px;color:var(--ink,inherit)}
 .opc h3{margin:0 0 12px;font-size:15px}
@@ -303,11 +303,26 @@ async manager(){if(!views.r)views.r=[add(today(),-28),add(today(),28)];const[a,b
  <section><h2>By clinician</h2><div class="tw" tabindex="0" role="region" aria-label="Totals by clinician"><table><thead><tr><th scope="col">Clinician</th><th scope="col">Times open</th><th scope="col">Booked</th><th scope="col">Missed</th></tr></thead><tbody>${d.clinicians.map(x=>`<tr><th scope="row">${esc(x.full_name)}</th><td>${x.slots}</td><td>${x.booked}</td><td>${x.missed}</td></tr>`).join("")}</tbody></table></div></section>
  <section><h2>Clinic schedule</h2><form id="sc"><div class="f2">${sel("clinician_id","Clinician",opt.clinicians.filter(c=>c.clinic_id==place).map(c=>[c.clinician_id,c.full_name]))}${inp("date","Day",`type="date" min="${today()}" value="${add(today(),1)}" required`)}${sel("action","Change",[["open","Open the day, 08:00 to 16:30"],["close","Close the free times"]])}</div><div class="row"><button>Save schedule</button></div></form></section>`;
  $("#rg").onsubmit=run(async e=>{const x=data(e.target);views.r=[x.from,x.to];place=+x.clinic_id;await views.manager()});$("#sc").onsubmit=run(async e=>{const r=await api("schedule",data(e.target));await views.manager();say(r.message)})},
-async admin(){const d=await api("admin");
+async admin(){const A=await api(auditQuery());const d=await api("admin");
  $("#v").innerHTML=`<h1>System administration</h1><p><a href="sprints.html">Open the group’s sprint board</a></p><section><h2>Staff accounts</h2>${d.users.map(u=>item(`<b>${esc(u.username)}</b>${u.active?"":st("Deactivated")}${u.locked?st("Locked"):""}`,u.role,u.username==me.username?"<small>You</small>":(u.locked?btn("Unlock","user",u.user_id+" unlock"):"")+(u.active?btn("Deactivate","user",u.user_id+" deactivate","alt"):btn("Activate","user",u.user_id+" activate")))).join("")}${d.locked_patients.map(u=>item(`<b>${esc(u.username)}</b>${st("Locked")}`,"patient",btn("Unlock","user",u.user_id+" unlock"))).join("")}
  <details><summary>Add a staff account</summary><form id="ns" style="margin-top:12px"><div class="f2">${sel("role","Role",["reception","clinician","pharmacy","manager","admin"].map(x=>[x,ROLES[x][0]]))}${inp("username","Username",'required autocomplete="off"')}${inp("password","First password, 10 characters or more",'type="password" minlength="10" required autocomplete="new-password"')}${inp("full_name","Name, for clinicians",'autocomplete="off"')}${inp("profession","Profession, for clinicians",'autocomplete="off"')}${clinicPick("ac","Clinic, for clinicians",1)}</div><div class="row"><button>Add account</button></div></form></details></section>
  <section><h2>Visit types that need approval</h2>${d.types.map(t=>item(`<b>${esc(t.name)}</b>`,t.needs_approval?"Reception must approve online bookings":"Confirmed at once",btn(t.needs_approval?"Stop needing approval":"Require approval","type",t.type_id,"alt"))).join("")}</section>
- <section><h2>Activity record</h2><div class="tw" tabindex="0" role="region" aria-label="Activity record"><table><thead><tr><th scope="col">Time</th><th scope="col">Account</th><th scope="col">Action</th></tr></thead><tbody>${d.audit.map(x=>`<tr><td>${x.created_at}</td><td>${esc(x.username)}</td><td>${esc(x.action)}</td></tr>`).join("")}</tbody></table></div></section>`;
+ ${auditSection(A)}`;
+ if($("#af"))$("#af").onsubmit=run(async e=>{e.preventDefault();
+  AQ={who:$("#aw").value,from:$("#a1").value,to:$("#a2").value,text:$("#at").value.trim(),page:1};
+  await views.admin();say(auditFiltered()?"Filtered.":"Showing everything again.")});
+ if($("#acsv"))$("#acsv").onclick=run(async()=>{
+  const q=new URLSearchParams(Object.fromEntries(Object.entries({who:AQ.who,from:AQ.from,to:AQ.to,text:AQ.text}).filter(([,v])=>v)));
+  let txt;
+  try{const r=await fetch("/api/audit.csv?"+q,{headers:{"X-Requested-With":"MediClinicTrack"}});
+   if(!r.ok)throw 0;txt=await r.text()}
+  catch{const all=await api(`audit?page=1&size=5000${AQ.who?`&who=${encodeURIComponent(AQ.who)}`:""}${AQ.from?`&from=${AQ.from}`:""}${AQ.to?`&to=${AQ.to}`:""}${AQ.text?`&text=${encodeURIComponent(AQ.text)}`:""}`);
+   const q2=v=>`"${String(v).replace(/"/g,'""')}"`;
+   txt="when,who,what\n"+all.entries.map(e=>[e.created_at,e.username,e.action].map(q2).join(",")).join("\n")}
+  const u=URL.createObjectURL(new Blob([txt],{type:"text/csv"})),a=document.createElement("a");
+  a.href=u;a.download="activity-record.csv";a.click();URL.revokeObjectURL(u);
+  say("Downloaded.")});
+ if($("#ax"))$("#ax").onclick=run(async()=>{AQ={who:"",from:"",to:"",text:"",page:1};await views.admin();say("Filter cleared.")});
  $("#ns").onsubmit=run(async e=>{await api("admin/staff",data(e.target));await views.admin();say("Account added.")})}};
 function shell(){const v=$("#v");if(!v||v.querySelector("#gate")||v.querySelector(".shell")||v.querySelector(".login"))return;
  const tb=v.querySelector(".tabs");let nav;
@@ -353,9 +368,41 @@ const sosLink=async c=>{const e=await api("emergency/"+c);
  if(!navigator.geolocation){go(null);return}
  say("Finding your location\u2026");
  navigator.geolocation.getCurrentPosition(go,()=>go(null),{enableHighAccuracy:true,timeout:8000});};
+let AQ={who:"",from:"",to:"",text:"",page:1};
+const auditQuery=()=>`audit?page=${AQ.page}&size=25`
+  +(AQ.who?`&who=${encodeURIComponent(AQ.who)}`:"")
+  +(AQ.from?`&from=${AQ.from}`:"")+(AQ.to?`&to=${AQ.to}`:"")
+  +(AQ.text?`&text=${encodeURIComponent(AQ.text)}`:"");
+const auditFiltered=()=>!!(AQ.who||AQ.from||AQ.to||AQ.text);
+function auditSection(A){
+ const from=(A.page-1)*A.size+1,to=Math.min(A.total,A.page*A.size);
+ return`<section><h2>Activity record</h2>
+ <p>Who did what, and when. It holds codes and record numbers, never a patient's name.
+ Nothing here can be changed or deleted: the database refuses it, for everybody including an administrator.</p>
+ <form id="af" class="afilt">
+  <div><label for="aw">Account</label><select id="aw"><option value="">Everybody</option>
+   ${A.people.map(p=>`<option ${p==AQ.who?"selected":""}>${esc(p)}</option>`).join("")}</select></div>
+  <div><label for="a1">From</label><input id="a1" type="date" value="${AQ.from}"></div>
+  <div><label for="a2">To</label><input id="a2" type="date" value="${AQ.to}"></div>
+  <div><label for="at">Containing</label><input id="at" type="search" value="${esc(AQ.text)}" placeholder="clinic 2"></div>
+  <div class="row"><button>Search</button>${auditFiltered()?`<button type="button" class="alt" id="ax">Clear</button>`:""}</div>
+ </form>
+ <div class="row aback"><p>${A.total?`Showing ${from} to ${to} of ${A.total}`:"Nothing matches that search."}
+  ${A.kept_since?` \u00b7 kept since ${nice(A.kept_since)}`:""}</p>
+  <button type="button" class="alt" id="acsv">Download as CSV</button></div>
+ <div class="tw" tabindex="0" role="region" aria-label="Activity record">
+ <table><thead><tr><th scope="col">When</th><th scope="col">Who</th><th scope="col">What</th></tr></thead>
+ <tbody>${A.entries.map(x=>`<tr><td>${x.created_at}</td><td>${esc(x.username)}</td><td>${esc(x.action)}</td></tr>`).join("")
+  ||`<tr><td colspan="3">Nothing to show.</td></tr>`}</tbody></table></div>
+ ${A.pages>1?`<div class="row apg">
+  <button type="button" class="alt" data-a="apage" data-v="${A.page-1}" ${A.page<=1?"disabled":""}>Earlier</button>
+  <span>Page ${A.page} of ${A.pages}</span>
+  <button type="button" class="alt" data-a="apage" data-v="${A.page+1}" ${A.page>=A.pages?"disabled":""}>Later</button></div>`:""}
+ </section>`}
 const take=async c=>{await api("line",{clinic_id:c,urgent:!!$("#ur")?.checked});want={};await views.patient();say("You have a token. You can wait at home.")};
 const sure=(b,t="Yes, cancel it")=>{if(b.dataset.sure)return 0;b.dataset.sure=1;b.textContent=t;return 1};
-Object.assign(acts,{sos:c=>sosLink(c),
+Object.assign(acts,{apage:async p=>{AQ.page=+p;await views.admin();$("#v").querySelector(".apg")?.scrollIntoView({block:"center"})},
+ sos:c=>sosLink(c),
  wstop:async w=>{await api("watch/"+w+"/stop",{});await views.patient();say("We will not tell you about that one.")},
  async cancel(v,b){if(sure(b))return;await api(`appointments/${v}/status`,{status:"Cancelled"});await views.patient();say(`MCT-${v} is cancelled.`)},
  async fu(v){{const l=opt.clinicians[0];want={clinic:l.clinic_id,date:v,type:(opt.types.find(t=>/follow/i.test(t.name))||opt.types[0]).type_id}}tab=1;await views.patient()},

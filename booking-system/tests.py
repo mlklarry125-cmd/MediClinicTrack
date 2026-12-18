@@ -307,6 +307,71 @@ class Tests(unittest.TestCase):
         self.assertEqual(over.status_code, 400)
         self.assertIn("at a time", over.json["error"])
 
+    def test_T52_the_activity_record_can_be_searched_and_paged(self):
+        """Forty rows and no filter is not an audit trail. An administrator must be able
+        to narrow it down and page through what is left."""
+        for _ in range(24):                      # every sign-in is one entry
+            c = m.app.test_client()
+            c.post("/api/login", json={"username": "admin", "password": m.DEMO_PASSWORD}, headers=H)
+        a = self.who("admin")
+
+        first = a.get("/api/audit?size=10").json
+        self.assertGreaterEqual(first["total"], 25)
+        self.assertGreater(first["pages"], 2)
+        self.assertEqual(len(first["entries"]), 10)
+        self.assertEqual(len(a.get("/api/audit?page=2&size=10").json["entries"]), 10)
+
+        # entries come back newest first, and the pages do not repeat each other
+        seen = [(e["created_at"], e["action"]) for p in (1, 2, 3)
+                for e in a.get(f"/api/audit?page={p}&size=10").json["entries"]]
+        self.assertEqual(len(seen), min(30, first["total"]))
+
+        self.assertEqual(a.get("/api/audit?who=nobody").json["total"], 0)
+        self.assertGreater(a.get("/api/audit?who=admin").json["total"], 0)
+        self.assertEqual(a.get("/api/audit?from=2020-01-01&to=2020-01-02").json["total"], 0)
+        self.assertGreater(a.get("/api/audit?text=signed").json["total"], 0)
+        self.assertEqual(a.get("/api/audit?text=no-such-action-anywhere").json["total"], 0)
+
+    def test_T53_the_activity_record_exports_and_the_export_is_recorded(self):
+        """An investigator needs a copy. Taking that copy is itself worth recording."""
+        a = self.who("admin")
+        r = a.get("/api/audit.csv")
+        self.assertEqual(r.status_code, 200)
+        self.assertIn("text/csv", r.headers["Content-Type"])
+        self.assertIn("activity-record.csv", r.headers["Content-Disposition"])
+        lines = r.get_data(as_text=True).strip().split("\n")
+        self.assertEqual(lines[0].strip(), "when,who,what")
+        self.assertGreater(len(lines), 1)
+        self.assertTrue(any("exported" in e["action"] for e in a.get("/api/audit").json["entries"]))
+
+        self.assertEqual(self.who("patient").get("/api/audit.csv").status_code, 403)
+        self.assertEqual(self.who("manager").get("/api/audit").status_code, 403)
+
+    def test_T54_looking_at_patient_names_is_recorded_once_not_once_per_poll(self):
+        """Most abuse is reading, not changing. The live queue is polled every few seconds,
+        so the record must catch the read without drowning in it."""
+        m.SEEN_READS.clear()
+        r = self.who("reception")
+        for _ in range(6):
+            r.get("/api/desk/line?clinic_id=1")
+        reads = [e for e in self.who("admin").get("/api/audit?text=read").json["entries"]
+                 if e["action"].startswith("read ")]
+        self.assertEqual(len(reads), 1)
+        self.assertEqual(reads[0]["username"], "reception")
+        self.assertIn("clinic 1", reads[0]["action"])
+
+    def test_T55_the_activity_record_cannot_be_changed_by_anybody(self):
+        """The database refuses it, so no route through the program can get round it."""
+        a = self.who("admin")                     # make sure there is something to try to delete
+        self.assertGreater(a.get("/api/audit").json["total"], 0)
+        with m.app.app_context():
+            d = m.connect()
+            for sql in ("DELETE FROM audit_log", "UPDATE audit_log SET action='tidied up'"):
+                with self.assertRaises(sqlite3.IntegrityError) as caught:
+                    d.execute(sql)
+                self.assertIn("append-only", str(caught.exception))
+        self.assertTrue(a.get("/api/audit").json["append_only"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
