@@ -553,6 +553,27 @@ class Tests(unittest.TestCase):
         self.assertEqual(r.status_code, 409)
         self.assertEqual(self.post(doc, f"queue/{q}/consult", medicines=[]).status_code, 200)   # nothing was half-written
 
+    def test_T66_a_seat_given_away_while_someone_is_called_does_not_stop_their_visit(self):
+        """A called patient's seat counts as free, so a newcomer can be given it. When the called
+        patient goes back to wait for the next step they must get a seat of their own, not a crash."""
+        nurse, doc = self.who("clinician2"), self.who("clinician")
+        def ask(sql, *args):
+            with m.app.app_context():
+                return m.db().execute(sql, args).fetchall()
+        seat_of = lambda qid: ask("SELECT seat FROM queue_entry WHERE queue_id=?", qid)[0][0]
+        waiting = lambda: ask("SELECT seat FROM queue_entry WHERE clinic_id=1 AND status='waiting' AND seat IS NOT NULL")
+        for staff, stage, newcomer, finish in (
+                (doc, "consult", "patient", dict(act="consult", medicines=[dict(medicine_id=2, directions="One, three times a day")])),
+                (nurse, "vitals", "patient2", dict(act="vitals", temperature=36.8, systolic=120, diastolic=80, pulse=72))):
+            q = min(staff.get("/api/clinic").json["queues"][stage], key=lambda x: seat_of(x["queue_id"]) or 99)["queue_id"]
+            seat = seat_of(q)
+            self.go(staff, q, "call")
+            t = self.post(self.who(newcomer), "line", clinic_id=1).json
+            self.assertEqual(t["seat"], seat, stage)                       # the newcomer was given the called patient's seat
+            act = finish.pop("act"); self.go(staff, q, act, **finish)        # used to fail: UNIQUE constraint on the seat
+            self.assertNotEqual(seat_of(q), seat, stage)                     # the called patient has moved to another seat
+            seats = [s for (s,) in waiting()]; self.assertEqual(len(seats), len(set(seats)), stage)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
