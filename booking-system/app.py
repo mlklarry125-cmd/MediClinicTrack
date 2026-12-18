@@ -195,6 +195,14 @@ def home():
 def booking_app():
     return send_from_directory(os.path.join(HERE, "site"), "app.html")
 
+@app.get("/user")
+@app.get("/user/<role_name>")
+def user_portal(role_name=None):
+    """Unified sign-in entry point; the authenticated account determines its workspace."""
+    if role_name is not None and role_name not in {"patient", "reception", "clinician", "pharmacy", "manager", "admin"}:
+        return jsonify(error="Unknown user role."), 404
+    return send_from_directory(os.path.join(HERE, "site"), "app.html")
+
 @app.get("/guide.js")
 def guide():
     return send_from_directory(os.path.join(HERE, "site"), "guide.js")
