@@ -544,13 +544,23 @@ def step(qid, stage, **when):
     for k in when:
         db().execute(f"UPDATE visit_step SET {k}=? WHERE queue_id=? AND stage=?", (stamp(), qid, stage))
 
+def free_seat(cid, c=None, keep=None, me=None):
+    """The first free seat in the waiting room, leaving every second one empty under distancing; None when all are taken.
+    Only waiting tokens hold a seat, so a token being served gives its seat up. keep: the seat token `me` already
+    has, which it keeps if nobody else has taken it meanwhile and distancing still allows it."""
+    c = c or one("SELECT seats, distancing FROM clinic WHERE clinic_id=?", cid)
+    taken = {r["seat"] for r in rows("SELECT seat FROM queue_entry WHERE clinic_id=? AND status='waiting' AND seat IS NOT NULL AND queue_id IS NOT ?", cid, me)}
+    usable = range(1, c["seats"] + 1, 2 if c["distancing"] else 1)
+    if keep in usable and keep not in taken:
+        return keep
+    return next((n for n in usable if n not in taken), None)
+
 def join(cid, patient_id, place, priority="routine", stage=None, appointment_id=None, commit=True):
     c = one("SELECT seats, distancing FROM clinic WHERE clinic_id=?", cid)
     if not c:
         raise Problem("Choose a clinic.", 404)
     stage = stage or ("vitals" if patient_id else "registration")            # registered patients skip the first queue
-    taken = {r["seat"] for r in rows("SELECT seat FROM queue_entry WHERE clinic_id=? AND status='waiting' AND seat IS NOT NULL", cid)}
-    seat = next((n for n in range(1, c["seats"] + 1, 2 if c["distancing"] else 1) if n not in taken), None)
+    seat = free_seat(cid, c)
     ticket = one("SELECT COALESCE(MAX(ticket),0)+1 AS n FROM queue_entry WHERE clinic_id=? AND date(joined_at)=?", cid, now().date().isoformat())["n"]
     try:
         qid = db().execute("INSERT INTO queue_entry(clinic_id,patient_id,appointment_id,ticket,seat,priority,place,stage,joined_at) VALUES(?,?,?,?,?,?,?,?,?)",
@@ -575,7 +585,8 @@ def advance(q, after=None):
         if q["appointment_id"]:
             db().execute("UPDATE appointment SET status='Seen' WHERE appointment_id=? AND status='Arrived'", (q["appointment_id"],))
     else:
-        db().execute("UPDATE queue_entry SET stage=?, status='waiting', served_by=NULL WHERE queue_id=?", (nxt, q["queue_id"]))
+        seat = q["seat"] and free_seat(q["clinic_id"], keep=q["seat"], me=q["queue_id"])   # its seat may have gone to someone else while it was served
+        db().execute("UPDATE queue_entry SET stage=?, status='waiting', served_by=NULL, seat=? WHERE queue_id=?", (nxt, seat, q["queue_id"]))
         step(q["queue_id"], nxt)
     audit(f"token {token(q['clinic_id'], q['ticket'])}: {q['stage']} to {nxt}")
 

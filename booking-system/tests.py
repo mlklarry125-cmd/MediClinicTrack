@@ -553,6 +553,21 @@ class Tests(unittest.TestCase):
         self.assertEqual(r.status_code, 409)
         self.assertEqual(self.post(doc, f"queue/{q}/consult", medicines=[]).status_code, 200)   # nothing was half-written
 
+    def test_T66_a_called_token_whose_seat_was_reused_still_moves_to_the_next_stage(self):
+        """While a token is being served its seat is free for the next person. When it moves on
+        to the next queue it must get another free seat, not clash with the newcomer and fail."""
+        doc, p = self.who("clinician"), self.who("patient")
+        q = next(x for x in doc.get("/api/clinic").json["queues"]["consult"] if x["seat"] == 1)["queue_id"]
+        self.go(doc, q, "call")                                                                   # seat 1 is now free
+        self.assertEqual(self.post(p, "line", clinic_id=1).json["seat"], 1)                      # and a newcomer sits in it
+        self.go(doc, q, "consult", medicines=[dict(medicine_id=2, directions="500 mg tds")])     # used to fail with error 500
+        con = sqlite3.connect(m.app.config["DATABASE"])
+        seats = [s for (s,) in con.execute("SELECT seat FROM queue_entry WHERE clinic_id=1 AND status='waiting' AND seat IS NOT NULL")]
+        moved = con.execute("SELECT stage, status, seat FROM queue_entry WHERE queue_id=?", (q,)).fetchone(); con.close()
+        self.assertEqual(moved[:2], ("pharmacy", "waiting"))
+        self.assertNotEqual(moved[2], 1)                                                          # a different seat, or none if all are full
+        self.assertEqual(len(seats), len(set(seats)))                                             # nobody shares a seat
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
