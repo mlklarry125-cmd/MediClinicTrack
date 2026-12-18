@@ -82,6 +82,30 @@ def audit_read(what):
     db().commit()
 
 
+REMIND_HOURS = 24          # a reminder goes out this long before a confirmed visit
+
+def send_reminders():
+    """In-system reminders for confirmed visits in the next REMIND_HOURS, each sent once.
+    Run whenever a patient or reception looks, so there is no worker to keep alive."""
+    start, end = stamp(), stamp(now() + timedelta(hours=REMIND_HOURS))
+    due = rows("""SELECT a.appointment_id, a.patient_id, s.starts_at, k.name AS clinic
+                  FROM appointment a JOIN slot s USING(slot_id) JOIN clinician c USING(clinician_id)
+                  JOIN clinic k USING(clinic_id)
+                  WHERE a.status='Confirmed' AND s.starts_at > ? AND s.starts_at <= ?
+                    AND a.appointment_id NOT IN (SELECT appointment_id FROM reminder)""", start, end)
+    for a in due:
+        when = datetime.fromisoformat(a["starts_at"]).strftime("%a %d %b at %H:%M")
+        notify(a["patient_id"],
+               f"Reminder: MCT-{a['appointment_id']} is on {when} at {a['clinic']}. "
+               f"If you cannot come, please call reception so somebody else can have the time.")
+        db().execute("INSERT INTO reminder VALUES(?,?)", (a["appointment_id"], stamp()))
+    if due:
+        # written by the system, not by whoever happened to trigger the sweep
+        db().execute("INSERT INTO audit_log(user_id,action,created_at) VALUES(NULL,?,?)",
+                     (f"{len(due)} reminder{'s' if len(due) != 1 else ''} sent", stamp()))
+        db().commit()
+    return len(due)
+
 def notify(patient_id, message):
     db().execute("INSERT INTO notification(patient_id,message,created_at) VALUES(?,?,?)", (patient_id, message, stamp()))
 
@@ -370,6 +394,11 @@ def add_patient(user_id=None):
     dob = a_date(field("date_of_birth", "the date of birth"), "the date of birth")
     if not date(1900, 1, 1) <= dob <= now().date():
         raise Problem("Check the date of birth.")
+    # A new phone number is the commonest way one person ends up with two records.
+    # Name and date of birth together decide it; reception can check and join records.
+    if one("SELECT 1 FROM patient WHERE full_name=? AND date_of_birth=?", name, dob.isoformat()):
+        raise Problem("A patient with this name and date of birth is already registered. "
+                      "Reception can check it is you and update the phone number.", 409)
     try:
         return db().execute("INSERT INTO patient(user_id,full_name,date_of_birth,phone) VALUES(?,?,?,?)",
                             (user_id, name, dob.isoformat(), phone)).lastrowid
@@ -641,7 +670,7 @@ def in_line(qid):
     return q
 
 def tags(cid, l):
-    return [dict(queue_id=q["queue_id"], token=token(cid, q["ticket"]), patient=q["patient"] or "Walk-in", priority=q["priority"], place=q["place"], seat=q["seat"], status=q["status"]) for q in l]
+    return [dict(queue_id=q["queue_id"], token=token(cid, q["ticket"]), patient=q["patient"] or "Walk-in", priority=q["priority"], place=q["place"], seat=q["seat"], status=q["status"], note=q["note"]) for q in l]
 
 @app.get("/api/desk/line")
 @role("reception")
@@ -678,6 +707,23 @@ def desk_move(qid):
         db().execute(f"UPDATE queue_entry SET {sql} WHERE queue_id=?", (qid,)); audit(f"token {token(q['clinic_id'], q['ticket'])}: {act}")
     db().commit()
     return jsonify(ok=True)
+
+@app.post("/api/desk/line/<int:qid>/note")
+@role("reception")
+def desk_note(qid):
+    """A practical note for the next person who calls this token: an interpreter, a wheelchair,
+    a parent with a sleeping child. Never clinical: that belongs to the clinician."""
+    q = one("SELECT * FROM queue_entry WHERE queue_id=? AND status IN ('waiting','called')", qid)
+    if not q:
+        raise Problem("That token is no longer in the line.", 404)
+    text = str((request.get_json(silent=True) or {}).get("note") or "").strip()
+    if len(text) > 120:
+        raise Problem("Keep the note to 120 characters.")
+    db().execute("UPDATE queue_entry SET note=? WHERE queue_id=?", (text or None, qid))
+    # the record says a note changed, never what it says: notes can name a person's needs
+    audit(f"note {'set' if text else 'cleared'} on token {token(q['clinic_id'], q['ticket'])}")
+    db().commit()
+    return jsonify(note=text or None)
 
 @app.post("/api/desk/walk-in")
 @role("reception")
@@ -878,6 +924,7 @@ LIST = """SELECT a.appointment_id, a.status, s.starts_at, t.name AS type, c.full
 @app.get("/api/my")
 @role("patient")
 def my():
+    send_reminders()
     pid = one("SELECT patient_id FROM patient WHERE user_id=?", g.user["user_id"])["patient_id"]
     cutoff = stamp(now() + timedelta(hours=CANCEL_HOURS))
     appts = rows(LIST.format(extra="", join="", where="a.patient_id=?"), pid)
@@ -983,10 +1030,11 @@ def move_ambulance(aid):
 @app.get("/api/day")
 @role("reception")
 def day():
+    send_reminders()
     d, k = a_date(request.args.get("date"), "the day").isoformat(), clinic_filter()
     return jsonify(appointments=rows(LIST.format(extra=", p.full_name AS patient, p.date_of_birth, p.phone", join="", where="date(s.starts_at)=? AND (? IS NULL OR c.clinic_id=?)"), d, k, k),
         unresolved=rows(LIST.format(extra=", p.full_name AS patient, p.phone", join="", where="a.status='Confirmed' AND date(s.starts_at)<? AND (? IS NULL OR c.clinic_id=?)"), now().date().isoformat(), k, k),
-        follow_ups=rows("""SELECT f.due_date, p.full_name AS patient, p.phone, c.full_name AS clinician
+        follow_ups=rows("""SELECT f.follow_up_id, f.due_date, f.contacted_at, p.full_name AS patient, p.phone, c.full_name AS clinician
                            FROM follow_up f JOIN appointment a USING(appointment_id) JOIN patient p USING(patient_id)
                            JOIN slot USING(slot_id) JOIN clinician c USING(clinician_id)
                            WHERE f.status='Open' AND f.due_date < ? AND (? IS NULL OR c.clinic_id=?) ORDER BY f.due_date""", now().date().isoformat(), k, k))   # no instruction: that is clinical
@@ -1063,6 +1111,23 @@ def follow_up_done(fid):
         raise Problem("Follow-up not found.", 404)
     audit(f"follow-up {fid} done"); db().commit()
     return jsonify(ok=True)
+
+
+@app.post("/api/follow-ups/<int:fid>/contacted")
+@role("reception")
+def follow_contacted(fid):
+    """Reception chased an overdue follow-up. The clinician still closes it once the patient is seen."""
+    f = one("""SELECT f.follow_up_id FROM follow_up f JOIN appointment a USING(appointment_id)
+               JOIN slot USING(slot_id) JOIN clinician c USING(clinician_id)
+               WHERE f.follow_up_id=? AND f.status='Open' AND (? IS NULL OR c.clinic_id=?)""",
+            fid, my_clinic(), my_clinic())
+    if not f:
+        raise Problem("Follow-up not found.", 404)
+    db().execute("UPDATE follow_up SET contacted_at=?, contacted_by=? WHERE follow_up_id=?",
+                 (stamp(), g.user["user_id"], fid))
+    audit(f"follow-up {fid}: patient contacted")
+    db().commit()
+    return jsonify(contacted_at=stamp())
 
 
 # ---------- manager: totals and schedule, no patient details ----------
@@ -1226,8 +1291,8 @@ def reset():
               (104, 4, 1, -1, "10:00", 1, "Confirmed"), (105, 2, 1, 0, "08:00", 1, "Confirmed"), (106, 3, 1, 0, "08:30", 2, "Arrived"),
               (107, 5, 2, 0, "09:00", 4, "Pending")]:
         put(*a)
-    con.execute("INSERT INTO follow_up VALUES(1,101,?,'Blood pressure check','Open')", (str(today + timedelta(14)),))
-    con.execute("INSERT INTO follow_up VALUES(2,103,?,'Repeat weight check','Open')", (str(today - timedelta(2)),))
+    con.execute("INSERT INTO follow_up(follow_up_id,appointment_id,due_date,instruction,status) VALUES(1,101,?,'Blood pressure check','Open')", (str(today + timedelta(14)),))
+    con.execute("INSERT INTO follow_up(follow_up_id,appointment_id,due_date,instruction,status) VALUES(2,103,?,'Repeat weight check','Open')", (str(today - timedelta(2)),))
     con.commit(); con.close()
 
 def upgrade():
@@ -1240,6 +1305,15 @@ def upgrade():
         reset()
         print("Your older data is kept in mediclinictrack.db.old. Fresh sample data has been loaded.")
         return
+    con = connect()
+    have = lambda t: {r[1] for r in con.execute(f"PRAGMA table_info({t})")}
+    if "note" not in have("queue_entry"):
+        con.execute("ALTER TABLE queue_entry ADD COLUMN note TEXT")
+    if "contacted_at" not in have("follow_up"):
+        con.execute("ALTER TABLE follow_up ADD COLUMN contacted_at TEXT")
+        con.execute("ALTER TABLE follow_up ADD COLUMN contacted_by INTEGER REFERENCES user")
+    con.execute("CREATE TABLE IF NOT EXISTS reminder (appointment_id INTEGER PRIMARY KEY REFERENCES appointment, sent_at TEXT NOT NULL)")
+    con.commit(); con.close()
 
 def secret_key():
     p = os.path.join(HERE, "secret.key")

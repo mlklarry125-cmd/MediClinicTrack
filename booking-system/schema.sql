@@ -128,6 +128,7 @@ CREATE TABLE queue_entry (                                -- one visit, from tok
   status     TEXT NOT NULL DEFAULT 'waiting' CHECK (status IN ('waiting','called','done','left')),
   joined_at  TEXT NOT NULL,
   called_at  TEXT,
+  note       TEXT CHECK (note IS NULL OR length(note) <= 120),   -- practical only, from reception: never clinical
   UNIQUE (clinic_id, joined_at, ticket)
 );
 CREATE TABLE visit_step (                                 -- when each stage began and ended, to find the slow ones
@@ -161,7 +162,14 @@ CREATE TABLE follow_up (
   appointment_id INTEGER NOT NULL UNIQUE REFERENCES appointment,
   due_date       TEXT NOT NULL,
   instruction    TEXT NOT NULL,                           -- seen by the clinician and the patient only
-  status         TEXT NOT NULL DEFAULT 'Open' CHECK (status IN ('Open','Done'))
+  status         TEXT NOT NULL DEFAULT 'Open' CHECK (status IN ('Open','Done')),
+  contacted_at   TEXT,                                    -- when reception last chased an overdue follow-up
+  contacted_by   INTEGER REFERENCES user
+);
+
+CREATE TABLE reminder (                                   -- one reminder per visit, so nobody is told twice
+  appointment_id INTEGER PRIMARY KEY REFERENCES appointment,
+  sent_at        TEXT NOT NULL
 );
 CREATE TABLE notification (
   notification_id INTEGER PRIMARY KEY,

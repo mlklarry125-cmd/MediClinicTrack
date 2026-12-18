@@ -372,6 +372,66 @@ class Tests(unittest.TestCase):
                 self.assertIn("append-only", str(caught.exception))
         self.assertTrue(a.get("/api/audit").json["append_only"])
 
+    def test_T56_a_reminder_goes_out_once_before_a_confirmed_visit(self):
+        """Missed appointments are the client's second problem. A reminder is the cheapest fix,
+        and sending it twice is its commonest bug."""
+        p = self.who("patient")
+        soon = m.stamp(m.now() + m.timedelta(hours=m.REMIND_HOURS))
+        slot = None
+        for d in (x["date"] for x in p.get("/api/days?clinician_id=1").json if x["free"]):
+            for x in p.get(f"/api/slots?clinician_id=1&date={d}").json:
+                if not x["taken"] and not x["past"] and f"{d} {x['time']}" <= soon:
+                    slot = x; break
+            if slot: break
+        self.assertIsNotNone(slot, "the demo data should have a free time inside the reminder window")
+        self.assertEqual(self.post(p, "appointments", slot_id=slot["slot_id"], type_id=1).status_code, 201)
+
+        first = [x for x in p.get("/api/my").json["messages"] if x["message"].startswith("Reminder")]
+        again = [x for x in p.get("/api/my").json["messages"] if x["message"].startswith("Reminder")]
+        self.assertEqual(len(first), 1)
+        self.assertEqual(len(again), 1)                                   # never sent twice
+        self.assertIn("call reception", first[0]["message"])
+        sent = self.who("admin").get("/api/audit?text=reminder").json["entries"]
+        self.assertEqual(sent[0]["username"], "system")                  # not whoever triggered it
+
+    def test_T57_one_person_cannot_get_two_records_by_changing_phone(self):
+        """Duplicate patient records are on the client's list of problems. A new phone
+        number is how they usually happen."""
+        r = self.who("reception")
+        self.assertEqual(self.post(r, "patients", full_name="Neo Dube", date_of_birth="1990-05-01", phone="71111111").status_code, 201)
+        twin = self.post(r, "patients", full_name="neo dube", date_of_birth="1990-05-01", phone="72222222")
+        self.assertEqual(twin.status_code, 409)
+        self.assertIn("already registered", twin.json["error"])
+        self.assertEqual(self.post(r, "patients", full_name="Neo Dube", date_of_birth="1991-05-01", phone="72222222").status_code, 201)
+
+    def test_T58_reception_can_pass_a_practical_note_to_the_clinician(self):
+        """Communication between reception and clinical staff is on the client's list.
+        The note travels with the token; the record says a note changed, never what it says."""
+        r, c = self.who("reception"), self.who("clinician")
+        line = r.get("/api/desk/line?clinic_id=1").json["stages"]
+        q = (line["vitals"] or line["consult"] or line["registration"])[0]
+        self.assertEqual(self.post(r, f"desk/line/{q['queue_id']}/note", note="Uses a wheelchair").status_code, 200)
+        seen = [t for st in ("vitals", "consult") for t in c.get("/api/clinic").json["queues"][st]]
+        if any(t["queue_id"] == q["queue_id"] for t in seen):
+            self.assertEqual(next(t for t in seen if t["queue_id"] == q["queue_id"])["note"], "Uses a wheelchair")
+        self.assertEqual(self.post(r, f"desk/line/{q['queue_id']}/note", note="x" * 121).status_code, 400)
+        self.assertEqual(self.post(self.who("patient"), f"desk/line/{q['queue_id']}/note", note="hi").status_code, 403)
+        log = self.who("admin").get("/api/audit?text=note").json["entries"]
+        self.assertTrue(log and "wheelchair" not in log[0]["action"])
+
+    def test_T59_chasing_an_overdue_follow_up_is_recorded(self):
+        """How follow-ups are monitored is one of the brief's open questions. Our answer:
+        reception records the call, the clinician closes it once the patient is seen."""
+        r = self.who("reception")
+        today = m.now().date().isoformat()
+        fu = r.get(f"/api/day?date={today}&clinic_id=1").json["follow_ups"]
+        self.assertTrue(fu)
+        self.assertIsNone(fu[0]["contacted_at"])
+        self.assertEqual(self.post(r, f"follow-ups/{fu[0]['follow_up_id']}/contacted").status_code, 200)
+        after = r.get(f"/api/day?date={today}&clinic_id=1").json["follow_ups"]
+        self.assertIsNotNone(after[0]["contacted_at"])
+        self.assertEqual(self.post(self.who("clinician"), f"follow-ups/{fu[0]['follow_up_id']}/contacted").status_code, 403)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
