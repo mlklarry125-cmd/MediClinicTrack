@@ -1,65 +1,36 @@
 # MediClinicTrack
 
-MediClinicTrack is a clinic appointment and follow-up management prototype.
+A web-based appointment and follow-up system for community clinics. This is a student project: all patients, staff and bookings are made up. Do not enter real patient details.
 
-## Repository status
+## What is here
 
-This repository currently contains the Supabase backend security and setup artefacts. The original static 3D website source was not available in the current working conversation when this backend work was performed, so the frontend has **not** yet been integrated or uploaded. Do not treat this repository as the complete application until the original source package is restored and reviewed.
+| Folder | Contents | Status |
+|---|---|---|
+| `booking-system/` | Website, booking system, SQLite database and tests | Submitted prototype |
+| `supabase/` | PostgreSQL security policies and audit triggers | Alternative backend, not connected to the prototype |
+| `docs/` | Notes on the Supabase backend | Reference |
 
-## Supabase project
+## Run the prototype
 
-- Project: MediClinicTrack
-- Project ref: hvtvwnmwkzalnyaiucsn
-- Region: eu-west-1
-- Project URL: https://hvtvwnmwkzalnyaiucsn.supabase.co
-- Database: PostgreSQL 17
+You need Python 3.9 or later.
 
-The browser application must use only the Supabase publishable key. Never put a service-role or secret key in frontend code, a public repository, or a `NEXT_PUBLIC_*` variable.
+```
+cd booking-system
+pip install flask
+python app.py --reset --demo
+```
 
-## Environment
+Open http://127.0.0.1:5000. Sign-in details and a demonstration script are in [booking-system/README.md](booking-system/README.md).
 
-Create a local `.env` from `.env.example` and supply the project's publishable key from Supabase Dashboard → Project Settings → API Keys.
+## Test it
 
-Required values:
-- `SUPABASE_URL`
-- `SUPABASE_PUBLISHABLE_KEY`
+```
+cd booking-system
+python tests.py
+```
 
-Do not commit `.env`.
+The 22 tests cover booking rules, role access and security, including 20 people booking one time at once.
 
-## Existing database model
+## Why two backends
 
-- `profiles`: auth-linked user profile and role
-- `clinics`: clinic directory
-- `appointment_types`: appointment catalogue
-- `appointments`: patient bookings and clinician assignment
-- `follow_up_tasks`: follow-up workflow
-- `audit_logs`: database audit events
-
-Roles: `patient`, `receptionist`, `clinician`, `clinic_manager`, `system_admin`.
-
-New sign-ups are assigned the `patient` role by the database auth-user trigger. Privileged roles must be granted by an authorised administrator; never accept a role supplied in user-editable sign-up metadata.
-
-## Security notes
-
-- RLS is enabled on all six public tables.
-- Policies are scoped by user, clinic and role.
-- Privileged helper and trigger functions are isolated in the non-exposed `private` schema.
-- Audit events are written by database triggers. The log stores operation and changed field names, not clinical field values.
-- Audit log rows cannot be inserted, updated or deleted directly by browser clients.
-- Supabase security, performance and health advisor checks currently return no findings at warning severity.
-
-## Migration files
-
-1. `20261215150000_security_seed_audit.sql` — role policies, demonstration clinic/catalogue and audit triggers.
-2. `20261215160000_policy_hardening.sql` — removes overlapping legacy policies and moves privileged functions into `private`.
-3. `20261215170000_split_operation_policies.sql` — separates read and write policies to remove redundant permissive policy overlaps.
-
-The original core table creation preceded these migrations and must be captured as a separate baseline migration before a clean-room rebuild.
-
-## Not yet completed
-
-- Restore and review the original 3D frontend source.
-- Connect its booking form to the Supabase client.
-- Build and integrate registration, login and role-specific dashboard screens.
-- Verify patient, receptionist, clinician, clinic-manager and system-admin permissions using separate authenticated test accounts.
-- Complete end-to-end browser tests before calling the system production-ready.
+The prototype uses SQLite because it needs no setup, runs offline and enforces the booking rule in the database. SQLite allows one writer at a time, so PostgreSQL through Supabase is a possible next step for several clinics. See [docs/SUPABASE_BACKEND.md](docs/SUPABASE_BACKEND.md).
