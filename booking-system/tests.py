@@ -281,7 +281,7 @@ class Tests(unittest.TestCase):
         self.assertGreater(time.time() - start, 1)           # but slowed, so guessing is not cheap
 
         with m.app.app_context():                            # once a second administrator exists
-            d = m.connect()
+            d = m.db()
             d.execute("INSERT INTO user(user_id,username,password_hash,role) VALUES(99,'admin2',?,'admin')",
                       (m.generate_password_hash(m.DEMO_PASSWORD),))
             d.commit()
@@ -366,7 +366,7 @@ class Tests(unittest.TestCase):
         a = self.who("admin")                     # make sure there is something to try to delete
         self.assertGreater(a.get("/api/audit").json["total"], 0)
         with m.app.app_context():
-            d = m.connect()
+            d = m.db()
             for sql in ("DELETE FROM audit_log", "UPDATE audit_log SET action='tidied up'"):
                 with self.assertRaises(sqlite3.IntegrityError) as caught:
                     d.execute(sql)
@@ -495,7 +495,7 @@ class Tests(unittest.TestCase):
         got = sorted(r.status_code for r in codes.values())
         self.assertEqual(got, [201, 409])                 # one booking, one refusal, never two
         with m.app.app_context():
-            live = m.connect().execute("SELECT COUNT(*) FROM appointment WHERE slot_id=? AND status<>'Cancelled'",
+            live = m.db().execute("SELECT COUNT(*) FROM appointment WHERE slot_id=? AND status<>'Cancelled'",
                                        (sid,)).fetchone()[0]
         self.assertEqual(live, 1)
 
